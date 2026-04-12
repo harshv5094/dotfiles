@@ -1,32 +1,16 @@
-font=sans-serif 12
-anchor=top-right
+include=~/.config/mako/core.ini
 
 background-color=#282828
-text-color=#d4be98
-border-size=2
-border-radius=12
-
-width=320
-margin=4
-padding=4
-max-visible=5
-
-default-timeout=5000
-
-# --- Urgency levels ---
+text-color=#ebdbb2
 
 [urgency=low]
-# gray border for low priority
-border-color=#888888FF
+border-color=#458588
 default-timeout=3000
 
 [urgency=normal]
-# white border for normal notifications
-border-color=#FFFFFFFF
+border-color=#ebdbb2
 default-timeout=5000
 
 [urgency=critical]
-# red border for critical notifications
-border-color=#FF0000FF
-# persistent until dismissed
+border-color=#fb4934
 default-timeout=0
