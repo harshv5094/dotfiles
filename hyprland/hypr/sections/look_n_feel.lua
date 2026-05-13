@@ -27,10 +27,29 @@ hl.config({
 			vibrancy_darkness = 0.38,
 		},
 	},
+})
 
-	animations = {
-		enabled = true,
+hl.config({
+	-- https://wiki.hypr.land/Configuring/Basics/Variables/#misc
+	misc = {
+		force_default_wallpaper = 0, -- Set to 0 or 1 to disable the anime mascot wallpapers
+		disable_hyprland_logo = true,
+		-- Wake up with key/mouse activity:
+		mouse_move_enables_dpms = true,
+		key_press_enables_dpms = true,
 	},
+
+	-- https://wiki.hypr.land/Configuring/Basics/Variables/#xwayland
+	xwayland = {
+		enabled = true,
+		force_zero_scaling = true,
+	},
+})
+
+hl.gesture({
+	fingers = 3,
+	direction = "horizontal",
+	action = "workspace",
 })
 
 -- Default curves and animations, see https://wiki.hypr.land/Configuring/Advanced-and-Cool/Animations/
@@ -60,25 +79,3 @@ hl.animation({ leaf = "workspaces", enabled = true, speed = 1.94, bezier = "almo
 hl.animation({ leaf = "workspacesIn", enabled = true, speed = 1.21, bezier = "almostLinear", style = "fade" })
 hl.animation({ leaf = "workspacesOut", enabled = true, speed = 1.94, bezier = "almostLinear", style = "fade" })
 hl.animation({ leaf = "zoomFactor", enabled = true, speed = 7, bezier = "quick" })
-
-hl.config({
-	-- https://wiki.hypr.land/Configuring/Basics/Variables/#misc
-	misc = {
-		force_default_wallpaper = 0, -- Set to 0 or 1 to disable the anime mascot wallpapers
-		disable_hyprland_logo = true,
-		-- Wake up with key/mouse activity:
-		mouse_move_enables_dpms = true,
-		key_press_enables_dpms = true,
-	},
-
-	xwayland = {
-		enabled = true,
-		force_zero_scaling = true,
-	},
-})
-
-hl.gesture({
-	fingers = 3,
-	direction = "horizontal",
-	action = "workspace",
-})
