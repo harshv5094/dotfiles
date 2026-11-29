@@ -4,8 +4,12 @@ if pcall(require, "blink.cmp") then
 	require("blink.cmp").setup({
 		keymap = {
 			preset = "default",
-			["<Tab>"] = { "select_next", "snippet_forward", "fallback" },
-			["<S-Tab>"] = { "select_prev", "snippet_backward", "fallback" },
+			["<Tab>"] = { "snippet_forward", "select_next", "fallback" },
+			["<S-Tab>"] = { "snippet_backward", "select_prev", "fallback" },
+			["<C-p>"] = { "select_prev", "show", "fallback" },
+			["<C-n>"] = { "select_next", "show", "fallback" },
+			["<S-n>"] = { "scroll_documentation_up", "fallback" },
+			["<S-p>"] = { "scroll_documentation_down", "fallback" },
 			["<CR>"] = { "accept", "fallback" },
 		},
 		appearance = {
