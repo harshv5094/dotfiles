@@ -2,7 +2,7 @@
   "copyright": {
     "prefix": "copyright",
     "body": [
-      "Copyright (c) ${CURRENT_YEAR} ${0:Author}. All Rights Reserved."
+      "Copyright (c) ${CURRENT_YEAR} ${1:Author}. All Rights Reserved."
     ],
     "description": "Snippet to put copyright"
   },
