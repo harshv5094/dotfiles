@@ -31,12 +31,12 @@ export PASSWORD_STORE_DIR="$HOME/.password/"
 
 # If user is mac
 if [[ "$OSTYPE" == "darwin"* && -x "/opt/homebrew/bin/brew" ]]; then
-    export HOMEBREW_PREFIX="/opt/homebrew"
-    export PATH="/opt/homebrew/bin:/opt/homebrew/sbin${PATH+:$PATH}"
-    export MANPATH="/opt/homebrew/share/man${MANPATH+:$MANPATH}"
-    export INFOPATH="/opt/homebrew/share/info:${INFOPATH:-}"
-    export TERM="xterm-256color"
-    export GPG_TTY=$(tty)
+  export HOMEBREW_PREFIX="/opt/homebrew"
+  export PATH="/opt/homebrew/bin:/opt/homebrew/sbin${PATH+:$PATH}"
+  export MANPATH="/opt/homebrew/share/man${MANPATH+:$MANPATH}"
+  export INFOPATH="/opt/homebrew/share/info:${INFOPATH:-}"
+  export TERM="xterm-256color"
+  export GPG_TTY=$(tty)
 fi
 
 # Set the directory we want to store zinit and plugins
@@ -44,8 +44,8 @@ ZINIT_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}/zinit/zinit.git"
 
 # Download Zinit, if it's not there yet
 if [ ! -d "$ZINIT_HOME" ]; then
-   mkdir -p "$(dirname $ZINIT_HOME)"
-   git clone https://github.com/zdharma-continuum/zinit.git "$ZINIT_HOME"
+  mkdir -p "$(dirname $ZINIT_HOME)"
+  git clone https://github.com/zdharma-continuum/zinit.git "$ZINIT_HOME"
 fi
 
 # Source/Load zinit
@@ -229,6 +229,6 @@ fi
 
 # NVM Directory
 [[ -d "$HOME/.config/nvm" ]] && export NVM_DIR="$HOME/.config/nvm"
-[[ ! -f $NVM_DIR/default-packages ]] && printf "%b" "yarn" | tee "$NVM_DIR/default-packages" &>/dev/null
+# [[ ! -f $NVM_DIR/default-packages ]] && printf "%b" "yarn" | tee "$NVM_DIR/default-packages" &>/dev/null
 # shellcheck disable=SC1091
 [[ -s "$NVM_DIR/nvm.sh" ]] && source "$NVM_DIR/nvm.sh" # This loads nvm
