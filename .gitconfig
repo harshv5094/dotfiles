@@ -25,6 +25,9 @@
   # Amend to the last commit
   amend = commit --amend --no-edit --allow-empty
 
+  # Initial commit alias
+  ic = "!git commit -m 'feat: initial commit by @harshv5094'"
+
   # A multi push command for my ease
   push-all = !git remote | xargs -L1 git push --all --force-with-lease
 
