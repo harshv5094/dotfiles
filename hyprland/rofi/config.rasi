@@ -10,7 +10,7 @@
 configuration {
     modi: "window,drun,ssh,combi";
     combi-modi: "window,drun,ssh";
-    font: "JetBrainsMono Nerd Font Propo 13";
+    font: "Maple Mono NF 13";
     show-icons: false;
     display-drun: " ";
 }

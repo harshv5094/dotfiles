@@ -9,7 +9,7 @@
 
 ## Font Dependency
 
-Some configuration needs nerd fonts to properly show icons. You can download the font from [here](https://www.nerdfonts.com/font-downloads). I am using `JetBrainsMono Nerd Font` in my setup.
+Some configuration needs nerd fonts to properly show icons. You can download the font from [here](https://www.nerdfonts.com/font-downloads). I am using `Maple Mono Nerd Font` in my setup.
 
 ## CI & Local Checks
 
