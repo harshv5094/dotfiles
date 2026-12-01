@@ -158,7 +158,7 @@ installAndConfigureHyprland() {
     # Fonts & Icons
     "noto-fonts" "adwaita-icon-theme-legacy"
     "adwaita-icon-theme" "adwaita-cursors" "adwaita-fonts" "noto-fonts-emoji"
-    "noto-fonts-extra" "ttf-jetbrains-mono-nerd" "inter-font" "ttf-firacode-nerd"
+    "noto-fonts-extra" "maplemono-nf" "maplemono-variable" "inter-font" "ttf-firacode-nerd"
     "ttf-nerd-fonts-symbols" "ttf-nerd-fonts-symbols-common" "ttf-nerd-fonts-symbols-mono"
     "ttf-hanazono" "noto-fonts-cjk" "papirus-icon-theme" "otf-font-awesome"
     # AUR Packages
