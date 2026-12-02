@@ -112,7 +112,10 @@ if [[ -n "$AUR_HELPER" ]]; then
   # Install packages interactively
   pkgi() {
     echo "Updating database..."
-    $AUR_HELPER -Sy
+    $AUR_HELPER -Sy >/dev/null || {
+      echo "Database sync failed" >&2
+      return 1
+    }
 
     pkgs=$($AUR_HELPER -Slq | fzf --border-label "** Install Packages ($AUR_HELPER) **" \
       --multi \
