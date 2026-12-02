@@ -4,7 +4,13 @@ set completion-ignore-case On
 # Show auto-completion list automatically, without double tab
 set show-all-if-ambiguous On
 
-# Intelligent "Up and Down" arrow searching
+# Intelligent "Up and Down" arrow searching (prefix-based)
 "\e[A": history-search-backward
 "\e[B": history-search-forward
+
+# Alt-p / Alt-n cycle through history (prefix-based)
+"\ep": history-search-backward
+"\en": history-search-forward
+
+# Edit current command line in $EDITOR
 "\C-xe": edit-and-execute-command
