@@ -222,13 +222,21 @@ command -v fzf &>/dev/null && eval "$(fzf --zsh)"
 command -v gh &>/dev/null && eval "$(gh completion -s zsh)"
 command -v zoxide &>/dev/null && eval "$(zoxide init --cmd cd zsh)"
 
-# Initialize Starship prompt theme
-if command -v starship &>/dev/null && [[ -e $HOME/.config/topgrade.toml ]]; then
-  eval "$(starship init zsh)"
-else
-  # A simple fallback prompt
-  PROMPT='%n@%m%f:%~%f$ '
-fi
+# Robbyrussel-style prompt git section (matches .bashrc: ➜ \W git:(%s))
+_git_prompt() {
+  # Not in a git repo -> show nothing
+  git rev-parse --is-inside-work-tree &>/dev/null || return 0
+
+  local ref
+  ref=$(git symbolic-ref --quiet --short HEAD 2>/dev/null) ||
+    ref=$(git rev-parse --short HEAD 2>/dev/null) ||
+    return 0
+
+  echo " git:(${ref})"
+}
+
+setopt PROMPT_SUBST
+PROMPT=' ➜ %c$(_git_prompt) '
 
 # NVM Directory
 [[ -d "$HOME/.config/nvm" ]] && export NVM_DIR="$HOME/.config/nvm"

@@ -178,11 +178,13 @@ if command -v nvim &>/dev/null; then
   export MANPAGER='nvim +Man!'
 fi
 
-# My tools initialization
-if command -v starship &>/dev/null; then
-  eval "$(starship init bash)"
+# Robbyrussel-style prompt (replaces starship)
+if [ -f /usr/share/git/completion/git-prompt.sh ]; then
+  # shellcheck source=/dev/null
+  . /usr/share/git/completion/git-prompt.sh
+  PS1=' ➜ \W$(__git_ps1 " git:(%s)") '
 else
-  PS1='[\u@\h \W]\$ '
+  PS1=' ➜ \W '
 fi
 
 command -v fzf &>/dev/null && eval "$(fzf --bash)"
