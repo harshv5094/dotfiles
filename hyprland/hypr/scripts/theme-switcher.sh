@@ -41,15 +41,6 @@ apply_theme_files() {
   done
 }
 
-# Updates the Starship prompt theme.
-update_starship() {
-  theme=$1
-  config_file="$HOME/dotfiles/.config/starship.toml"
-  if command -v starship &>/dev/null && [ -f "$config_file" ]; then
-    sed -i "s/palette = '.*'/palette = '${theme//-/_}'/" "$config_file"
-  fi
-}
-
 # Updates GTK and icon themes.
 update_gtk() {
   # Fall back to dark when a theme does not define this variable.
@@ -224,7 +215,6 @@ main() {
   source "$HYPR_THEMES_DIR/$choice/variable.sh"
 
   apply_theme_files "$choice"
-  update_starship "$choice"
   update_gtk
   update_flatpak
   update_qt
