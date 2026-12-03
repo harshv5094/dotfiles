@@ -10,9 +10,9 @@ setopt appendhistory sharehistory hist_ignore_space hist_ignore_all_dups hist_sa
 export FZF_DEFAULT_OPTS="--reverse --border --bind 'alt-j:down,alt-k:up'"
 
 # Fzf Completion check
-# shellcheck disable=SC1091
+# shellcheck disable=SC1094
 [[ -f /usr/share/fzf/completion.zsh ]] && source /usr/share/fzf/completion.zsh
-# shellcheck disable=SC1091
+# shellcheck disable=SC1094
 [[ -f /usr/share/fzf/key-bindings.zsh ]] && source /usr/share/fzf/key-bindings.zsh
 
 # Adding home binary path
@@ -34,6 +34,7 @@ if [[ "$OSTYPE" == "darwin"* && -x "/opt/homebrew/bin/brew" ]]; then
   export MANPATH="/opt/homebrew/share/man${MANPATH+:$MANPATH}"
   export INFOPATH="/opt/homebrew/share/info:${INFOPATH:-}"
   export TERM="xterm-256color"
+  # shellcheck disable=SC2155
   export GPG_TTY=$(tty)
 fi
 
@@ -42,11 +43,13 @@ ZINIT_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}/zinit/zinit.git"
 
 # Download Zinit, if it's not there yet
 if [ ! -d "$ZINIT_HOME" ]; then
+  # shellcheck disable=SC2086
   mkdir -p "$(dirname $ZINIT_HOME)"
   git clone https://github.com/zdharma-continuum/zinit.git "$ZINIT_HOME"
 fi
 
 # Source/Load zinit
+# shellcheck disable=SC1091
 source "${ZINIT_HOME}/zinit.zsh"
 
 # Add in zsh plugins
@@ -74,9 +77,12 @@ bindkey '^[w' kill-region
 
 # Completion styling
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
+# shellcheck disable=SC2296
 zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
 zstyle ':completion:*' menu no
+# shellcheck disable=SC2016
 zstyle ':fzf-tab:complete:cd:*' fzf-preview 'ls --color $realpath'
+# shellcheck disable=SC2016
 zstyle ':fzf-tab:complete:__zoxide_z:*' fzf-preview 'ls --color $realpath'
 
 # Open buffer line in editor
@@ -157,6 +163,7 @@ venv_on() {
   fi
 
   # Activate it
+  # shellcheck disable=SC1091
   source "$HOME/.virtualenvs/base/bin/activate"
 }
 
@@ -224,6 +231,7 @@ if [ -f /usr/share/git/completion/git-prompt.sh ]; then
   setopt PROMPT_SUBST
   precmd() { __git_ps1 " ➜ %c" " " " git:(%s)"; }
 else
+  # shellcheck disable=SC2034
   PROMPT=' ➜ %c '
 fi
 
