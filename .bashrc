@@ -5,8 +5,6 @@
 # Bash Completion Check
 # shellcheck disable=SC1091
 [[ -f /usr/share/bash-completion/bash_completion ]] && source /usr/share/bash-completion/bash_completion
-# shellcheck disable=SC1091
-[[ -f /etc/bash_completion ]] && source /etc/bash_completion
 
 # Fzf Completion check
 # shellcheck disable=SC1091
@@ -30,9 +28,6 @@ export HISTTIMEFORMAT="%F %T " # add timestamp to history
 
 # Don't put duplicate lines in the history and do not add lines that start with a space
 export HISTCONTROL=erasedups:ignoredups:ignorespace
-
-# Save each command history for different terminals
-export PROMPT_COMMAND="history -a; history -n; $PROMPT_COMMAND"
 
 # Default fzf options
 # shellcheck disable=SC2031
@@ -108,18 +103,22 @@ if [[ -n "$AUR_HELPER" ]]; then
   }
 fi
 
-# Checking for .virtualenvs for python venv
-if [[ ! -d $HOME/.virtualenvs ]]; then
-  mkdir -p "$HOME/.virtualenvs"
-fi
+# Python venv function — only runs when you call `venv_on`
+venv_on() {
+  # Ensure the virtualenvs directory exists
+  if [[ ! -d $HOME/.virtualenvs ]]; then
+    mkdir -p "$HOME/.virtualenvs"
+  fi
 
-# Activating my default base python venv
-if [[ ! -d $HOME/.virtualenvs/base ]]; then
-  python -m venv "$HOME/.virtualenvs/base"
-  alias venv_on='source "$HOME/.virtualenvs/base/bin/activate"'
-else
-  alias venv_on='source "$HOME/.virtualenvs/base/bin/activate"'
-fi
+  # Create the base venv if it doesn't exist yet
+  if [[ ! -d $HOME/.virtualenvs/base ]]; then
+    python -m venv "$HOME/.virtualenvs/base"
+  fi
+
+  # Activate it
+  # shellcheck disable=1091
+  source "$HOME/.virtualenvs/base/bin/activate"
+}
 
 # Color fix for wsl machines
 if [[ -n "$WSL_DISTRO_NAME" ]] || grep -qi microsoft /proc/version &>/dev/null; then
@@ -178,12 +177,13 @@ if command -v nvim &>/dev/null; then
   export MANPAGER='nvim +Man!'
 fi
 
-# Robbyrussel-style prompt (replaces starship)
+# Git prompt — fast PROMPT_COMMAND form (no per-draw command substitution)
 if [ -f /usr/share/git/completion/git-prompt.sh ]; then
   # shellcheck source=/dev/null
   . /usr/share/git/completion/git-prompt.sh
-  PS1=' ➜ \W$(__git_ps1 " git:(%s)") '
+  PROMPT_COMMAND='__git_ps1 " ➜ \W" " " " git:(%s)"; history -a; history -n'
 else
+  PROMPT_COMMAND='history -a; history -n'
   PS1=' ➜ \W '
 fi
 
@@ -192,7 +192,6 @@ command -v gh &>/dev/null && eval "$(gh completion -s bash)"
 command -v zoxide &>/dev/null && eval "$(zoxide init --cmd cd bash)"
 
 [[ -d $HOME/.config/nvm ]] && export NVM_DIR="$HOME/.config/nvm"
-# [[ ! -f $NVM_DIR/default-packages ]] && printf "%b" "yarn" | tee "$NVM_DIR/default-packages" &>/dev/null
 # shellcheck disable=SC1091
 [[ -s $NVM_DIR/nvm.sh ]] && source "$NVM_DIR/nvm.sh" # This loads nvm
 # shellcheck disable=SC1091

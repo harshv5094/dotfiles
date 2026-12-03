@@ -2,8 +2,6 @@
 export HISTFILE="$HOME/.zsh_history"
 export HISTSIZE=5000
 export SAVEHIST=$HISTSIZE
-export HISTFILESIZE=10000
-export HISTTIMEFORMAT="%F %T " # add timestamp to history
 
 # Zsh specific history options
 setopt appendhistory sharehistory hist_ignore_space hist_ignore_all_dups hist_save_no_dups hist_find_no_dups
@@ -56,18 +54,16 @@ zinit light zsh-users/zsh-completions
 zinit light zsh-users/zsh-autosuggestions
 zinit light Aloxaf/fzf-tab
 
-# Add in snippets
+# Add in snippets (command-not-found removed: it slows startup and runs a subprocess per prompt)
 zinit snippet OMZL::git.zsh
 zinit snippet OMZL::completion.zsh
 zinit snippet OMZP::git
 zinit snippet OMZP::sudo
-zinit snippet OMZP::command-not-found
 [[ "$OSTYPE" == "linux"* ]] && zinit snippet OMZP::archlinux
 [[ "$OSTYPE" == "darwin"* ]] && zinit snippet OMZP::brew
 
 # Load compinit by default if zsh autocompletions not work
 autoload -Uz compinit && compinit
-# Some legacy shit I don't know about, added because claude suggested it
 zinit cdreplay -q
 
 # Keybindings
@@ -148,18 +144,21 @@ if [[ -n "$AUR_HELPER" ]]; then
   }
 fi
 
-# Checking for .virtualenvs for python venv
-if [[ ! -d $HOME/.virtualenvs ]]; then
-  mkdir -p "$HOME/.virtualenvs"
-fi
+# Python venv function — only runs when you call `venv_on`
+venv_on() {
+  # Ensure the virtualenvs directory exists
+  if [[ ! -d $HOME/.virtualenvs ]]; then
+    mkdir -p "$HOME/.virtualenvs"
+  fi
 
-# Activating my default base python venv
-if [[ ! -d $HOME/.virtualenvs/base ]]; then
-  python -m venv "$HOME/.virtualenvs/base"
-  alias venv_on='source "$HOME/.virtualenvs/base/bin/activate"'
-else
-  alias venv_on='source "$HOME/.virtualenvs/base/bin/activate"'
-fi
+  # Create the base venv if it doesn't exist yet
+  if [[ ! -d $HOME/.virtualenvs/base ]]; then
+    python -m venv "$HOME/.virtualenvs/base"
+  fi
+
+  # Activate it
+  source "$HOME/.virtualenvs/base/bin/activate"
+}
 
 # Color fix for wsl machines
 if [[ -n "$WSL_DISTRO_NAME" ]] || grep -qi microsoft /proc/version &>/dev/null; then
@@ -218,28 +217,21 @@ if command -v nvim &>/dev/null; then
   export MANPAGER="nvim +Man!"
 fi
 
+# Git prompt — fast precmd form (no per-draw command substitution, no status flags)
+if [ -f /usr/share/git/completion/git-prompt.sh ]; then
+  # shellcheck source=/dev/null
+  . /usr/share/git/completion/git-prompt.sh
+  setopt PROMPT_SUBST
+  precmd() { __git_ps1 " ➜ %c" " " " git:(%s)"; }
+else
+  PROMPT=' ➜ %c '
+fi
+
 command -v fzf &>/dev/null && eval "$(fzf --zsh)"
 command -v gh &>/dev/null && eval "$(gh completion -s zsh)"
 command -v zoxide &>/dev/null && eval "$(zoxide init --cmd cd zsh)"
 
-# Robbyrussel-style prompt git section (matches .bashrc: ➜ \W git:(%s))
-_git_prompt() {
-  # Not in a git repo -> show nothing
-  git rev-parse --is-inside-work-tree &>/dev/null || return 0
-
-  local ref
-  ref=$(git symbolic-ref --quiet --short HEAD 2>/dev/null) ||
-    ref=$(git rev-parse --short HEAD 2>/dev/null) ||
-    return 0
-
-  echo " git:(${ref})"
-}
-
-setopt PROMPT_SUBST
-PROMPT=' ➜ %c$(_git_prompt) '
-
 # NVM Directory
 [[ -d "$HOME/.config/nvm" ]] && export NVM_DIR="$HOME/.config/nvm"
-# [[ ! -f $NVM_DIR/default-packages ]] && printf "%b" "yarn" | tee "$NVM_DIR/default-packages" &>/dev/null
 # shellcheck disable=SC1091
 [[ -s "$NVM_DIR/nvm.sh" ]] && source "$NVM_DIR/nvm.sh" # This loads nvm
