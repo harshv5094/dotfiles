@@ -3,29 +3,70 @@
 # SCRIPT NAME: yt-search
 # AUTHOR: Harsh Vyapari (@harshv5094)
 
-# Checking for dependencies
-dependency_list=("yt-dlp" "fzf" "mpv")
+history_file="$HOME/.ytsearch.txt"
+
+# Player selection. On WSL, prefer the Windows mpv.exe: it decodes and
+# plays audio natively on Windows instead of going through WSLg.
+player=(mpv)
+if [[ -n "$WSL_DISTRO_NAME" ]] || grep -qi microsoft /proc/version 2>/dev/null; then
+  command -v mpv.exe &>/dev/null && player=(mpv.exe)
+fi
+
+usage() {
+  printf "%b\n" "Usage: yt-search <query>" \
+    "       yt-search -h|--history [filter]"
+}
+
+if [[ $# -eq 0 ]]; then
+  usage
+  exit 1
+fi
+
+mode=search
+if [[ $1 == "-h" || $1 == "--history" ]]; then
+  mode=history
+  shift
+fi
+
+# mpv.exe resolves YouTube itself, so it needs the Windows yt-dlp too.
+dependency_list=("fzf" "${player[0]}")
+if [[ $mode == search ]]; then
+  dependency_list+=("yt-dlp")
+  if [[ ${player[0]} == mpv.exe ]]; then
+    dependency_list+=("yt-dlp.exe")
+  fi
+fi
 
 # A safe exit loop for checking dependencies
-for applications in "${dependency_list[@]}"; do
-  if ! command -v "$applications" &>/dev/null; then
-    printf "%b\n" "applications not found. Install it first."
+for application in "${dependency_list[@]}"; do
+  if ! command -v "$application" &>/dev/null; then
+    printf 'Error: %s not found. Install it first.\n' "$application" >&2
     exit 1
   fi
 done
 
 cat <<'EOF'
-__   _______   _____                     _     
-\ \ / /_   _| /  ___|                   | |    
- \ V /  | |   \ `--.  ___  __ _ _ __ ___| |__  
-  \ /   | |    `--. \/ _ \/ _` | '__/ __| '_ \ 
-  | |   | |   /\__/ /  __/ (_| | | | (__| | | |
-  \_/   \_/   \____/ \___|\__,_|_|  \___|_| |_|
+__   _______ _____                     _     
+\ \ / /_   _/  ___|                   | |    
+ \ V /  | | \ `--.  ___  __ _ _ __ ___| |__  
+  \ /   | |  `--. \/ _ \/ _` | '__/ __| '_ \ 
+  | |   | | /\__/ /  __/ (_| | | | (__| | | |
+  \_/   \_/ \____/ \___|\__,_|_|  \___|_| |_|
+                                                                                          
 EOF
+
+play_url() {
+  local url="$1"
+  if command -v hyprctl &>/dev/null; then
+    hyprctl dispatch "hl.dsp.exec_cmd('mpv $url', { workspace = 10 })"
+  else
+    "${player[@]}" "$url"
+  fi
+}
 
 # Function to fetch search results
 search_youtube() {
-  query="$1"
+  local query="$1"
   yt-dlp "ytsearch6:${query}" \
     --flat-playlist \
     --print "%(id)s|%(title)s|%(channel)s|%(duration_string)s" \
@@ -34,9 +75,38 @@ search_youtube() {
     --quiet
 }
 
-if [[ $# -eq 0 ]]; then
-  printf "%b\n" "Usage: yt-search <query>"
-  exit 1
+if [[ $mode == history ]]; then
+  if [[ ! -s $history_file ]]; then
+    printf "%b\n" "No history yet. Play something with: yt-search <query>"
+    exit 1
+  fi
+
+  fzf_opts=(
+    --delimiter '\t'
+    --with-nth 1
+    --preview 'printf "%b\n" "Title: {1}\nURL: {2}"'
+    --preview-window 'bottom'
+    --height 80%
+    --layout reverse
+    --header 'Select saved video to play (Ctrl-C to cancel)'
+  )
+  [[ $# -gt 0 ]] && fzf_opts+=(--query "$*")
+
+  # Newest first; tab-split so titles containing " - " stay intact
+  selected=$(tac "$history_file" |
+    sed 's/[[:space:]]* - \(https:\/\/[^ ]*\)$/\t\1/' |
+    fzf "${fzf_opts[@]}")
+
+  if [[ -z $selected ]]; then
+    printf "%b\n" "Not selected, exiting..."
+    exit 0
+  fi
+
+  video_title=${selected%%$'\t'*}
+  video_url=${selected##*$'\t'}
+  echo "Playing: $video_title"
+  play_url "$video_url"
+  exit 0
 fi
 
 query="$*"
@@ -58,34 +128,19 @@ selected=$(echo "$results" | fzf \
   --layout reverse \
   --header 'Select video to play (Ctrl-C to cancel)')
 
-if [[ -n "$selected" ]]; then
-  video_id=$(echo "$selected" | cut -d'|' -f1)
-  video_title=$(echo "$selected" | cut -d'|' -f2)
-  video_url="https://youtube.com/watch?v=${video_id}"
-  echo "Playing: $video_title"
-
-  history_file="$HOME/.ytsearch.txt"
-
-  # Saving temporary history in $HOME/.ytsearch.txt
-  if [[ ! -f $history_file ]]; then
-    touch "$history_file"
-    if ! grep -q "$video_title" "$history_file"; then
-      echo "$video_title - $video_url" >>"$history_file"
-    fi
-  else
-    if ! grep -q "$video_title" "$HOME/.ytsearch.txt"; then
-      echo "$video_title - $video_url" >>"$history_file"
-    fi
-  fi
-else
+if [[ -z "$selected" ]]; then
   printf "%b\n" "Not selected, exiting..."
   exit 0
 fi
 
-if command -v hyprctl &>/dev/null; then
-  #shellcheck disable=SC2086
-  #shellcheck disable=SC2027
-  hyprctl dispatch "hl.dsp.exec_cmd('mpv "$video_url"', { workspace = 10 })"
-else
-  mpv "$video_url"
-fi
+video_id=$(echo "$selected" | cut -d'|' -f1)
+video_title=$(echo "$selected" | cut -d'|' -f2)
+video_url="https://youtube.com/watch?v=${video_id}"
+echo "Playing: $video_title"
+
+# Saving temporary history in $HOME/.ytsearch.txt
+touch "$history_file"
+grep -qF "$video_title" "$history_file" ||
+  printf '%s - %s\n' "$video_title" "$video_url" >>"$history_file"
+
+play_url "$video_url"
