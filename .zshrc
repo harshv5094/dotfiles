@@ -170,6 +170,8 @@ venv_on() {
 # Color fix for wsl machines
 if [[ -n "$WSL_DISTRO_NAME" ]] || grep -qi microsoft /proc/version &>/dev/null; then
   export COLORTERM="truecolor"
+  export GALLIUM_DRIVER=d3d12
+  export LIBVA_DRIVER_NAME=d3d12
 fi
 
 # Alias for quickly listening a single song
