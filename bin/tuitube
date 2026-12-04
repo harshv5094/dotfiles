@@ -1,0 +1,353 @@
+#!/usr/bin/env bash
+
+# SCRIPT NAME: tuitube
+# AUTHOR: Harsh Vyapari (@harshv5094)
+
+history_file="$HOME/.tuitube.txt"
+default_audio_dir="$HOME/Music/"
+default_video_dir="$HOME/Videos/"
+
+# Player selection. On WSL, prefer the Windows mpv.exe: it decodes and
+# plays audio natively on Windows instead of going through WSLg.
+player=(mpv)
+if [[ -n "$WSL_DISTRO_NAME" ]] || grep -qi microsoft /proc/version 2>/dev/null; then
+  command -v mpv.exe &>/dev/null && player=(mpv.exe)
+fi
+
+usage() {
+  printf "%b\n" \
+    "Usage: tuitube <query>" \
+    "       tuitube -s|--search <query>" \
+    "       tuitube -h|--history [filter]" \
+    "       tuitube -d|--download <query|url> [-p|--path]" \
+    "       tuitube -h|--history -d|--download [filter] [-p|--path]" \
+    "" \
+    "Options:" \
+    "  -s, --search    Search YouTube (default)" \
+    "  -h, --history   Pick from saved history" \
+    "  -d, --download  Download the selected item" \
+    "  -p, --path      Choose the folder with fzf (default: ~/Music/ audio, ~/Videos/ video)" \
+    "      --help      Show this help"
+}
+
+if [[ $# -eq 0 ]]; then
+  usage
+  exit 1
+fi
+
+mode=search
+mode_set=false
+download=false
+choose_path=false
+query_parts=()
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+  -s | --search)
+    if [[ $mode_set == true && $mode != search ]]; then
+      printf 'Error: --search and --history cannot be combined.\n' >&2
+      exit 1
+    fi
+    mode=search
+    mode_set=true
+    ;;
+  -h | --history)
+    if [[ $mode_set == true && $mode != history ]]; then
+      printf 'Error: --search and --history cannot be combined.\n' >&2
+      exit 1
+    fi
+    mode=history
+    mode_set=true
+    ;;
+  -d | --download)
+    download=true
+    ;;
+  -p | --path)
+    choose_path=true
+    ;;
+  --help)
+    usage
+    exit 0
+    ;;
+  --)
+    shift
+    query_parts+=("$@")
+    break
+    ;;
+  -*)
+    printf 'Error: unknown option: %s\n\n' "$1" >&2
+    usage >&2
+    exit 1
+    ;;
+  *)
+    query_parts+=("$1")
+    ;;
+  esac
+  shift
+done
+
+query="${query_parts[*]}"
+
+if [[ $choose_path == true && $download != true ]]; then
+  printf 'Error: --path requires --download.\n' >&2
+  exit 1
+fi
+
+if [[ $mode == search && -z $query ]]; then
+  usage
+  exit 1
+fi
+
+# Dependencies are only required for the mode being used.
+dependency_list=(fzf)
+if [[ $download == true ]]; then
+  dependency_list+=(yt-dlp ffmpeg)
+else
+  dependency_list+=("${player[0]}")
+  # Searching always uses the Linux yt-dlp, even when playback is mpv.exe.
+  if [[ $mode == search ]]; then
+    dependency_list+=(yt-dlp)
+  fi
+  # mpv.exe resolves URLs itself through the Windows yt-dlp.
+  if [[ ${player[0]} == mpv.exe ]]; then
+    dependency_list+=(yt-dlp.exe)
+  fi
+fi
+
+# A safe exit loop for checking dependencies
+for application in "${dependency_list[@]}"; do
+  if ! command -v "$application" &>/dev/null; then
+    printf 'Error: %s not found. Install it first.\n' "$application" >&2
+    exit 1
+  fi
+done
+
+cat <<'EOF'
+_         _ _         _          
+| |       (_) |       | |         
+| |_ _   _ _| |_ _   _| |__   ___ 
+| __| | | | | __| | | | '_ \ / _ \
+| |_| |_| | | |_| |_| | |_) |  __/
+ \__|\__,_|_|\__|\__,_|_.__/ \___| 
+EOF
+
+play_url() {
+  local url="$1"
+  if command -v hyprctl &>/dev/null; then
+    hyprctl dispatch "hl.dsp.exec_cmd('mpv $url', { workspace = 10 })"
+  else
+    "${player[@]}" "$url"
+  fi
+}
+
+# Function to fetch search results
+search_youtube() {
+  local search_query="$1"
+  yt-dlp "ytsearch6:${search_query}" \
+    --flat-playlist \
+    --print "%(id)s|%(title)s|%(channel)s|%(duration_string)s" \
+    --playlist-end 6 \
+    --skip-download \
+    --quiet
+}
+
+select_history() {
+  local fzf_opts action=play
+  if [[ ! -s $history_file ]]; then
+    printf "%b\n" "No history yet. Play something with: tuitube <query>" >&2
+    return 1
+  fi
+
+  [[ $download == true ]] && action=download
+
+  fzf_opts=(
+    --delimiter '\t'
+    --with-nth 1
+    --preview 'printf "%b\n" "Title: {1}\nURL: {2}"'
+    --preview-window 'bottom'
+    --height 80%
+    --layout reverse
+    --header "Select saved video to ${action} (Ctrl-C to cancel)"
+  )
+  [[ -n $query ]] && fzf_opts+=(--query "$query")
+
+  # Newest first; tab-split so titles containing " - " stay intact
+  tac "$history_file" |
+    sed 's/[[:space:]]* - \(https:\/\/[^ ]*\)$/\t\1/' |
+    fzf "${fzf_opts[@]}" || true
+}
+
+select_search_result() {
+  local results action=play
+  [[ $download == true ]] && action=download
+  printf 'Searching for: %s...\n' "$query" >&2
+
+  # Fetch results from youtube
+  results=$(search_youtube "$query")
+  if [[ -z $results ]]; then
+    printf 'No results found\n' >&2
+    return 1
+  fi
+
+  printf '%s\n' "$results" | fzf \
+    --delimiter '|' \
+    --with-nth 2 \
+    --preview 'printf "%b\n" "URL: https://youtube.com/watch?v={1}\nTitle: {2}\nChannel: {3}\nDuration: {4}"' \
+    --preview-window 'bottom' \
+    --height 80% \
+    --layout reverse \
+    --header "Select video to ${action} (Ctrl-C to cancel)" || true
+}
+
+choose_media_type() {
+  printf '%s\n' "Audio (mp3)" "Video (mp4)" |
+    fzf \
+      --height 40% \
+      --layout reverse \
+      --prompt 'Format> ' \
+      --header 'Download as (Ctrl-C to cancel)'
+}
+
+choose_download_dir() {
+  local dirs selected typed choice
+  if command -v fd &>/dev/null; then
+    dirs=$(fd --type d --absolute-path . "$HOME" 2>/dev/null)
+  else
+    dirs=$(find "$HOME" -mindepth 1 -type d -not -path '*/.*' 2>/dev/null)
+  fi
+  [[ -z $dirs ]] && dirs="$HOME"
+
+  selected=$(printf '%s\n' "$dirs" | fzf \
+    --height 80% \
+    --layout reverse \
+    --print-query \
+    --prompt 'Folder> ' \
+    --header 'Select a folder or type a path (Ctrl-C to cancel)' \
+    --preview 'ls -la -- {}' \
+    --preview-window 'right:50%')
+  [[ -z $selected ]] && return 1
+
+  typed=$(printf '%s\n' "$selected" | sed -n '1p')
+  choice=$(printf '%s\n' "$selected" | sed -n '2p')
+
+  if [[ -n $choice ]]; then
+    printf '%s\n' "$choice"
+  elif [[ -n $typed ]]; then
+    printf '%s\n' "$typed"
+  else
+    return 1
+  fi
+}
+
+resolve_download_dir() {
+  local dir="$1"
+  if [[ $dir == "~"* ]]; then
+    dir="${dir/#\~/$HOME}"
+  fi
+  if [[ $dir != /* ]]; then
+    dir="$HOME/$dir"
+  fi
+  mkdir -p "$dir" || return 1
+  printf '%s\n' "$dir"
+}
+
+download_audio() {
+  local url="$1"
+  local dir="${2%/}"
+  printf 'Downloading audio to: %s\n' "$dir"
+  yt-dlp -x \
+    --audio-format mp3 \
+    --audio-quality 0 \
+    --convert-thumbnails jpg \
+    --ppa "ThumbnailsConvertor+ffmpeg_o:-vf crop='ih:ih'" \
+    --embed-thumbnail \
+    --embed-metadata \
+    --sponsorblock-remove all \
+    --parse-metadata "%(title)s:%(title)s" \
+    --parse-metadata "%(artist)s:%(artist)s" \
+    --output "${dir}/%(title)s.%(ext)s" \
+    "$url"
+}
+
+download_video() {
+  local url="$1"
+  local dir="${2%/}"
+  printf 'Downloading video to: %s\n' "$dir"
+  yt-dlp -f "bv*+ba/b" \
+    --merge-output-format mp4 \
+    --convert-thumbnails jpg \
+    --embed-thumbnail \
+    --embed-metadata \
+    --sponsorblock-remove all \
+    --output "${dir}/%(title)s.%(ext)s" \
+    "$url"
+}
+
+if [[ $mode == history ]]; then
+  selected=$(select_history) || exit 1
+  if [[ -z $selected ]]; then
+    printf "%b\n" "Not selected, exiting..."
+    exit 0
+  fi
+
+  video_title=${selected%%$'\t'*}
+  video_url=${selected##*$'\t'}
+else
+  # A direct URL only skips search when downloading.
+  if [[ $download == true && $query =~ ^https?:// ]]; then
+    video_title="$query"
+    video_url="$query"
+  else
+    selected=$(select_search_result) || exit 1
+    if [[ -z $selected ]]; then
+      printf "%b\n" "Not selected, exiting..."
+      exit 0
+    fi
+
+    video_id=$(printf '%s\n' "$selected" | cut -d'|' -f1)
+    video_title=$(printf '%s\n' "$selected" | cut -d'|' -f2)
+    video_url="https://youtube.com/watch?v=${video_id}"
+  fi
+fi
+
+if [[ $download == true ]]; then
+  media_type=$(choose_media_type)
+  if [[ -z $media_type ]]; then
+    printf "%b\n" "Not selected, exiting..."
+    exit 0
+  fi
+
+  if [[ $choose_path == true ]]; then
+    download_dir=$(choose_download_dir) || {
+      printf "%b\n" "Not selected, exiting..."
+      exit 0
+    }
+  else
+    case "$media_type" in
+    Audio*) download_dir="$default_audio_dir" ;;
+    Video*) download_dir="$default_video_dir" ;;
+    esac
+  fi
+
+  resolved_dir=$(resolve_download_dir "$download_dir") || {
+    printf 'Error: could not create download directory: %s\n' "$download_dir" >&2
+    exit 1
+  }
+  download_dir="$resolved_dir"
+
+  case "$media_type" in
+  Audio*) download_audio "$video_url" "$download_dir" ;;
+  Video*) download_video "$video_url" "$download_dir" ;;
+  esac
+  exit 0
+fi
+
+# Only played search results are saved to history.
+if [[ $mode == search ]]; then
+  touch "$history_file"
+  grep -qF -- "$video_title" "$history_file" ||
+    printf '%s - %s\n' "$video_title" "$video_url" >>"$history_file"
+fi
+
+printf 'Playing: %s\n' "$video_title"
+play_url "$video_url"
