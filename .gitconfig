@@ -1,12 +1,22 @@
+[user]
+  name = Harsh Vyapari
+  email = harshv5094@gmail.com
+  signingKey = A897C10C48C4E722
+
+# Setup signed commit using gpg keys
+[commit]
+  gpgsign = true
+
+; Uncomment this for windows and install both gpg and gpg4win
+; [gpg]
+; 	program = C:\\Program Files\\Gpg4win\\..\\GnuPG\\bin\\gpg.exe
+
 [push]
   default = simple
   autoSetupRemote = true
 
 [init]
   defaultBranch = main
-
-[diff]
-  tool = nvimdiff
 
 [core]
   excludesfiles = ~/.gitignore
@@ -45,6 +55,12 @@
   # removing reflog content 
   ref-prune-now = !git reflog expire --expire=now --expire-unreachable=now --all && git gc --prune=now --aggressive
 
+[diff]
+  tool = nvimdiff
+
+[difftool]
+  prompt = false
+  trustExitCode = true
 
 [difftool "nvimdiff"]
   cmd = nvim -d "$LOCAL" "$REMOTE"
@@ -53,21 +69,18 @@
   cmd = nvim -d "$LOCAL" "$REMOTE" -ancestor "$BASE" -merge "$MERGED"
   trustExitCode = true
 
-[user]
-  name = Harsh Vyapari
-  email = harshv5094@gmail.com
-  signingKey = A897C10C48C4E722
-
-# Setup signed commit using gpg keys
-[commit]
-  gpgsign = true
+; [diff]
+;   tool = kitty
+;   guitool = kitty.gui
+;
+; [difftool "kitty"]
+;   cmd = kitten diff $LOCAL $REMOTE
+;
+; [difftool "kitty.gui"]
+;   cmd = kitten diff $LOCAL $REMOTE
 
 [filter "lfs"]
   process = git-lfs filter-process
   required = true
   clean = git-lfs clean -- %f
   smudge = git-lfs smudge -- %f
-
-# Uncomment this for windows and install both gpg and gpg4win
-# [gpg]
-# 	program = C:\\Program Files\\Gpg4win\\..\\GnuPG\\bin\\gpg.exe
