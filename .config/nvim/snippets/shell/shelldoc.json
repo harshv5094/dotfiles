@@ -1,6 +1,6 @@
 {
   "shebang": {
-    "prefix": "#!/usr/bin/env",
+    "prefix": "#!",
     "body": [
       "#!/usr/bin/env ${1:sh}",
       "#",
