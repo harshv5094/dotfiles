@@ -32,8 +32,9 @@ if have pacman; then
   $ESCALATION_TOOL pacman -S --needed --noconfirm stow tree git github-cli \
     wget curl curl-impersonate zip unzip ripgrep fzf sox bat eza lazygit btop fd \
     zoxide yt-dlp xsel fastfetch openssh tldr ncdu \
-    trash-cli usbutils imagemagick man-db vdpauinfo \
-    bash-completion neovim base-devel pass jq cmake net-tools e2fsprogs pacman-contrib namcap devtools
+    trash-cli usbutils imagemagick man-db vdpauinfo tree-sitter-cli luarocks \
+    bash-completion neovim base-devel pass jq cmake \
+    net-tools e2fsprogs pacman-contrib namcap devtools
 elif have apt; then
   $ESCALATION_TOOL apt update && $ESCALATION_TOOL apt upgrade
   $ESCALATION_TOOL apt install -y stow neovim tree pass git gh trash-cli \
