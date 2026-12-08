@@ -38,8 +38,8 @@ EOF
 fi
 
 ## -- Adding default package for nvm -- #
-if [[ ! -f "$HOME/.config/nvm/default-packages" ]]; then
-  cat <<EOF | tee -a "$HOME/.config/nvm/default-packages"
-yarn
-EOF
-fi
+# if [[ ! -f "$HOME/.config/nvm/default-packages" ]]; then
+#   cat <<EOF | tee -a "$HOME/.config/nvm/default-packages"
+# yarn
+# EOF
+# fi
