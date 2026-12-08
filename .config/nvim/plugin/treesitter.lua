@@ -50,7 +50,9 @@ end
 -- Author: https://github.com/mks-h
 if pcall(require, "treesitter-autoinstall") then
 	require("treesitter-autoinstall").setup({
-		ignore = {},
+		ignore = {
+			"tsv",
+		},
 		highlight = true,
 		regex = {},
 	})
