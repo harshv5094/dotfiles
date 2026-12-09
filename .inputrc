@@ -12,5 +12,8 @@ set show-all-if-ambiguous On
 "\ep": history-search-backward
 "\en": history-search-forward
 
+# Alt+l clear screen usign alt key
+"\el": clear-screen
+
 # Edit current command line in $EDITOR
 "\C-xe": edit-and-execute-command
