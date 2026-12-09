@@ -242,7 +242,7 @@ if [ -f /usr/share/git/completion/git-prompt.sh ]; then
     PROMPT="%n:%c"
     if [[ -n "${__git_ps1_branch_name-}" ]]; then
       PROMPT+=" git:(${__git_ps1_branch_name})"
-      __dotfiles_git_dirty && PROMPT+=" *"
+      __dotfiles_git_dirty && PROMPT+="*"
     fi
     PROMPT+=' %(!.#.$) '
   }

@@ -190,10 +190,9 @@ if [ -f /usr/share/git/completion/git-prompt.sh ]; then
 
   __dotfiles_prompt() {
     unset __git_ps1_branch_name
-    __git_ps1 "\u:\W" "" " git:(%s"
+    __git_ps1 "\u:\W" "" " git:(%s)"
     if [ -n "${__git_ps1_branch_name-}" ]; then
-      PS1+=")"
-      __dotfiles_git_dirty && PS1+=" *"
+      __dotfiles_git_dirty && PS1+="*"
     fi
     PS1+=' \$ '
   }
