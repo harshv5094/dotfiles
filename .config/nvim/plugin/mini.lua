@@ -1,6 +1,5 @@
 -- List of mini plugins that I want to load with default settings
 local mini_plugins = {
-	"mini.starter",
 	"mini.pairs",
 	"mini.indentscope",
 	"mini.icons",
