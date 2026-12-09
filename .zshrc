@@ -226,15 +226,29 @@ if command -v nvim &>/dev/null; then
   export MANPAGER="nvim +Man!"
 fi
 
-# Git prompt — fast precmd form (no per-draw command substitution, no status flags)
+# Git prompt — robbyrussell-style colors, branch and directory behavior preserved
 if [ -f /usr/share/git/completion/git-prompt.sh ]; then
   # shellcheck source=/dev/null
   . /usr/share/git/completion/git-prompt.sh
   setopt PROMPT_SUBST
-  precmd() { __git_ps1 " ➜ %c" " " " git:(%s)"; }
+
+  __dotfiles_git_dirty() {
+    [[ -n "$(GIT_OPTIONAL_LOCKS=0 command git status --porcelain --ignore-submodules -unormal 2>/dev/null)" ]]
+  }
+
+  precmd() {
+    unset __git_ps1_branch_name
+    __git_ps1 "" "" "%s"
+    PROMPT="%n:%c"
+    if [[ -n "${__git_ps1_branch_name-}" ]]; then
+      PROMPT+=" git:(${__git_ps1_branch_name})"
+      __dotfiles_git_dirty && PROMPT+=" *"
+    fi
+    PROMPT+=' %(!.#.$) '
+  }
 else
   # shellcheck disable=SC2034
-  PROMPT=' ➜ %c '
+  PROMPT='%n:%c %(!.#.$) '
 fi
 
 command -v fzf &>/dev/null && eval "$(fzf --zsh)"
