@@ -179,14 +179,28 @@ if command -v nvim &>/dev/null; then
   export MANPAGER='nvim +Man!'
 fi
 
-# Git prompt — fast PROMPT_COMMAND form (no per-draw command substitution)
+# Git prompt — robbyrussell-style colors, branch and directory behavior preserved
 if [ -f /usr/share/git/completion/git-prompt.sh ]; then
   # shellcheck source=/dev/null
   . /usr/share/git/completion/git-prompt.sh
-  PROMPT_COMMAND='__git_ps1 " ➜ \W" " " " git:(%s)"; history -a; history -n'
+
+  __dotfiles_git_dirty() {
+    [ -n "$(GIT_OPTIONAL_LOCKS=0 command git status --porcelain --ignore-submodules -unormal 2>/dev/null)" ]
+  }
+
+  __dotfiles_prompt() {
+    unset __git_ps1_branch_name
+    __git_ps1 "\u:\W" "" " git:(%s"
+    if [ -n "${__git_ps1_branch_name-}" ]; then
+      PS1+=")"
+      __dotfiles_git_dirty && PS1+=" *"
+    fi
+    PS1+=' \$ '
+  }
+  PROMPT_COMMAND='__dotfiles_prompt; history -a; history -n'
 else
   PROMPT_COMMAND='history -a; history -n'
-  PS1=' ➜ \W '
+  PS1='\u:\W \$ '
 fi
 
 command -v fzf &>/dev/null && eval "$(fzf --bash)"
