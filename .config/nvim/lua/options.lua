@@ -28,8 +28,8 @@ vim.g.maplocalleader = "\\" -- use backslash as the local leader key
 vim.o.ignorecase = true -- ignore case when searching
 vim.o.smartcase = true -- respect case when the search contains uppercase
 vim.o.inccommand = "split" -- preview substitutions live in a split window
-vim.opt.path:append({ "**" }) -- search recursively through subdirectories
-vim.opt.wildignore:append({ "*/node_modules/*", "*/.git/*" }) -- skip node_modules and .git in completion
+vim.opt.path = { "**" } -- search recursively through subdirectories
+vim.opt.wildignore = { "*/node_modules/*", "*/.git/*" } -- skip node_modules and .git in completion
 vim.o.expandtab = true -- insert spaces instead of tab characters
 vim.o.shiftwidth = 2 -- use 2 spaces for each autoindent step
 vim.o.tabstop = 2 -- display a tab character as 2 spaces
