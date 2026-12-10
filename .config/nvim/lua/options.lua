@@ -39,7 +39,7 @@ vim.o.confirm = true -- ask to save changes instead of failing on quit
 vim.opt.formatoptions:append("r") -- continue comments when pressing enter in insert mode
 vim.opt.completeopt = { "menu", "menuone", "noselect", "popup", "fuzzy" } -- configure insert-mode completion behavior
 vim.o.foldmethod = "expr" -- Use expression for folding
-vim.o.foldexpr = "v:lua.vim.treesitter.foldexpr()" -- Use treesitter for folding
+vim.o.foldexpr = vim.treesitter.foldexpr -- Use treesitter for folding
 vim.o.foldlevel = 99 -- open all folds by default
 
 -- appearance
@@ -82,13 +82,6 @@ vim.o.undofile = true -- persist undo history across sessions
 vim.o.swapfile = false -- Don't need swapfile backup never asked for it
 vim.o.writebackup = false -- Disable writing backup file for config
 vim.opt.sessionoptions = { "buffers", "curdir", "tabpages", "winsize", "help", "globals", "skiprtp", "folds" } -- choose what a session saves
-
--- file explorer
-vim.g.netrw_liststyle = 3 -- show netrw entries as a tree
-vim.g.netrw_banner = 1 -- show the netrw banner
-vim.g.netrw_winsize = 25 -- set the netrw window width to 25%
-vim.g.netrw_browse_split = 0 -- open netrw files in the current window
-vim.g.netrw_altfile = 1 -- use the alternate file when opening from netrw
 
 -- commands
 vim.api.nvim_create_user_command("LspLog", function()
