@@ -18,7 +18,7 @@ require("vim._core.ui2").enable({
 		},
 		-- Options related to message window.
 		pager = {
-			height = 0.2,
+			height = 0.4,
 		},
 	},
 })
