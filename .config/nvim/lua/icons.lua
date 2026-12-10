@@ -9,6 +9,7 @@ local M = {
 		dot = "",
 		vertical_bar = "┃",
 		underscore = "_",
+		location = " ",
 	},
 
 	-- Diagnostics Icons
