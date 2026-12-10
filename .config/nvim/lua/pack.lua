@@ -3,8 +3,6 @@
 -- Load from init.lua with: require('pack')
 -- Verify the vim.pack API against `:h vim.pack` in your version.
 
--- TODO: Keep it until there is any default name after v0.13 release
-
 local function installed_names()
 	local names = {}
 	for _, p in ipairs(vim.pack.get()) do

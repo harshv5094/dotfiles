@@ -9,7 +9,6 @@ if pcall(require, "nvim-treesitter") then
 		"yaml",
 		"toml",
 		"vim",
-		"diff",
 		"vimdoc",
 		"lua",
 		"luadoc",
