@@ -74,8 +74,9 @@ if pcall(require, "mini.files") then
 			for _, win_id in ipairs(wins) do
 				local config = vim.api.nvim_win_get_config(win_id)
 				config.relative = "editor"
-				config.row = 1 -- just below the top edge (tabline/border space)
+				config.row = 2 -- just below the top edge (tabline/border space)
 				config.col = col
+				---@diagnostic disable-next-line:assign-type-mismatch
 				config.border = "rounded"
 				vim.api.nvim_win_set_config(win_id, config)
 				col = col + vim.api.nvim_win_get_width(win_id) + 2
