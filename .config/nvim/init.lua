@@ -4,7 +4,24 @@ if vim.loader then
 end
 
 -- Enable ui2 since v0.13 has fixes now
-require("vim._core.ui2").enable()
+require("vim._core.ui2").enable({
+	enable = true,
+	msg = {
+		targets = { default = "cmd" },
+		-- Options related to dialog window.
+		dialog = {
+			height = 0.5,
+		},
+		-- Options related to msg window.
+		msg = {
+			height = 0.5,
+		},
+		-- Options related to message window.
+		pager = {
+			height = 0.2,
+		},
+	},
+})
 
 -- Bootstrap my config
 require("options")
