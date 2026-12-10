@@ -3,6 +3,9 @@ if vim.loader then
 	vim.loader.enable()
 end
 
+-- Enable ui2 since v0.13 has fixes now
+require("vim._core.ui2").enable()
+
 -- Bootstrap my config
 require("options")
 require("autocmds")
