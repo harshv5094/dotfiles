@@ -7,6 +7,8 @@ local M = {
 		buffers = "",
 		tree = "󰙅 ",
 		dot = "",
+		vertical_bar = "┃",
+		underscore = "_",
 	},
 
 	-- Diagnostics Icons
