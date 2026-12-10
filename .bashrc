@@ -199,7 +199,7 @@ if [ -f /usr/share/git/completion/git-prompt.sh ]; then
   PROMPT_COMMAND='__dotfiles_prompt; history -a; history -n'
 else
   PROMPT_COMMAND='history -a; history -n'
-  PS1='\w \$ '
+  PS1='\W \$ '
 fi
 
 command -v fzf &>/dev/null && eval "$(fzf --bash)"
