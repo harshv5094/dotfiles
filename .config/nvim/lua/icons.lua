@@ -1,7 +1,6 @@
 local M = {
 	-- Misc Icons
 	misc = {
-		clock = "  ",
 		nvim = " ",
 		search = "",
 		box = "󰏗",
