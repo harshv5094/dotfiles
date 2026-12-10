@@ -8,11 +8,7 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 	group = augroup("HighlightOnYank"),
 	pattern = "*",
 	callback = function()
-		if vim.fn.has("nvim-0.13") == 1 then
-			vim.hl.hl_op()
-		else
-			(vim.hl or vim.highlight).on_yank()
-		end
+		vim.hl.hl_op()
 	end,
 })
 
@@ -74,7 +70,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
 		for _, map in ipairs(lsp_keymaps) do
 			vim.keymap.set(map[1], map[2], map[3], {
-				buffer = ev.buf,
+				buf = ev.buf,
 				desc = map[4],
 				nowait = map.nowait,
 			})
