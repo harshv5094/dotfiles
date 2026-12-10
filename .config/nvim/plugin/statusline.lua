@@ -79,7 +79,7 @@ MiniStatusline.setup({
 				"%=",
 				{ hl = "MiniStatuslineFilename", strings = { spell_str(), diff_str } },
 				{ hl = "MiniStatuslineDevinfo", strings = { "%p%%" } },
-				{ hl = mode_hl, strings = { location } },
+				{ hl = mode_hl, strings = { icons.misc.location .. location } },
 			})
 		end,
 		inactive = function()
