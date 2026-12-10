@@ -45,13 +45,6 @@ local function trim_left(s)
 	return (s:gsub("^%s+", ""))
 end
 
-local function spell_str()
-	if not vim.wo.spell then
-		return ""
-	end
-	return MiniStatusline.is_truncated(120) and "S" or "SPELL"
-end
-
 MiniStatusline.setup({
 	content = {
 		active = function()
@@ -69,6 +62,7 @@ MiniStatusline.setup({
 			}))
 			local filename = MiniStatusline.section_filename({ trunc_width = 140 })
 			local diff_str = trim_left(MiniStatusline.section_diff({ trunc_width = 75, icon = "" }))
+			local spell = vim.wo.spell and icons.kinds.Spell or ""
 			local location = "%l:%c"
 
 			return MiniStatusline.combine_groups({
@@ -77,8 +71,8 @@ MiniStatusline.setup({
 				"%<",
 				{ hl = "MiniStatuslineFilename", strings = { filename } },
 				"%=",
-				{ hl = "MiniStatuslineFilename", strings = { spell_str(), diff_str } },
-				{ hl = "MiniStatuslineDevinfo", strings = { "%p%%" } },
+				{ hl = "MiniStatuslineFilename", strings = { diff_str } },
+				{ hl = "MiniStatuslineDevinfo", strings = { spell, "%p%%" } },
 				{ hl = mode_hl, strings = { icons.misc.location .. location } },
 			})
 		end,
