@@ -7,7 +7,7 @@ end
 require("vim._core.ui2").enable({
 	enable = true,
 	msg = {
-		targets = { default = "cmd" },
+		targets = "cmd",
 		-- Options related to dialog window.
 		dialog = {
 			height = 0.5,
