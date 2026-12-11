@@ -6,3 +6,6 @@
 
 # All btop logs file
 .config/btop/btop.log
+
+# Exclude modues directory
+.config/PowerShell/Modules/
