@@ -239,7 +239,7 @@ if [ -f /usr/share/git/completion/git-prompt.sh ]; then
   precmd() {
     unset __git_ps1_branch_name
     __git_ps1 "" "" "%s"
-    PROMPT="%c"
+    PROMPT=" %c"
     if [[ -n "${__git_ps1_branch_name-}" ]]; then
       PROMPT+=" git:(${__git_ps1_branch_name})"
       __dotfiles_git_dirty && PROMPT+="*"
@@ -248,7 +248,7 @@ if [ -f /usr/share/git/completion/git-prompt.sh ]; then
   }
 else
   # shellcheck disable=SC2034
-  PROMPT='%c %(!.#.$) '
+  PROMPT=' %c %(!.#.$) '
 fi
 
 command -v fzf &>/dev/null && eval "$(fzf --zsh)"
