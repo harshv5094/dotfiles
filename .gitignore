@@ -43,3 +43,6 @@
 .config/emacs/custom.el
 .config/emacs/.lsp-session-*
 .config/emacs/*.elc
+.config/emacs/.#*
+.config/emacs/#*#
+
