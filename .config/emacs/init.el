@@ -20,5 +20,4 @@
 (load-theme 'tango-dark)
 
 ;; Setting my favorite fonts
-(set-face-attribute 'default nil :font "Maple Mono NF" :height 100)
-
+(set-face-attribute 'default nil :font "Maple Mono NF" :height 120)
