@@ -59,4 +59,11 @@
   :config
   (savehist-mode 1))
 
+;; Installing orderless, a plugin which allows me to randomly select from M-x
+;; LINK: https://youtu.be/btAOBkcLEkg?si=MLkFiov9fPxd7rFi&t=4695
+(use-package orderless
+  :ensure t
+  :config
+  (setq completion-styles '(orderless basic))
+  (setq completion-category-defaults nil))
 ;;; init.el ends here
