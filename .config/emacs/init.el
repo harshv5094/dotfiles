@@ -1,29 +1,28 @@
-;;; -*- lexical-binding: t -*-
-;; Load all custom config in custom.el, creating the file if missing
-(let ((custom-file-path (expand-file-name "custom.el" user-emacs-directory)))
+;;; init.el --- My Emacs configuration -*- lexical-binding: t; -*-
+
+;; Load all custom config in my-custom.el, creating the file if missing
+(let ((custom-file-path (expand-file-name "my-custom.el" user-emacs-directory)))
   (unless (file-exists-p custom-file-path)
     (with-temp-file custom-file-path
-      (insert ";;; custom.el --- Custom configuration -*- lexical-binding: t; -*-\n\n"
+      (insert ";;; my-custom.el --- Custom configuration -*- lexical-binding: t; -*-\n\n"
               ";; Add your custom configuration here.\n\n"
-              "(provide 'custom)\n"
-              ";;; custom.el ends here\n")))
-  (load custom-file-path));; Load all custom config in custom.el
-(load (expand-file-name "custom.el" user-emacs-directory))
+              ";;; my-custom.el ends here\n")))
+  (load custom-file-path nil t))
 
 ;; I don't like tooltip bar, so searched on a video about that
 (tool-bar-mode -1)
 (tooltip-mode -1)
 
 ;; Auto disabling scroll mode
-(scroll-bar-mode -1) 
+(scroll-bar-mode -1)
 ;; (menu-bar-mode -1) ;; I'm gonna disable menu bar in the future, currently it's very useful for me.
 
 ;; My eyes were hurting so I enabled wombat as my default theme, gonna change this theme into gruvbox in the future
-(load-theme 'wombat)
+(load-theme 'wombat t)
 
 ;; Setting my favorite fonts
 (set-face-attribute 'default nil :font "Maple Mono NF" :height 120)
-(set-face-attribute 'font-lock-comment-face nil :font "Maple Mono NF" :slant 'italic)
+(set-face-attribute 'font-lock-comment-face nil :slant 'italic)
 
 ;; Copy on mouse drag
 (setq mouse-drag-copy-region t)
@@ -37,3 +36,13 @@
 
 ;; Enable cursor line
 (global-hl-line-mode 1)
+
+;; Installing vertico (shows option vertically, instead of splitting minibuf window).
+;; Watching this from linkarzu/proto emacs video
+;; LINK: https://youtu.be/btAOBkcLEkg?si=fenCIWRIZdSprTtC&t=3441
+(use-package vertico
+  :ensure t
+  :config
+  (vertico-mode 1))
+
+;;; init.el ends here
