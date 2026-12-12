@@ -13,11 +13,13 @@
 ;; I don't like tooltip bar, so searched on a video about that
 (tool-bar-mode -1)
 (tooltip-mode -1)
-;; (scroll-bar-mode -1) ;; Also disabling scrollbar mode in the future
+
+;; Auto disabling scroll mode
+(scroll-bar-mode -1) 
 ;; (menu-bar-mode -1) ;; I'm gonna disable menu bar in the future, currently it's very useful for me.
 
 ;; My eyes were hurting so I enabled tango-dark as my default theme, gonna change this theme into gruvbox in the future
-(load-theme 'tango-dark)
+(load-theme 'wombat)
 
 ;; Setting my favorite fonts
 (set-face-attribute 'default nil :font "Maple Mono NF" :height 120)
