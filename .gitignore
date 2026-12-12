@@ -38,8 +38,10 @@
 .config/emacs/tramp
 .config/emacs/bookmarks
 .config/emacs/projects
+.config/emacs/projects.eld
 .config/emacs/projectile-bookmarks.eld
 .config/emacs/custom.el
+.config/emacs/my-custom.el
 
 # Emacs: package installs and generated runtime directories
 .config/emacs/auto-save/
