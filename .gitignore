@@ -12,3 +12,6 @@
 
 # Exclude backup kitty file when using any kittens
 .config/kitty/kitty.conf.bak
+
+# Exclude service file which contains secrets
+.config/opencode/service.json
