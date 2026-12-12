@@ -1,48 +1,59 @@
-# Tmux Plugins Folder
-.config/tmux/plugins
+# Tmux plugins
+.config/tmux/plugins/
 
-# Every Json files in neovim
+# Neovim: generated JSON at the config root (snippets/ is tracked)
 .config/nvim/*.json
 
-# All btop logs file
+# btop log
 .config/btop/btop.log
 
-# Exclude modues directory
+# PowerShell: locally installed modules
 .config/PowerShell/Modules/
 
-# Exclude backup kitty file when using any kittens
+# Kitty: backup created by kittens
 .config/kitty/kitty.conf.bak
 
-# Exclude service file which contains secrets
+# OpenCode: local service credentials
 .config/opencode/service.json
 
-# Emacs runtime/state files
-.config/emacs/auto-save-list/
-.config/emacs/eln-cache/
-.config/emacs/elpa/
-.config/emacs/straight/
-.config/emacs/transient/
-.config/emacs/server/
-.config/emacs/eshell/
-.config/emacs/url/
-.config/emacs/var/
-.config/emacs/etc/
-.config/emacs/tree-sitter/
-.config/emacs/.cache/
-.config/emacs/backups/
-.config/emacs/auto-save/
+# Emacs: backups, lock files and byte-compiled output
+.config/emacs/*~
+.config/emacs/\#*\#
+.config/emacs/.\#*
+.config/emacs/*.elc
+.config/emacs/*.~undo-tree~
+
+# Emacs: desktop, session and local state
+.config/emacs/.emacs.desktop
+.config/emacs/.emacs.desktop.lock
+.config/emacs/.projectile
+.config/emacs/.dir-locals.el
+.config/emacs/.lsp-session-*
+.config/emacs/network-security.data
 .config/emacs/recentf
 .config/emacs/places
 .config/emacs/history
 .config/emacs/savehist
 .config/emacs/saveplace
 .config/emacs/tramp
-.config/emacs/projectile-bookmarks.eld
-.config/emacs/projects
 .config/emacs/bookmarks
+.config/emacs/projects
+.config/emacs/projectile-bookmarks.eld
 .config/emacs/custom.el
-.config/emacs/.lsp-session-*
-.config/emacs/*.elc
-.config/emacs/.#*
-.config/emacs/#*#
 
+# Emacs: package installs and generated runtime directories
+.config/emacs/auto-save/
+.config/emacs/auto-save-list/
+.config/emacs/backups/
+.config/emacs/elpa/
+.config/emacs/straight/
+.config/emacs/eln-cache/
+.config/emacs/tree-sitter/
+.config/emacs/transient/
+.config/emacs/server/
+.config/emacs/eshell/
+.config/emacs/url/
+.config/emacs/var/
+.config/emacs/etc/
+.config/emacs/.cache/
+.config/emacs/tutorial/
