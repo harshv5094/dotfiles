@@ -21,3 +21,6 @@
 
 ;; Setting my favorite fonts
 (set-face-attribute 'default nil :font "Maple Mono NF" :height 120)
+
+;; Copy on mouse drag
+(setq mouse-drag-copy-region t)
