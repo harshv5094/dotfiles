@@ -1,0 +1,20 @@
+;;; -*- lexical-binding: t -*-
+;; Load all custom config in custom.el, creating the file if missing
+(let ((custom-file-path (expand-file-name "custom.el" user-emacs-directory)))
+  (unless (file-exists-p custom-file-path)
+    (with-temp-file custom-file-path
+      (insert ";;; custom.el --- Custom configuration -*- lexical-binding: t; -*-\n\n"
+              ";; Add your custom configuration here.\n\n"
+              "(provide 'custom)\n"
+              ";;; custom.el ends here\n")))
+  (load custom-file-path));; Load all custom config in custom.el
+(load (expand-file-name "custom.el" user-emacs-directory))
+
+;; I don't like tooltip bar, so searched on a video about that
+(tool-bar-mode -1)
+(tooltip-mode -1)
+;; (scroll-bar-mode -1) ;; Also disabling scrollbar mode in the future
+;; (menu-bar-mode -1) ;; I'm gonna disable menu bar in the future, currently it's very useful for me.
+
+;; My eyes were hurting so I enabled tango-dark as my default theme, gonna change this theme into gruvbox in the future
+(load-theme 'tango-dark)
