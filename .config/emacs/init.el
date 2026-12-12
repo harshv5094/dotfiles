@@ -16,7 +16,7 @@
 
 ;; Auto disabling scroll mode
 (scroll-bar-mode -1) 
-;; (menu-bar-mode -1) ;; I'm gonna disable menu bar in the future, currently it's very useful for me.
+(menu-bar-mode -1) ;; I'm gonna disable menu bar in the future, currently it's very useful for me.
 
 ;; My eyes were hurting so I enabled tango-dark as my default theme, gonna change this theme into gruvbox in the future
 (load-theme 'wombat)
