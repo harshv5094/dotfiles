@@ -28,6 +28,14 @@ if (Get-Command lazygit -ErrorAction SilentlyContinue)
   Set-Alias -Name lg -Value lazygit
 }
 
+if (Get-Command emacs -ErrorAction SilentlyContinue)
+{
+  function tmacs
+  {
+    emacs -nw @args
+  }
+}
+
 if (Test-Path "$env:LOCALAPPDATA\mnvim")
 {
   function mnvim
