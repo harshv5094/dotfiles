@@ -30,7 +30,7 @@
 (global-display-line-numbers-mode 1)
 
 ;; Enable cursor line
-(global-hl-line-mode 1)
+;; (global-hl-line-mode 1)
 
 ;; Installing vertico (shows option vertically, instead of splitting minibuf window).
 ;; Watching this from linkarzu/proto emacs video
@@ -61,4 +61,12 @@
   :config
   (setq completion-styles '(orderless basic))
   (setq completion-category-defaults nil))
+
+;; Installing delsel (builtin package)
+;; LINK: https://youtu.be/btAOBkcLEkg?si=zt1_FItC40ddLT0F&t=6296
+(use-package delsel
+  :ensure nil
+  :config
+  (delete-selection-mode 1))
+
 ;;; init.el ends here
