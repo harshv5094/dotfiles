@@ -18,7 +18,7 @@
 (scroll-bar-mode -1) 
 (menu-bar-mode -1) ;; I'm gonna disable menu bar in the future, currently it's very useful for me.
 
-;; My eyes were hurting so I enabled tango-dark as my default theme, gonna change this theme into gruvbox in the future
+;; My eyes were hurting so I enabled wombat as my default theme, gonna change this theme into gruvbox in the future
 (load-theme 'wombat)
 
 ;; Setting my favorite fonts
@@ -26,6 +26,9 @@
 
 ;; Copy on mouse drag
 (setq mouse-drag-copy-region t)
+
+;; Disable the startup message
+(setq inhibit-startup-message t)
 
 ;; Enable relative line number
 (setq display-line-number-type 'visual)
