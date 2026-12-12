@@ -14,11 +14,13 @@ _darcs
 \.git
 \.gitignore
 \.gitmodules
-\.pre-commit-config.yaml
+\.pre-commit-config\.yaml
 \.yamllint
-\.markdownlint.json
+\.markdownlint\.json
+^/\.config/PowerShell
+^/install\.ps1
 
-# Ignore this custom folders
+# Ignore these custom folders
 \.github
 hyprland
 
