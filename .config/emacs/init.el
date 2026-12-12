@@ -18,3 +18,7 @@
 
 ;; My eyes were hurting so I enabled tango-dark as my default theme, gonna change this theme into gruvbox in the future
 (load-theme 'tango-dark)
+
+;; Setting my favorite fonts
+(set-face-attribute 'default nil :font "Maple Mono NF" :height 100)
+
