@@ -32,31 +32,37 @@ if pcall(require, "mason") then
 end
 
 if pcall(require, "mason-tool-installer") then
+	local ensure_installed = {
+		-- LSP servers
+		"lua-language-server",
+		"bash-language-server",
+		"yaml-language-server",
+		"json-lsp",
+		"taplo",
+		"marksman",
+		"pyright",
+
+		-- Formatters / linters
+		"stylua",
+		"shellcheck",
+		"shfmt",
+		"luacheck",
+		"prettier",
+		"markdownlint-cli2",
+		"ruff",
+
+		-- Debuggers
+		"debugpy",
+		"bash-debug-adapter",
+		"local-lua-debugger-vscode",
+	}
+
+	if vim.fn.has("win32") == 1 then
+		table.insert(ensure_installed, "powershell-editor-services")
+	end
+
 	require("mason-tool-installer").setup({
-		ensure_installed = {
-			-- LSP servers
-			"lua-language-server",
-			"bash-language-server",
-			"yaml-language-server",
-			"json-lsp",
-			"taplo",
-			"marksman",
-			"pyright",
-
-			-- Formatters / linters
-			"stylua",
-			"shellcheck",
-			"shfmt",
-			"luacheck",
-			"prettier",
-			"markdownlint-cli2",
-			"ruff",
-
-			-- Debuggers
-			"debugpy",
-			"bash-debug-adapter",
-			"local-lua-debugger-vscode",
-		},
+		ensure_installed = ensure_installed,
 		run_on_start = true,
 	})
 end
