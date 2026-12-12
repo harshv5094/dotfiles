@@ -15,3 +15,31 @@
 
 # Exclude service file which contains secrets
 .config/opencode/service.json
+
+# Emacs runtime/state files
+.config/emacs/auto-save-list/
+.config/emacs/eln-cache/
+.config/emacs/elpa/
+.config/emacs/straight/
+.config/emacs/transient/
+.config/emacs/server/
+.config/emacs/eshell/
+.config/emacs/url/
+.config/emacs/var/
+.config/emacs/etc/
+.config/emacs/tree-sitter/
+.config/emacs/.cache/
+.config/emacs/backups/
+.config/emacs/auto-save/
+.config/emacs/recentf
+.config/emacs/places
+.config/emacs/history
+.config/emacs/savehist
+.config/emacs/saveplace
+.config/emacs/tramp
+.config/emacs/projectile-bookmarks.eld
+.config/emacs/projects
+.config/emacs/bookmarks
+.config/emacs/custom.el
+.config/emacs/.lsp-session-*
+.config/emacs/*.elc
