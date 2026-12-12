@@ -52,4 +52,11 @@
   :config
   (marginalia-mode 1))
 
+;; Installing savehist (builtin package), a plugin to save your M-x recent history
+;; LINK: https://youtu.be/btAOBkcLEkg?si=9XHStjPtlM2VN5OF&t=4557
+(use-package savehist
+  :ensure nil
+  :config
+  (savehist-mode 1))
+
 ;;; init.el ends here
