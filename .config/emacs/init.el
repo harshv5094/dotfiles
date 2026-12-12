@@ -26,3 +26,10 @@
 
 ;; Copy on mouse drag
 (setq mouse-drag-copy-region t)
+
+;; Enable relative line number
+(setq display-line-number-type 'visual)
+(global-display-line-numbers-mode 1)
+
+;; Enable cursor line
+(global-hl-line-mode 1)
