@@ -9,3 +9,6 @@
 
 # Exclude modues directory
 .config/PowerShell/Modules/
+
+# Exclude backup kitty file when using any kittens
+.config/kitty/kitty.conf.bak
