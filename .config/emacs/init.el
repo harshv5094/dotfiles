@@ -1,13 +1,8 @@
 ;;; init.el --- My Emacs configuration -*- lexical-binding: t; -*-
 
-;; Load all custom config in my-custom.el, creating the file if missing
-(let ((custom-file-path (expand-file-name "my-custom.el" user-emacs-directory)))
-  (unless (file-exists-p custom-file-path)
-    (with-temp-file custom-file-path
-      (insert ";;; my-custom.el --- Custom configuration -*- lexical-binding: t; -*-\n\n"
-              ";; Add your custom configuration here.\n\n"
-              ";;; my-custom.el ends here\n")))
-  (load custom-file-path nil t))
+;; Load all custom config in custom.el, creating the file if missing
+(setq custom-file (locate-user-emacs-file "custom.el"))
+(load custom-file t)
 
 ;; I don't like tooltip bar, so searched on a video about that
 (tool-bar-mode -1)
