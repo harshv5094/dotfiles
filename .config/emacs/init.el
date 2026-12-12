@@ -23,6 +23,7 @@
 
 ;; Setting my favorite fonts
 (set-face-attribute 'default nil :font "Maple Mono NF" :height 120)
+(set-face-attribute 'font-lock-comment-face nil :font "Maple Mono NF" :slant 'italic)
 
 ;; Copy on mouse drag
 (setq mouse-drag-copy-region t)
