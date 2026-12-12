@@ -66,6 +66,7 @@ $script:DidBackup = $false
 
 $configs = @(
     [pscustomobject]@{ Name = 'nvim';          Relative = '.config\nvim';          Target = (Join-Path $env:LOCALAPPDATA 'nvim');     Default = 'symlink'; Transform = $null;       Preserve = @() }
+    [pscustomobject]@{ Name = 'emacs';         Relative = '.config\emacs';         Target = (Join-Path $env:APPDATA '.config\emacs'); Default = 'symlink'; Transform = $null;       Preserve = @() }
     [pscustomobject]@{ Name = 'PowerShell';    Relative = '.config\PowerShell';    Target = (Join-Path $Documents 'PowerShell');      Default = 'symlink'; Transform = $null;       Preserve = @() }
     [pscustomobject]@{ Name = 'zed';           Relative = '.config\zed';           Target = (Join-Path $env:APPDATA 'Zed');           Default = 'symlink'; Transform = $null;       Preserve = @() }
     [pscustomobject]@{ Name = 'lazygit';       Relative = '.config\lazygit';       Target = (Join-Path $env:APPDATA 'lazygit');       Default = 'symlink'; Transform = $null;       Preserve = @() }
