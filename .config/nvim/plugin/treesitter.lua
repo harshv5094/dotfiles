@@ -16,6 +16,10 @@ if pcall(require, "nvim-treesitter") then
 		"requirements",
 	}
 
+	if vim.fn.has("win32") == 1 then
+		table.insert(parsers, "powershell")
+	end
+
 	require("nvim-treesitter").install(parsers)
 
 	-- A build hook for updating parsers
