@@ -1,0 +1,22 @@
+# Normalize line endings to LF in the repo and on checkout,
+# including when the dotfiles are checked out on Windows.
+* text=auto eol=lf
+
+# Windows-specific config and scripts still use LF so they stay
+# consistent with the rest of the repository.
+*.ps1   text eol=lf
+*.psm1  text eol=lf
+*.psd1  text eol=lf
+*.bat   text eol=lf
+*.cmd   text eol=lf
+
+# Keep binary files untouched.
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.ico  binary
+*.ttf  binary
+*.otf  binary
+*.woff binary
+*.woff2 binary
