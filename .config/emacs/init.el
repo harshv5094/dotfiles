@@ -45,4 +45,11 @@
   :config
   (vertico-mode 1))
 
+;; Installing marginalia, a package to display more information in vertico
+;; LINK: https://youtu.be/btAOBkcLEkg?si=VcxHponWelcLTYPS&t=4214
+(use-package marginalia
+  :ensure t
+  :config
+  (marginalia-mode 1))
+
 ;;; init.el ends here
