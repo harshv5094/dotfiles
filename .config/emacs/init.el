@@ -122,6 +122,8 @@
 	 ("M-s M-r" . consult-recent-file)
 	 ;; A recursive ripgrep
 	 ("M-s M-s" . consult-ripgrep)
+	 ;; A recursive grep
+	 ("M-s M-g" . consult-grep)
 	 ;; Search for file names recursively
 	 ("M-s M-f" . consult-fd)
 	 ;; Search for the current buffer
