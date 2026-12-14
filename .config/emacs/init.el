@@ -2,6 +2,22 @@
 
 ;; Load all custom config in custom.el, creating the file if missing
 (setq custom-file (locate-user-emacs-file "custom.el"))
+(load custom-file t)
+
+;; Setting up melpa package manager
+;; I've posted reddit post regarding this, so got the solution from there
+;; LINK: https://www.reddit.com/r/emacs/comments/1yjlike/how_to_set_melpa_packages_priority_to_last/
+(setopt package-archives
+        '(("gnu" . "https://elpa.gnu.org/packages/")
+          ("nongnu" . "https://elpa.nongnu.org/nongnu/")
+          ("melpa-stable" . "https://stable.melpa.org/packages/")))
+
+;; Setting melpa package priority to last
+(setopt package-archive-priorities '(("gnu" . 30) ("nongnu" . 20) ("melpa-stable" . 10)))
+
+;; Setting up my name and email address
+(setq user-full-name "Harsh Vyapari")
+(setq user-mail-address "harshvy5094@proton.me")
 
 ;; I don't like tooltip bar, so searched on a video about that
 (tool-bar-mode -1)
@@ -9,7 +25,7 @@
 
 ;; Auto disabling scroll mode
 (scroll-bar-mode -1)
-;; (menu-bar-mode -1) ;; I'm gonna disable menu bar in the future, currently it's very useful for me.
+(menu-bar-mode -1) ;; I'm gonna disable menu bar in the future, currently it's very useful for me.
 
 ;; My eyes were hurting so I enabled wombat as my default theme, gonna change this theme into gruvbox in the future
 (load-theme 'wombat t)
@@ -17,6 +33,11 @@
 ;; Setting my favorite fonts
 (set-face-attribute 'default nil :font "Maple Mono NF" :height 120)
 (set-face-attribute 'font-lock-comment-face nil :slant 'italic)
+
+;; Setting up which-key, I need this, I really need this!
+;; LINK: https://emacsredux.com/blog/2026/07/18/which-key-is-now-built-in/
+(which-key-mode 1)
+(setq which-key-idle-delay 0.5) ;; Show which key popup faster
 
 ;; Copy on mouse drag
 (setq mouse-drag-copy-region t)
@@ -28,8 +49,11 @@
 (setq display-line-number-type 'visual)
 (global-display-line-numbers-mode 1)
 
+;; Enable completion preview mode
+(global-completion-preview-mode 1)
+
 ;; Enable cursor line
-(global-hl-line-mode 1)
+;; (global-hl-line-mode 1)
 
 ;; Installing vertico (shows option vertically, instead of splitting minibuf window).
 ;; Watching this from linkarzu/proto emacs video
@@ -60,4 +84,26 @@
   :config
   (setq completion-styles '(orderless basic))
   (setq completion-category-defaults nil))
+
+;; Installing delsel (builtin package)
+;; LINK: https://youtu.be/btAOBkcLEkg?si=zt0_FItC40ddLT0F&t=6296
+(use-package delsel
+  :ensure nil
+  :config
+  (delete-selection-mode 1))
+
+;; Enable magit, an emacs version of lazygit but way much better
+(use-package magit
+  :ensure t)
+
+;; Enable corfu with emacs completion-preview-mode, this is match made in heaven
+(use-package corfu
+  :ensure t
+  :custom
+  (corfu-auto t)
+  (corfu-cycle t)
+  :init
+  (global-corfu-mode)
+  (corfu-popupinfo-mode))
+
 ;;; init.el ends here

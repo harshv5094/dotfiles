@@ -136,20 +136,6 @@ update_flatpak() {
   fi
 }
 
-# Updates the Visual Studio Code theme.
-update_vscode() {
-  # shellcheck disable=SC2154
-  if command -v code &>/dev/null && [[ -n "$vscode_extension" ]]; then
-    settings_file="$XDG_CONFIG_HOME/Code/User/settings.json"
-    if ! code --list-extensions | grep -q "$vscode_extension"; then
-      code --install-extension "$vscode_extension"
-    fi
-    if [[ -f "$settings_file" ]]; then
-      sed -i "s/\"workbench.colorTheme\": \".*\"/\"workbench.colorTheme\": \"$vscode_theme\"/" "$settings_file"
-    fi
-  fi
-}
-
 # Updates QT5 and QT6 themes.
 update_qt() {
   qt5_conf="$XDG_CONFIG_HOME/qt5ct/qt5ct.conf"
@@ -173,21 +159,6 @@ update_bat() {
   if command -v bat &>/dev/null && [[ -f "$XDG_CONFIG_HOME/bat/config" && -n "$bat_theme" ]]; then
     sed -i "s/--theme=.*/--theme=\"$bat_theme\"/" "$DOTFILES_DIR/.config/bat/config"
     bat cache --build &>/dev/null
-  fi
-}
-
-# Updates the Emacs theme.
-update_emacs() {
-  # shellcheck disable=SC2154
-  if command -v emacs &>/dev/null && [[ -n "$emacs_theme" ]]; then
-    config_org_file="$XDG_CONFIG_HOME/doom/config.org"
-    config_lisp_file="$XDG_CONFIG_HOME/doom/config.el"
-    [[ -f "$config_org_file" ]] && sed -i "s/(setq doom-theme '.*)/(setq doom-theme '$emacs_theme)/" "$config_org_file"
-    [[ -f "$config_lisp_file" ]] && sed -i "s/(setq doom-theme '.*)/(setq doom-theme '$emacs_theme)/" "$config_lisp_file"
-
-    if command -v emacsclient &>/dev/null && pgrep -x "emacs" &>/dev/null; then
-      emacsclient -e "(progn (mapc #'disable-theme custom-enabled-themes) (load-theme '$emacs_theme t) (doom/reload-theme))" &>/dev/null
-    fi
   fi
 }
 
@@ -254,9 +225,7 @@ main() {
   update_gtk
   update_flatpak
   update_qt
-  update_vscode
   update_bat
-  update_emacs
   reload_services
 
   mkdir -p "$(dirname "$CACHE_FILE")"

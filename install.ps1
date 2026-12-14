@@ -163,7 +163,13 @@ function Assert-CanCreateSymlink
     if ($principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) { return }
 
     $key = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModelUnlock'
-    $devMode = (Get-ItemProperty $key -Name AllowDevelopmentWithoutDevLicense -ErrorAction SilentlyContinue).AllowDevelopmentWithoutDevLicense
+    $devMode = 0
+    $properties = Get-ItemProperty -Path $key -ErrorAction SilentlyContinue
+    if ($properties)
+    {
+        $value = $properties.PSObject.Properties['AllowDevelopmentWithoutDevLicense']
+        if ($value) { $devMode = $value.Value }
+    }
     if ($devMode -eq 1) { return }
 
     throw 'Creating symbolic links needs an elevated shell or Developer Mode. Enable Settings > System > For developers > Developer Mode, or re-run from an Administrator terminal.'

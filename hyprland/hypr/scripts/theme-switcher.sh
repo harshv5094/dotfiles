@@ -99,18 +99,6 @@ update_flatpak() {
   fi
 }
 
-# Updates the Visual Studio Code theme.
-update_vscode() {
-  # shellcheck disable=SC2154
-  if command -v code &>/dev/null && [ -n "$vscode_extension" ]; then
-    settings_file="$XDG_CONFIG_HOME/Code/User/settings.json"
-    if ! code --list-extensions | grep -q "$vscode_extension"; then
-      code --install-extension "$vscode_extension"
-    fi
-    sed -i "s/\"workbench.colorTheme\": \".*\"/\"workbench.colorTheme\": \"$vscode_theme\"/" "$settings_file"
-  fi
-}
-
 # Updates QT5 and QT6 themes.
 update_qt() {
   qt5_conf="$XDG_CONFIG_HOME/qt5ct/qt5ct.conf"
@@ -180,23 +168,6 @@ update_wallpaper() {
   hyprctl dispatch 'hl.dsp.exec_cmd("hyprpaper")'
 }
 
-# Updates the Emacs theme.
-update_emacs() {
-  # shellcheck disable=SC2154
-  if command -v emacs &>/dev/null; then
-    if [ -n "$emacs_theme" ]; then
-      config_org_file="$XDG_CONFIG_HOME/doom/config.org"
-      config_lisp_file="$XDG_CONFIG_HOME/doom/config.el"
-      [ -f "$config_org_file" ] && sed -i "s/(setq doom-theme '.*)/(setq doom-theme '$emacs_theme)/" "$config_org_file"
-      [ -f "$config_lisp_file" ] && sed -i "s/(setq doom-theme '.*)/(setq doom-theme '$emacs_theme)/" "$config_lisp_file"
-
-      if command -v emacsclient &>/dev/null && pgrep -x "emacs" &>/dev/null; then
-        emacsclient -e "(progn (mapc #'disable-theme custom-enabled-themes) (load-theme '$emacs_theme t) (doom/reload-theme))" &>/dev/null
-      fi
-    fi
-  fi
-}
-
 # Reloads services to apply theme changes.
 reload_services() {
   command -v makoctl &>/dev/null && makoctl reload
@@ -218,10 +189,8 @@ main() {
   update_gtk
   update_flatpak
   update_qt
-  update_vscode
   update_bat
   update_wallpaper "$choice"
-  update_emacs
 
   reload_services
   command -v notify-send >/dev/null && notify-send "Theme Applied" "Switched to $choice"
