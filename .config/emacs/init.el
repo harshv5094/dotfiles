@@ -46,7 +46,7 @@
 (setq inhibit-startup-message t)
 
 ;; Enable relative line number
-(setq display-line-number-type 'visual)
+(setq display-line-number-type 'relative)
 (global-display-line-numbers-mode 1)
 
 ;; Enable completion preview mode
@@ -109,5 +109,21 @@
 ;; Install helpful, A better help buffer, got this suggestion from reddit
 (use-package helpful
   :ensure t)
+
+;; Installing consult, a powerful search tool, which I desparately need
+;; Link: https://protesilaos.com/codelog/2024-02-17-emacs-modern-minibuffer-packages/
+(use-package consult
+  :ensure t
+  :bind (
+	 ;; A recursive ripgrep
+	 ("M-s M-s" . consult-ripgrep)
+	 ;; Search for file names recursively
+	 ("M-s M-f" . consult-fd)
+	 ;; Search for the current buffer
+	 ("M-s M-l" . consult-line)
+	 ;; Switched to another buffer, or bookmarked file, or recently opened file
+	 ("M-s M-b" . consult-buffer)
+	 ;; Theme switcher
+	 ("M-s M-t" . consult-themes)))
 
 ;;; init.el ends here
