@@ -106,4 +106,8 @@
   (global-corfu-mode)
   (corfu-popupinfo-mode))
 
+;; Install helpful, A better help buffer, got this suggestion from reddit
+(use-package helpful
+  :ensure t)
+
 ;;; init.el ends here
