@@ -1,5 +1,15 @@
 #+title: My custom emacs setup
 #+author: Harsh Vyapari
-#+startup: showeverything
+#+date: <Dec 13-12-2026>
 
-So, this is my custom emacs setup, I'm thinking of using emacs as my primary GUI editor in every os I'm gonna use.
+* So, why?
+
+So, I've started learning emacs, as my primary GUI editor for my every documents, I'm currently following [[https://protesilaos.com/][prot]] and [[https://sachachua.com][sasha chua]].
+I'm quite enjoying using this setup
+
+** Current package list
+
+- vertico
+- marginalia
+- orderless
+- corfu
