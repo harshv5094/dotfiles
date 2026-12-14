@@ -23,6 +23,9 @@
 (tool-bar-mode -1)
 (tooltip-mode -1)
 
+;; Toggle recent file tracking in emacs
+(recentf-mode 1)
+
 ;; Auto disabling scroll mode
 (scroll-bar-mode -1)
 (menu-bar-mode -1) ;; I'm gonna disable menu bar in the future, currently it's very useful for me.
@@ -115,6 +118,8 @@
 (use-package consult
   :ensure t
   :bind (
+	 ;; Recent files
+	 ("M-s M-r" . consult-recent-file)
 	 ;; A recursive ripgrep
 	 ("M-s M-s" . consult-ripgrep)
 	 ;; Search for file names recursively

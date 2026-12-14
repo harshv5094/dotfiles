@@ -21,6 +21,7 @@
 .config/emacs/\#*\#
 .config/emacs/.\#*
 .config/emacs/*.elc
+.config/emacs/*.eld
 .config/emacs/*.~undo-tree~
 
 # Emacs: desktop, session and local state
@@ -38,8 +39,6 @@
 .config/emacs/tramp
 .config/emacs/bookmarks
 .config/emacs/projects
-.config/emacs/projects.eld
-.config/emacs/projectile-bookmarks.eld
 .config/emacs/custom.el
 .config/emacs/my-custom.el
 
