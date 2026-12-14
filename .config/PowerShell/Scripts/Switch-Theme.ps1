@@ -17,7 +17,7 @@
         neovim.lua               -> nvim colorscheme file
         lazygit.yml               -> lazygit config
         btop.theme                -> btop theme file
-        variable.ps1              -> dot-sourced; may set $VSCodeTheme, $BatTheme, $EmacsTheme
+        variable.ps1              -> dot-sourced; may set $BatTheme
 
 .PARAMETER Mode
     'Auto' (default) detects the current Windows theme. 'Light' or 'Dark' forces one.
@@ -123,21 +123,6 @@ function Copy-ThemeFiles
   }
 }
 
-function Update-VSCode
-{
-  param([string]$VSCodeThemeName)
-  if ((Get-Command code -ErrorAction SilentlyContinue) -and $VSCodeThemeName)
-  {
-    $settingsFile = "$env:APPDATA\Code\User\settings.json"
-    if (Test-Path $settingsFile)
-    {
-      $content = Get-Content $settingsFile -Raw
-      $content = $content -replace '"workbench\.colorTheme":\s*".*?"', "`"workbench.colorTheme`": `"$VSCodeThemeName`""
-      Set-Content -Path $settingsFile -Value $content
-    }
-  }
-}
-
 function Update-Bat
 {
   param([string]$BatTheme)
@@ -153,26 +138,6 @@ function Update-Bat
   }
 }
 
-function Update-Emacs
-{
-  param([string]$EmacsTheme)
-  if ((Get-Command emacs -ErrorAction SilentlyContinue) -and $EmacsTheme)
-  {
-    foreach ($f in @("$HOME\.config\doom\config.org", "$HOME\.config\doom\config.el"))
-    {
-      if (Test-Path $f)
-      {
-        (Get-Content $f) -replace "\(setq doom-theme '.*\)", "(setq doom-theme '$EmacsTheme)" |
-          Set-Content $f
-      }
-    }
-    if (Get-Command emacsclient -ErrorAction SilentlyContinue)
-    {
-      emacsclient -e "(progn (mapc #'disable-theme custom-enabled-themes) (load-theme '$EmacsTheme t) (doom/reload-theme))" | Out-Null
-    }
-  }
-}
-
 # --- Main ---
 
 function Invoke-ThemeSwitch
@@ -183,9 +148,7 @@ function Invoke-ThemeSwitch
   $variableFile = Join-Path $ThemesDir "$theme\variable.ps1"
 
   # Reset per-theme variables so a previous run can't leak into this one.
-  $VSCodeTheme = $null
   $BatTheme = $null
-  $EmacsTheme = $null
 
   if (Test-Path $variableFile)
   {
@@ -196,9 +159,7 @@ function Invoke-ThemeSwitch
   }
 
   Copy-ThemeFiles -Theme $theme
-  Update-VSCode -VSCodeThemeName $VSCodeTheme
   Update-Bat -BatTheme $BatTheme
-  Update-Emacs -EmacsTheme $EmacsTheme
 
   Show-ThemeNotification -Title 'Theme Applied' -Message "Switched to $theme"
 }

@@ -59,3 +59,4 @@
 .config/emacs/etc/
 .config/emacs/.cache/
 .config/emacs/tutorial/
+.config/emacs/org-persist/

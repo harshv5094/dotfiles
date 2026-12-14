@@ -1,11 +1,53 @@
 #Requires -Version 5.1
 # SCRIPT NAME: tuitube
 # AUTHOR: Harsh Vyapari (@harshv5094)
+# VERSION: v1.0
 
 $HistoryFile = Join-Path $env:USERPROFILE '.tuitube.txt'
 $LegacyHistoryFile = Join-Path $env:USERPROFILE '.ytsearch.txt'
 $DefaultAudioDir = Join-Path $env:USERPROFILE 'Music'
 $DefaultVideoDir = Join-Path $env:USERPROFILE 'Videos'
+
+# Optional config: ~/.config/tuitube/config (key=value lines)
+#   impersonate=chrome    # yt-dlp impersonation target (curl_cffi backend)
+$ConfigFile = if ($env:XDG_CONFIG_HOME)
+{
+  Join-Path $env:XDG_CONFIG_HOME 'tuitube\config'
+}
+else
+{
+  Join-Path $env:USERPROFILE '.config\tuitube\config'
+}
+
+$Impersonate = ''
+if (Test-Path -LiteralPath $ConfigFile)
+{
+  foreach ($line in Get-Content -LiteralPath $ConfigFile)
+  {
+    if ($line -match '^\s*impersonate\s*=\s*(.*?)\s*$')
+    {
+      $value = $matches[1] -replace '\s+#.*$', ''
+      $Impersonate = $value.Trim().Trim('"').Trim("'")
+    }
+  }
+}
+
+# Env overrides config. Set to 1/true to use the default browser (chrome).
+if (-not [string]::IsNullOrWhiteSpace($env:TUITUBE_IMPERSONATE))
+{
+  $Impersonate = $env:TUITUBE_IMPERSONATE
+}
+if ($Impersonate -match '^(1|true|yes|on)$')
+{
+  $Impersonate = 'chrome'
+}
+
+# yt-dlp args shared across search, metadata, and downloads.
+$YtdlArgs = @()
+if ($Impersonate)
+{
+  $YtdlArgs = @('--impersonate', $Impersonate)
+}
 
 # Migrate the old history file once, so existing entries are kept.
 if (-not (Test-Path -LiteralPath $HistoryFile) -and (Test-Path -LiteralPath $LegacyHistoryFile))
@@ -16,27 +58,78 @@ if (-not (Test-Path -LiteralPath $HistoryFile) -and (Test-Path -LiteralPath $Leg
 function Show-Usage
 {
   Write-Host @'
-Usage: tuitube [<query>]
+Usage: tuitube [<query|url>]
        tuitube -h|--history [filter]
-       tuitube -l|--lofi
+       tuitube -l|--lofi [filter]
        tuitube -d|--download [<query|url>] [-p|--path]
        tuitube -h|--history -d|--download [filter] [-p|--path]
 
-Run tuitube without a query to be prompted for one.
+Search YouTube and play a result in mpv, or download it with yt-dlp.
+A URL is played or downloaded directly, without a search.
+With no query or URL, tuitube asks for one.
+
+The optional [filter] is passed to fzf as the initial query.
 
 Options:
-  -h, --history   Pick from saved history
-  -l, --lofi      List Lofi Girl's live streams
-  -d, --download  Download the selected item
-  -p, --path      Choose the folder with fzf (default: ~\Music audio, ~\Videos video)
+  -h, --history   Pick from saved history (~/.tuitube.txt)
+  -l, --lofi      List Lofi Girl's live streams (playback only)
+  -d, --download  Download the selected item instead of playing it
+  -p, --path      Choose the download folder with fzf
+                  (default: ~/Music for audio, ~/Videos for video)
       --help      Show this help
 
+Downloads:
+  You are asked for the format: Audio (mp3) or Video (mp4).
+  Audio downloads embed the thumbnail and metadata and remove
+  SponsorBlock segments. --path requires --download.
+
 Examples:
-  tuitube                         Prompt for a search
+  tuitube                         Prompt for a search or URL
   tuitube lofi hip hop radio      Search and play
+  tuitube https://youtu.be/...    Play a URL directly
   tuitube --history chill         Pick from history, pre-filtered
+  tuitube --lofi                  Play a live Lofi Girl stream
   tuitube --download <query|url>  Download audio or video
+  tuitube -d --path <query>       Pick the download folder
+  tuitube -h -d                   Download from history
+
+Played videos are saved to ~/.tuitube.txt; --lofi is not saved.
 '@
+}
+
+# A URL skips the fzf search entirely.
+function Test-DirectUrl
+{
+  param([string]$Text)
+
+  if ($Text -match '^https?://')
+  {
+    return $true
+  }
+  if ($Text -match '^(www\.|m\.|music\.)?youtube\.com/')
+  {
+    return $true
+  }
+  if ($Text -match '^youtu\.be/')
+  {
+    return $true
+  }
+  return $false
+}
+
+function Get-DirectUrlTitle
+{
+  param([string]$Url)
+
+  $title = & yt-dlp @YtdlArgs --get-title --no-warnings --no-playlist $Url 2>$null |
+    Select-Object -First 1
+
+  if ([string]::IsNullOrWhiteSpace($title))
+  {
+    return $Url
+  }
+
+  return ([string]$title).Trim()
 }
 
 # Function to fetch search results
@@ -44,9 +137,9 @@ function Search-YouTube
 {
   param([string]$SearchQuery)
 
-  yt-dlp "ytsearch6:$SearchQuery" `
+  yt-dlp @YtdlArgs "ytsearch6:$SearchQuery" `
     --flat-playlist `
-    --print "%(id)s|%(title)s|%(channel)s|%(duration_string)s" `
+    --print "%(id)s`t%(title)s`t%(channel)s`t%(duration_string)s" `
     --playlist-end 6 `
     --skip-download `
     --quiet
@@ -58,9 +151,9 @@ $LofiStreamsUrl = 'https://www.youtube.com/channel/UCSJ4gkVC6NrvII8umztf0Ow/stre
 # Function to fetch the currently live streams
 function Search-LofiStreams
 {
-  yt-dlp --flat-playlist `
+  yt-dlp @YtdlArgs --flat-playlist `
     --match-filter "live_status = is_live" `
-    --print "%(id)s|%(title)s" `
+    --print "%(id)s`t%(title)s" `
     --skip-download `
     --quiet `
     $LofiStreamsUrl
@@ -176,11 +269,32 @@ function Resolve-DownloadDirectory
     $dir = Join-Path $env:USERPROFILE $dir
   }
 
-  $dir = [System.IO.Path]::GetFullPath($dir)
+  try
+  {
+    $dir = [System.IO.Path]::GetFullPath($dir).TrimEnd([char[]]@('\', '/'))
+  }
+  catch
+  {
+    Write-Host "Error: invalid download directory: $InputPath" -ForegroundColor Red
+    return $null
+  }
 
   if (-not (Test-Path -LiteralPath $dir -PathType Container))
   {
-    New-Item -ItemType Directory -Path $dir -Force | Out-Null
+    try
+    {
+      New-Item -ItemType Directory -Path $dir -Force -ErrorAction Stop | Out-Null
+    }
+    catch
+    {
+      # Verified below; New-Item can also fail without throwing.
+    }
+
+    if (-not (Test-Path -LiteralPath $dir -PathType Container))
+    {
+      Write-Host "Error: could not create download directory: $dir" -ForegroundColor Red
+      return $null
+    }
   }
 
   return $dir
@@ -196,7 +310,7 @@ function Download-Audio
   Write-Host "Downloading audio to: $Directory"
   $output = Join-Path $Directory '%(title)s.%(ext)s'
 
-  yt-dlp -x `
+  yt-dlp @YtdlArgs -x `
     --audio-format mp3 `
     --audio-quality 0 `
     --convert-thumbnails jpg `
@@ -220,7 +334,7 @@ function Download-Video
   Write-Host "Downloading video to: $Directory"
   $output = Join-Path $Directory '%(title)s.%(ext)s'
 
-  yt-dlp -f "bv*+ba/b" `
+  yt-dlp @YtdlArgs -f "bv*+ba/b" `
     --merge-output-format mp4 `
     --convert-thumbnails jpg `
     --embed-thumbnail `
@@ -334,19 +448,18 @@ foreach ($app in $DependencyList)
 }
 
 Write-Host @'
-_         _ _         _          
-| |       (_) |       | |         
-| |_ _   _ _| |_ _   _| |__   ___ 
-| __| | | | | __| | | | '_ \ / _ \
-| |_| |_| | | |_| |_| | |_) |  __/
- \__|\__,_|_|\__|\__,_|_.__/ \___| 
+ _____     _ _         _          
+|_   _|   (_) |       | |         
+  | |_   _ _| |_ _   _| |__   ___ 
+  | | | | | | __| | | | '_ \ / _ \
+  | | |_| | | |_| |_| | |_) |  __/
+  \_/\__,_|_|\__|\__,_|_.__/ \___|
 '@
 
-# With no query, ask for one now that the banner is on screen.
+# With no query or URL, ask for one now that the banner is on screen.
 if ($Mode -eq 'search' -and [string]::IsNullOrWhiteSpace($Query))
 {
-  $prompt = if ($Download) { 'Search or paste a URL to download' } else { 'Search' }
-  $Query = Read-Host -Prompt $prompt
+  $Query = Read-Host -Prompt 'Search or URL'
 
   if ([string]::IsNullOrWhiteSpace($Query))
   {
@@ -371,6 +484,8 @@ if ($Mode -eq 'history')
     Write-Host 'No history yet. Play something with: tuitube <query>'
     exit 1
   }
+
+  Write-Host 'Opening history file...'
 
   $action = if ($Download) { 'download' } else { 'play' }
   $selected = Select-HistoryItem -Filter $Query -Action $action
@@ -397,7 +512,7 @@ elseif ($Mode -eq 'lofi')
   }
 
   $fzfArgs = @(
-    '--delimiter', '|',
+    '--delimiter', '\t',
     '--with-nth', '2',
     '--preview', 'powershell -NoProfile -Command "Write-Host \"URL: https://youtube.com/watch?v={1}\"; Write-Host \"Title: {2}\"; Write-Host \"Status: live\""',
     '--preview-window', 'bottom',
@@ -419,17 +534,21 @@ elseif ($Mode -eq 'lofi')
     exit 0
   }
 
-  $parts = $selected -split '\|', 2
+  $parts = $selected -split "`t", 2
   $VideoUrl = "https://youtube.com/watch?v=$($parts[0])"
   $VideoTitle = $parts[1]
 }
 else
 {
-  # A direct URL only skips search when downloading.
-  if ($Download -and $Query -match '^https?://')
+  # A direct URL skips search for playback as well as download.
+  if (Test-DirectUrl $Query)
   {
-    $VideoTitle = $Query
     $VideoUrl = $Query
+    if ($VideoUrl -notmatch '^https?://')
+    {
+      $VideoUrl = "https://$VideoUrl"
+    }
+    $VideoTitle = Get-DirectUrlTitle -Url $VideoUrl
   }
   else
   {
@@ -444,7 +563,7 @@ else
 
     $action = if ($Download) { 'download' } else { 'play' }
     $selected = $results | fzf `
-      --delimiter '|' `
+      --delimiter "\t" `
       --with-nth 2 `
       --preview 'powershell -NoProfile -Command "Write-Host \"URL: https://youtube.com/watch?v={1}\"; Write-Host \"Title: {2}\"; Write-Host \"Channel: {3}\"; Write-Host \"Duration: {4}\""' `
       --preview-window 'bottom' `
@@ -458,7 +577,7 @@ else
       exit 0
     }
 
-    $parts = $selected -split '\|'
+    $parts = $selected -split "`t"
     $videoId = $parts[0]
     $VideoTitle = $parts[1]
     $VideoUrl = "https://youtube.com/watch?v=$videoId"
@@ -495,7 +614,12 @@ if ($Download)
     }
   }
 
-  $downloadDir = Resolve-DownloadDirectory -InputPath $downloadDir
+  $resolvedDir = Resolve-DownloadDirectory -InputPath $downloadDir
+  if (-not $resolvedDir)
+  {
+    exit 1
+  }
+  $downloadDir = $resolvedDir
 
   if ($mediaType -like 'Audio*')
   {
@@ -523,5 +647,11 @@ if ($Mode -eq 'search')
   }
 }
 
+$mpvArgs = @('--window-minimized=yes')
+if ($Impersonate)
+{
+  $mpvArgs += "--ytdl-raw-options=impersonate=$Impersonate"
+}
+
 Write-Host "Playing: $VideoTitle"
-mpv --window-minimized=yes $VideoUrl
+mpv @mpvArgs $VideoUrl

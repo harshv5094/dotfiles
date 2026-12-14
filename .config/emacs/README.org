@@ -1,0 +1,5 @@
+#+title: My custom emacs setup
+#+author: Harsh Vyapari
+#+startup: showeverything
+
+So, this is my custom emacs setup, I'm thinking of using emacs as my primary GUI editor in every os I'm gonna use.
