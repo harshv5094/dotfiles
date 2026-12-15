@@ -1,12 +1,10 @@
 ;;; -*- lexical-binding: t -*-
-
 ;; Load all custom config in custom.el, creating the file if missing
 (setq custom-file (locate-user-emacs-file "custom.el"))
 (load custom-file t)
 
 ;; Setting up melpa package manager
 ;; I've posted reddit post regarding this, so got the solution from there
-;; LINK: https://www.reddit.com/r/emacs/comments/1yjlike/how_to_set_melpa_packages_priority_to_last/
 (setopt package-archives
         '(("gnu" . "https://elpa.gnu.org/packages/")
           ("nongnu" . "https://elpa.nongnu.org/nongnu/")
@@ -60,28 +58,24 @@
 
 ;; Installing vertico (shows option vertically, instead of splitting minibuf window).
 ;; Watching this from linkarzu/proto emacs video
-;; LINK: https://youtu.be/btAOBkcLEkg?si=fenCIWRIZdSprTtC&t=3441
 (use-package vertico
   :ensure t
   :config
   (vertico-mode 1))
 
 ;; Installing marginalia, a package to display more information in vertico
-;; LINK: https://youtu.be/btAOBkcLEkg?si=VcxHponWelcLTYPS&t=4214
 (use-package marginalia
   :ensure t
   :config
   (marginalia-mode 1))
 
 ;; Installing savehist (builtin package), a plugin to save your M-x recent history
-;; Link: https://youtu.be/btAOBkcLEkg?si=9XHStjPtlM2VN5OF&t=4557
 (use-package savehist
   :ensure nil
   :config
   (savehist-mode 1))
 
 ;; Installing orderless, a plugin which allows me to randomly select from M-x
-;; Link: https://youtu.be/btAOBkcLEkg?si=MLkFiov9fPxd7rFi&t=4695
 (use-package orderless
   :ensure t
   :config
@@ -107,7 +101,6 @@
   :ensure t)
 
 ;; Installing consult, a powerful search tool, which I desparately need
-;; Link: https://protesilaos.com/codelog/2024-02-17-emacs-modern-minibuffer-packages/
 (use-package consult
   :ensure t
   :bind (

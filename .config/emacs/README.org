@@ -1,4 +1,4 @@
-#+title: My custom emacs setup
+2#+title: My custom emacs setup
 #+author: Harsh Vyapari
 #+date: <Dec 13-12-2026>
 
@@ -9,5 +9,7 @@ I'm quite enjoying using this setup
 
 ** Resources
 
-- [[https://sachachua.com/blog/2026/04/yay-emacs-sacha-and-prot-talk-emacs-newbies-starter-kits/][sasha chua yay emacs 28: Discussion with prot about emacs starter kit]]
-- [[https://youtube.com/playlist?list=PLG0MwFqbg2_8&si=q1qHPLy_B9kX5lIu][my curated collection of prot and sasha chua's video on learning emacs step by step]]
+- [[https://sachachua.com/blog/2026/04/yay-emacs-sacha-and-prot-talk-emacs-newbies-starter-kits/][sasha chua yay emacs 28: Discussion with prot about emacs starter kit.]]
+- [[https://youtube.com/playlist?list=PLG0MwFqbg2_8&si=q1qHPLy_B9kX5lIu][my curated collection of prot and sasha chua's video on learning emacs step by step.]]
+- [[https://www.reddit.com/r/emacs/comments/1yjlike/how_to_set_melpa_packages_priority_to_last/][My reddit post question.]]
+- [[https://protesilaos.com/codelog/2024-02-17-emacs-modern-minibuffer-packages/][Prot's blog on beginner friendly emacs packages.]]
