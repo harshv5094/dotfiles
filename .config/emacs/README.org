@@ -7,9 +7,7 @@
 So, I've started learning emacs, as my primary GUI editor for my every documents, I'm currently following [[https://protesilaos.com/][prot]] and [[https://sachachua.com][sasha chua]].
 I'm quite enjoying using this setup
 
-** Current package list
+** Resources
 
-- vertico
-- marginalia
-- orderless
-- corfu
+- [[https://sachachua.com/blog/2026/04/yay-emacs-sacha-and-prot-talk-emacs-newbies-starter-kits/][sasha chua yay emacs 28: Discussion with prot about emacs starter kit]]
+- [[https://youtube.com/playlist?list=PLG0MwFqbg2_8&si=q1qHPLy_B9kX5lIu][my curated collection of prot and sasha chua's video on learning emacs step by step]]
