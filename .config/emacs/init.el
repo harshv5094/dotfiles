@@ -1,4 +1,4 @@
-;;; init.el --- My Emacs configuration -*- lexical-binding: t; -*-
+ ;;; init.el --- My Emacs configuration -*- lexical-binding: t; -*-
 
 ;; Load all custom config in custom.el, creating the file if missing
 (setq custom-file (locate-user-emacs-file "custom.el"))
@@ -124,6 +124,6 @@
 	 ;; Switched to another buffer, or bookmarked file, or recently opened file
 	 ("M-s M-b" . consult-buffer)
 	 ;; Theme switcher
-	 ("M-s M-t" . consult-themes)))
+	 ("M-s M-t" . consult-theme)))
 
 ;;; init.el ends here
