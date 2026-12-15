@@ -34,7 +34,7 @@
 (load-theme 'wombat t)
 
 ;; Setting my favorite fonts
-(set-face-attribute 'default nil :font "Maple Mono NF" :height 120)
+(set-face-attribute 'default nil :font "Maple Mono NF" :height 130)
 (set-face-attribute 'font-lock-comment-face nil :slant 'italic)
 
 ;; Setting up which-key, I need this, I really need this!
@@ -87,13 +87,6 @@
   :config
   (setq completion-styles '(orderless basic))
   (setq completion-category-defaults nil))
-
-;; Installing delsel (builtin package)
-;; LINK: https://youtu.be/btAOBkcLEkg?si=zt0_FItC40ddLT0F&t=6296
-(use-package delsel
-  :ensure nil
-  :config
-  (delete-selection-mode 1))
 
 ;; Enable magit, an emacs version of lazygit but way much better
 (use-package magit
