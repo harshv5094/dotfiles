@@ -124,6 +124,8 @@
 	 ;; Switched to another buffer, or bookmarked file, or recently opened file
 	 ("M-s M-b" . consult-buffer)
 	 ;; Theme switcher
-	 ("M-s M-t" . consult-theme)))
+	 ("M-s M-t" . consult-theme)
+	 ;; Full text search through info manuals
+	 ("M-s M-i" . consult-info)))
 
 ;;; init.el ends here
