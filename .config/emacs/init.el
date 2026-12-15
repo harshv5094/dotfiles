@@ -1,4 +1,4 @@
- ;;; init.el --- My Emacs configuration -*- lexical-binding: t; -*-
+;;; -*- lexical-binding: t -*-
 
 ;; Load all custom config in custom.el, creating the file if missing
 (setq custom-file (locate-user-emacs-file "custom.el"))
@@ -74,14 +74,14 @@
   (marginalia-mode 1))
 
 ;; Installing savehist (builtin package), a plugin to save your M-x recent history
-;; LINK: https://youtu.be/btAOBkcLEkg?si=9XHStjPtlM2VN5OF&t=4557
+;; Link: https://youtu.be/btAOBkcLEkg?si=9XHStjPtlM2VN5OF&t=4557
 (use-package savehist
   :ensure nil
   :config
   (savehist-mode 1))
 
 ;; Installing orderless, a plugin which allows me to randomly select from M-x
-;; LINK: https://youtu.be/btAOBkcLEkg?si=MLkFiov9fPxd7rFi&t=4695
+;; Link: https://youtu.be/btAOBkcLEkg?si=MLkFiov9fPxd7rFi&t=4695
 (use-package orderless
   :ensure t
   :config
@@ -127,5 +127,3 @@
 	 ("M-s M-t" . consult-theme)
 	 ;; Full text search through info manuals
 	 ("M-s M-i" . consult-info)))
-
-;;; init.el ends here
