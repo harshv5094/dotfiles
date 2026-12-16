@@ -50,10 +50,25 @@
 ;; Enable cursor line
 ;; (global-hl-line-mode 1)
 
+;; Setting up some basic keymaps for package.el
+(use-package package
+  :ensure nil
+  :bind (:prefix "C-c p"
+         :prefix-map my-package-map
+         ("l" . list-packages)
+         ("i" . package-install)
+         ("d" . package-delete)
+         ("r" . package-refresh-contents)
+         ("u" . package-upgrade-all)    ; Emacs 29+
+         ("U" . package-upgrade)        ; Emacs 29+
+         ("a" . package-autoremove)
+         ("v" . package-vc-install)))    ; Emacs 29+
+
 ;; Installing vertico (shows option vertically, instead of splitting minibuf window).
 ;; Watching this from linkarzu/proto emacs video
 (use-package vertico
   :ensure t
+  :bind
   :config
   (vertico-mode 1))
 
@@ -106,23 +121,24 @@
 ;; Installing consult, a powerful search tool, which I desparately need
 (use-package consult
   :ensure t
-  :bind (
-  	 ;; Recent files
-  	 ("M-s M-r" . consult-recent-file)
-  	 ;; A recursive ripgrep
-  	 ("M-s M-s" . consult-ripgrep)
-  	 ;; A recursive grep
-  	 ("M-s M-g" . consult-grep)
-  	 ;; Search for file names recursively
-  	 ("M-s M-f" . consult-fd)
-  	 ;; Search for the current buffer
-  	 ("M-s M-l" . consult-line)
-  	 ;; Switched to another buffer, or bookmarked file, or recently opened file
-  	 ("M-s M-b" . consult-buffer)
-  	 ;; Theme switcher
-  	 ("M-s M-t" . consult-theme)
-  	 ;; Full text search through info manuals
-  	 ("M-s M-i" . consult-info)))
+  :bind (:prefix "C-c s"
+         :prefix-map my-consult-map
+         ;; Recent files
+         ("r" . consult-recent-file)
+         ;; A recursive ripgrep
+         ("s" . consult-ripgrep)
+         ;; A recursive grep
+         ("g" . consult-grep)
+         ;; Search for file names recursively
+         ("f" . consult-fd)
+         ;; Search for the current buffer
+         ("l" . consult-line)
+         ;; Switched to another buffer, or bookmarked file, or recently opened file
+         ("b" . consult-buffer)
+         ;; Theme switcher
+         ("t" . consult-theme)
+         ;; Full text search through info manuals
+         ("i" . consult-info)))
 
 ;; Installing toc-org, auto insert a table of contents based on :toc: property
 (use-package toc-org

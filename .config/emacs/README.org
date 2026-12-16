@@ -13,6 +13,7 @@
     - [[#appearance][Appearance]]
     - [[#options][Options]]
   - [[#packages][Packages]]
+    - [[#packageel][=package.el=]]
     - [[#vertico][vertico]]
     - [[#marginalia][marginalia]]
     - [[#savehist-builtin][savehist (builtin)]]
@@ -134,6 +135,25 @@ So, each and every package is configured using =use-package= which uses =pacakge
 I know there are multiple package managers for emacs, but seriously, this is way much simpler and better to use.
 Also, I'm using this config as a basic text editor, not for coding, so =use-package= fulfills my every need.
 
+*** =package.el=
+Here, I'm setting up some quick access keymaps for packages.el.
+
+#+begin_src emacs-lisp :tangle init.el
+  ;; Setting up some basic keymaps for package.el
+  (use-package package
+    :ensure nil
+    :bind (:prefix "C-c p"
+           :prefix-map my-package-map
+           ("l" . list-packages)
+           ("i" . package-install)
+           ("d" . package-delete)
+           ("r" . package-refresh-contents)
+           ("u" . package-upgrade-all)    ; Emacs 29+
+           ("U" . package-upgrade)        ; Emacs 29+
+           ("a" . package-autoremove)
+           ("v" . package-vc-install)))    ; Emacs 29+
+#+end_src
+
 *** vertico
 This packages replaces minibuf, showing options vertically, which should've been default!
 
@@ -142,6 +162,7 @@ This packages replaces minibuf, showing options vertically, which should've been
   ;; Watching this from linkarzu/proto emacs video
   (use-package vertico
     :ensure t
+    :bind
     :config
     (vertico-mode 1))
 #+end_src
@@ -156,7 +177,6 @@ This package basically provide descriptive information to vertico, which is very
     :config
     (marginalia-mode 1))
 #+end_src
-
 
 *** savehist (builtin)
 Basically, it persist =history= of =M-x=, very useful to quickly execute your most used option in =M-x=.
@@ -208,7 +228,7 @@ A liteweight popup completion, which really works well with builtin =completion-
     :init
     (setq tab-always-indent 'complete) ;; Needed for tab to trigger completion-at-point
     (global-corfu-mode)
-    (corfu-popupinfo-mode))
+    (corfu-popupinfo-mode))   
 #+end_src
 
 *** helpful
@@ -231,23 +251,24 @@ By far, this package made my user experience 100 times better than any other pac
   ;; Installing consult, a powerful search tool, which I desparately need
   (use-package consult
     :ensure t
-    :bind (
-    	 ;; Recent files
-    	 ("M-s M-r" . consult-recent-file)
-    	 ;; A recursive ripgrep
-    	 ("M-s M-s" . consult-ripgrep)
-    	 ;; A recursive grep
-    	 ("M-s M-g" . consult-grep)
-    	 ;; Search for file names recursively
-    	 ("M-s M-f" . consult-fd)
-    	 ;; Search for the current buffer
-    	 ("M-s M-l" . consult-line)
-    	 ;; Switched to another buffer, or bookmarked file, or recently opened file
-    	 ("M-s M-b" . consult-buffer)
-    	 ;; Theme switcher
-    	 ("M-s M-t" . consult-theme)
-    	 ;; Full text search through info manuals
-    	 ("M-s M-i" . consult-info)))
+    :bind (:prefix "C-c s"
+           :prefix-map my-consult-map
+           ;; Recent files
+           ("r" . consult-recent-file)
+           ;; A recursive ripgrep
+           ("s" . consult-ripgrep)
+           ;; A recursive grep
+           ("g" . consult-grep)
+           ;; Search for file names recursively
+           ("f" . consult-fd)
+           ;; Search for the current buffer
+           ("l" . consult-line)
+           ;; Switched to another buffer, or bookmarked file, or recently opened file
+           ("b" . consult-buffer)
+           ;; Theme switcher
+           ("t" . consult-theme)
+           ;; Full text search through info manuals
+           ("i" . consult-info)))
 #+end_src
 
 ** Org Mode
