@@ -35,10 +35,15 @@
 
 ;; A minimal statusline with only strictly necessary information.
 ;; I love it! It's so clutter free.
-(use-package mood-line
+(use-package doom-modeline
   :ensure t
+  :init
+  (doom-modeline-mode 1)
   :config
-  (mood-line-mode 1))
+  (setq doom-modeline-height 25)
+  (setq doom-modeline-bar-width 4)
+  (setq doom-modeline-icon nil)
+  (setq doom-modeline-unicode-fallback nil))
 
 ;; Disabling tooltip mode
 (tooltip-mode -1)

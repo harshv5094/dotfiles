@@ -110,16 +110,21 @@ Also I'm setting my comments style to italic, it just feels comfortable for me.
      '(font-lock-doc-face ((t (:slant italic))))))
 #+end_src
 
-**** mood-line
+**** doom-modeline
 A minimal status line with necessary information, I don't want clutter in statusline.
 
 #+begin_src emacs-lisp :tangle init.el
   ;; A minimal statusline with only strictly necessary information.
   ;; I love it! It's so clutter free.
-  (use-package mood-line
+  (use-package doom-modeline
     :ensure t
+    :init
+    (doom-modeline-mode 1)
     :config
-    (mood-line-mode 1))
+    (setq doom-modeline-height 25)
+    (setq doom-modeline-bar-width 4)
+    (setq doom-modeline-icon nil)
+    (setq doom-modeline-unicode-fallback nil))
 #+end_src
 
 *** Options
