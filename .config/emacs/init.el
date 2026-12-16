@@ -91,13 +91,9 @@
   (corfu-auto-delay 0.2)
   (corfu-auto-prefix 2)
   :init
+  (setq tab-always-indent 'complete) ;; Needed for tab to trigger completion-at-point
   (global-corfu-mode)
   (corfu-popupinfo-mode))
-
-;; Needed for TAB to trigger completion-at-point
-(setq tab-always-indent 'complete)
-;; Emacs 30+: hide commands that don't apply in the current mode
-(setq read-extended-command-predicate #'command-completion-default-include-p)
 
 ;; Install helpful, A better help buffer, got this suggestion from reddit
 (use-package helpful
