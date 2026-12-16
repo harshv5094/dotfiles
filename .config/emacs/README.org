@@ -91,7 +91,7 @@ So, this section contains all my eye-candy config using =use-package=, rest of t
 
 **** doom-themes
 So, my eyes really hurts on light theme, so I decided to go with =doom-gruvbox= from =doom-theme= package.
-As for my fonts, Setting comments style to italic, it just feels comfortable for me.
+Also I'm setting my comments style to italic, it just feels comfortable for me.
 
 #+begin_src emacs-lisp :tangle init.el
   ;; My eyes hurt on light themes, so I'm using doom-gruvbox (dark).
@@ -111,10 +111,11 @@ As for my fonts, Setting comments style to italic, it just feels comfortable for
 #+end_src
 
 **** mood-line
-A minimal status line with necessary information, I don't want clutter in statusline
+A minimal status line with necessary information, I don't want clutter in statusline.
 
 #+begin_src emacs-lisp :tangle init.el
-  ;; A minimal statusline for quick and easy access
+  ;; A minimal statusline with only strictly necessary information.
+  ;; I love it! It's so clutter free.
   (use-package mood-line
     :ensure t
     :config
@@ -250,7 +251,7 @@ A liteweight popup completion, which really works well with builtin =completion-
     (corfu-auto-delay 0.2)
     (corfu-auto-prefix 2)
     :init
-    (setq tab-always-indent 'complete) ;; Needed for tab to trigger completion-at-point
+    (setq tab-always-indent 'complete) ; Needed for tab to trigger completion-at-point
     (global-corfu-mode)
     (corfu-popupinfo-mode))   
 #+end_src
@@ -277,24 +278,15 @@ By far, this package made my user experience 100 times better than any other pac
     :ensure t
     :bind (:prefix "C-c s"
   		 :prefix-map my-consult-map
-  		 ;; Recent files
-  		 ("r" . consult-recent-file)
-  		 ;; A recursive ripgrep
-  		 ("s" . consult-ripgrep)
-  		 ;; A recursive grep
-  		 ("g" . consult-grep)
-  		 ;; Search for file names recursively
-  		 ("f" . consult-fd)
-  		 ;; Search for the current buffer
-  		 ("l" . consult-line)
-  		 ;; Switched to another buffer, or bookmarked file, or recently opened file
-  		 ("b" . consult-buffer)
-  		 ;; Theme switcher
-  		 ("t" . consult-theme)
-  		 ;; Full text search through info manuals
-  		 ("I" . consult-info)
-  		 ;; A heading search for emacs
-  		 ("i" . consult-imenu)))
+  		 ("r" . consult-recent-file) ; Recent files
+  		 ("s" . consult-ripgrep) ; A recursive ripgrep
+  		 ("g" . consult-grep) ; A recursive grep
+  		 ("f" . consult-fd) ; Search for file names recursively
+  		 ("l" . consult-line) ; Search for the current 
+  		 ("b" . consult-buffer) ; Switched to another buffer, or bookmarked file, or recently opened 
+  		 ("t" . consult-theme) ; Theme switcher
+  		 ("I" . consult-info) ; Full text search through info manuals
+  		 ("i" . consult-imenu))) ; A heading search for emacs
 #+end_src
 
 ** Org Mode

@@ -33,7 +33,8 @@
    '(font-lock-comment-face ((t (:slant italic))))
    '(font-lock-doc-face ((t (:slant italic))))))
 
-;; A minimal statusline for quick and easy access
+;; A minimal statusline with only strictly necessary information.
+;; I love it! It's so clutter free.
 (use-package mood-line
   :ensure t
   :config
@@ -122,7 +123,7 @@
   (corfu-auto-delay 0.2)
   (corfu-auto-prefix 2)
   :init
-  (setq tab-always-indent 'complete) ;; Needed for tab to trigger completion-at-point
+  (setq tab-always-indent 'complete) ; Needed for tab to trigger completion-at-point
   (global-corfu-mode)
   (corfu-popupinfo-mode))
 
@@ -139,24 +140,15 @@
   :ensure t
   :bind (:prefix "C-c s"
 		 :prefix-map my-consult-map
-		 ;; Recent files
-		 ("r" . consult-recent-file)
-		 ;; A recursive ripgrep
-		 ("s" . consult-ripgrep)
-		 ;; A recursive grep
-		 ("g" . consult-grep)
-		 ;; Search for file names recursively
-		 ("f" . consult-fd)
-		 ;; Search for the current buffer
-		 ("l" . consult-line)
-		 ;; Switched to another buffer, or bookmarked file, or recently opened file
-		 ("b" . consult-buffer)
-		 ;; Theme switcher
-		 ("t" . consult-theme)
-		 ;; Full text search through info manuals
-		 ("I" . consult-info)
-		 ;; A heading search for emacs
-		 ("i" . consult-imenu)))
+		 ("r" . consult-recent-file) ; Recent files
+		 ("s" . consult-ripgrep) ; A recursive ripgrep
+		 ("g" . consult-grep) ; A recursive grep
+		 ("f" . consult-fd) ; Search for file names recursively
+		 ("l" . consult-line) ; Search for the current 
+		 ("b" . consult-buffer) ; Switched to another buffer, or bookmarked file, or recently opened 
+		 ("t" . consult-theme) ; Theme switcher
+		 ("I" . consult-info) ; Full text search through info manuals
+		 ("i" . consult-imenu))) ; A heading search for emacs
 
 ;; Installing toc-org, auto insert a table of contents based on :toc: property
 (use-package toc-org
