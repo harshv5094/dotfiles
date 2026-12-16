@@ -45,7 +45,7 @@
 (global-display-line-numbers-mode 1)
 
 ;; Enable completion preview mode
-;; (global-completion-preview-mode 1)
+(global-completion-preview-mode 1)
 
 ;; Enable cursor line
 ;; (global-hl-line-mode 1)
@@ -99,7 +99,11 @@
 
 ;; Install helpful, A better help buffer, got this suggestion from reddit
 (use-package helpful
-  :ensure t)
+  :ensure t
+  :bind (("C-h f" . helpful-callable)
+	 ("C-h v" . helpful-variable)
+	 ("C-h k" . helpful-key)
+	 ("C-h x" . helpful-command)))
 
 ;; Installing consult, a powerful search tool, which I desparately need
 (use-package consult
@@ -121,3 +125,10 @@
   	 ("M-s M-t" . consult-theme)
   	 ;; Full text search through info manuals
   	 ("M-s M-i" . consult-info)))
+
+;; Installing toc-org, auto insert a table of contents based on :toc: property
+(use-package toc-org
+  :ensure t
+  :hook (org-mode . toc-org-mode)
+  :config
+  (setq toc-max-depth 2))

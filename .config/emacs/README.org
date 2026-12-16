@@ -1,14 +1,29 @@
 #+title: My Emacs Literate Configuration
 #+author: Harsh Vyapari
 #+startup: showeverything
-#+toc: heading 4
+#+toc: headings 3
 
-** Resources
-
-- [[https://sachachua.com/blog/2026/04/yay-emacs-sacha-and-prot-talk-emacs-newbies-starter-kits/][sasha chua yay emacs 28: Discussion with prot about emacs starter kit.]]
-- [[https://youtube.com/playlist?list=PLG0MwFqbg2_8&si=q1qHPLy_B9kX5lIu][my curated collection of prot and sasha chua's video on learning emacs step by step.]]
-- [[https://www.reddit.com/r/emacs/comments/1yjlike/how_to_set_melpa_packages_priority_to_last/][My reddit post question.]]
-- [[https://protesilaos.com/codelog/2024-02-17-emacs-modern-minibuffer-packages/][Prot's blog on beginner friendly ema2cs packages.]]
+* Table of contents :TOC_3:
+  - [[#essentials][Essentials]]
+    - [[#early-initel][=early-init.el=]]
+    - [[#customel-and-lexical-binding][=custom.el= and Lexical Binding]]
+    - [[#package-archives][Package Archives]]
+    - [[#full-name-and-email-address][Full name and Email Address]]
+  - [[#basic-settings][Basic settings]]
+    - [[#appearance][Appearance]]
+    - [[#options][Options]]
+  - [[#packages][Packages]]
+    - [[#vertico][vertico]]
+    - [[#marginalia][marginalia]]
+    - [[#savehist-builtin][savehist (builtin)]]
+    - [[#orderless][orderless]]
+    - [[#magit][magit]]
+    - [[#corfu][corfu]]
+    - [[#helpful][helpful]]
+    - [[#consult][consult]]
+  - [[#org-mode][Org Mode]]
+    - [[#toc-org][toc-org]]
+  - [[#resources][Resources]]
 
 ** Essentials
 This section covers my essentials for org mode config
@@ -63,7 +78,7 @@ Here, I'm writing my user full name and email address
 #+end_src
 
 ** Basic settings
-
+This config contains basic configuration for my emacs setup
 *** Appearance
 So, my eyes really hurts on light theme, so I decided to go with =wombat= as my default theme.
 As for my fonts, Setting comments style to italic, it just feels comfortable for me.
@@ -219,3 +234,24 @@ By far, this package made my user experience 100 times better than any other pac
     	 ;; Full text search through info manuals
     	 ("M-s M-i" . consult-info)))
 #+end_src
+
+** Org Mode
+This sections contain all the configuration for org mode
+
+*** toc-org
+Automatically create a table of contents inside an org buffer.
+#+begin_src emacs-lisp :tangle init.el
+  ;; Installing toc-org, auto insert a table of contents based on :toc: property
+  (use-package toc-org
+    :ensure t
+    :hook (org-mode . toc-org-mode)
+    :config
+    (setq toc-max-depth 2))
+#+end_src
+
+** Resources
+
+- [[https://sachachua.com/blog/2026/04/yay-emacs-sacha-and-prot-talk-emacs-newbies-starter-kits/][sasha chua yay emacs 28: Discussion with prot about emacs starter kit.]]
+- [[https://youtube.com/playlist?list=PLG0MwFqbg2_8&si=q1qHPLy_B9kX5lIu][my curated collection of prot and sasha chua's video on learning emacs step by step.]]
+- [[https://www.reddit.com/r/emacs/comments/1yjlike/how_to_set_melpa_packages_priority_to_last/][My reddit post question.]]
+- [[https://protesilaos.com/codelog/2024-02-17-emacs-modern-minibuffer-packages/][Prot's blog on beginner friendly ema2cs packages.]]
