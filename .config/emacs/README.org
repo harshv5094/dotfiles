@@ -87,6 +87,9 @@ Here, I'm writing my user full name and email address.
 This section contains essential settings which improves my emacs experience, and also make it less bearable.
 
 *** Appearance
+So, this section contains all my eye-candy config using =use-package=, rest of the config is in the [[#packages][packages]].
+
+**** doom-themes
 So, my eyes really hurts on light theme, so I decided to go with =doom-gruvbox= from =doom-theme= package.
 As for my fonts, Setting comments style to italic, it just feels comfortable for me.
 
@@ -105,7 +108,12 @@ As for my fonts, Setting comments style to italic, it just feels comfortable for
      'user
      '(font-lock-comment-face ((t (:slant italic))))
      '(font-lock-doc-face ((t (:slant italic))))))
+#+end_src
 
+**** mood-line
+A minimal status line with necessary information, I don't want clutter in statusline
+
+#+begin_src emacs-lisp :tangle init.el
   ;; A minimal statusline for quick and easy access
   (use-package mood-line
     :ensure t
