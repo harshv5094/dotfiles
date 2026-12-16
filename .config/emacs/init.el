@@ -22,18 +22,22 @@
 (use-package doom-themes
   :ensure t
   :pin melpa
+  :custom
+  (doom-themes-enable-bold t)
+  (doom-themes-enable-italic t)
   :config
   (load-theme 'doom-gruvbox t)
-  (doom-themes-org-config))
-
-;; Setting comments to italic (after the theme loads, since themes reset faces)
-(set-face-attribute 'font-lock-comment-face nil :slant 'italic)
+  (doom-themes-org-config)
+  (custom-theme-set-faces
+   'user
+   '(font-lock-comment-face ((t (:slant italic))))
+   '(font-lock-doc-face ((t (:slant italic))))))
 
 ;; A minimal statusline for quick and easy access
 (use-package mood-line
-:ensure t
-:config
-(mood-line-mode 1))
+  :ensure t
+  :config
+  (mood-line-mode 1))
 
 ;; Disabling tooltip mode
 (tooltip-mode -1)
@@ -66,15 +70,15 @@
 (use-package package
   :ensure nil
   :bind (:prefix "C-c p"
-         :prefix-map my-package-map
-         ("l" . list-packages)
-         ("i" . package-install)
-         ("d" . package-delete)
-         ("r" . package-refresh-contents)
-         ("u" . package-upgrade-all)    ; Emacs 29+
-         ("U" . package-upgrade)        ; Emacs 29+
-         ("a" . package-autoremove)
-         ("v" . package-vc-install)))    ; Emacs 29+
+		 :prefix-map my-package-map
+		 ("l" . list-packages)
+		 ("i" . package-install)
+		 ("d" . package-delete)
+		 ("r" . package-refresh-contents)
+		 ("u" . package-upgrade-all)    ; Emacs 29+
+		 ("U" . package-upgrade)        ; Emacs 29+
+		 ("a" . package-autoremove)
+		 ("v" . package-vc-install)))    ; Emacs 29+
 
 ;; Installing vertico (shows option vertically, instead of splitting minibuf window).
 ;; Watching this from linkarzu/proto emacs video
@@ -134,25 +138,25 @@
 (use-package consult
   :ensure t
   :bind (:prefix "C-c s"
-         :prefix-map my-consult-map
-         ;; Recent files
-         ("r" . consult-recent-file)
-         ;; A recursive ripgrep
-         ("s" . consult-ripgrep)
-         ;; A recursive grep
-         ("g" . consult-grep)
-         ;; Search for file names recursively
-         ("f" . consult-fd)
-         ;; Search for the current buffer
-         ("l" . consult-line)
-         ;; Switched to another buffer, or bookmarked file, or recently opened file
-         ("b" . consult-buffer)
-         ;; Theme switcher
-         ("t" . consult-theme)
-         ;; Full text search through info manuals
-         ("I" . consult-info)
-	 ;; A heading search for emacs
-	 ("i" . consult-imenu)))
+		 :prefix-map my-consult-map
+		 ;; Recent files
+		 ("r" . consult-recent-file)
+		 ;; A recursive ripgrep
+		 ("s" . consult-ripgrep)
+		 ;; A recursive grep
+		 ("g" . consult-grep)
+		 ;; Search for file names recursively
+		 ("f" . consult-fd)
+		 ;; Search for the current buffer
+		 ("l" . consult-line)
+		 ;; Switched to another buffer, or bookmarked file, or recently opened file
+		 ("b" . consult-buffer)
+		 ;; Theme switcher
+		 ("t" . consult-theme)
+		 ;; Full text search through info manuals
+		 ("I" . consult-info)
+		 ;; A heading search for emacs
+		 ("i" . consult-imenu)))
 
 ;; Installing toc-org, auto insert a table of contents based on :toc: property
 (use-package toc-org
