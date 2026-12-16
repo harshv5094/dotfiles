@@ -45,11 +45,10 @@
 (defun my/dashboard-greeting ()
   "Return a time-of-day greeting for the current user."
   (let* ((hour (string-to-number (format-time-string "%H")))
-         (greeting (cond ((< hour 12) "Good Morning")
-                         ((< hour 18) "Good Afternoon")
-                         (t           "Good Evening")))
-         (name (capitalize user-login-name)))
-    (format "%s, %s" greeting name)))
+         (greeting (cond ((< hour 12) "Good morning")
+                         ((< hour 18) "Good afternoon")
+                         (t           "Good evening"))))
+    (format "%s, %s" greeting user-login-name)))
 
 ;; Installing dashboard, It's way better than an empty scratch buffer
 (use-package dashboard
