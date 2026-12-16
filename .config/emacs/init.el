@@ -1,4 +1,4 @@
-;;; -*- lexical-binding: t -*-
+;;; init.el -*- lexical-binding: t -*-
 ;; Load all custom config in custom.el, creating the file if missing
 (setq custom-file (locate-user-emacs-file "custom.el"))
 (load custom-file t)
@@ -78,7 +78,9 @@
 
 ;; Enable magit, an emacs version of lazygit but way much better
 (use-package magit
-  :ensure t)
+  :ensure t
+  :bind (("C-x g" . magit-status)
+	 ("C-x M-g" . magit-dispatch)))   ; the "all commands" popup
 
 ;; Enable corfu with emacs completion-preview-mode, this is match made in heaven
 (use-package corfu
