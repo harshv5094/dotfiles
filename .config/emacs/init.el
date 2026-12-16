@@ -8,20 +8,32 @@
 (setopt package-archives
         '(("gnu" . "https://elpa.gnu.org/packages/")
           ("nongnu" . "https://elpa.nongnu.org/nongnu/")
-          ("melpa-stable" . "https://stable.melpa.org/packages/")))
+          ("melpa-stable" . "https://stable.melpa.org/packages/")
+	  ("melpa" . "https://melpa.org/packages/")))
 
 ;; Setting melpa package priority to last
-(setopt package-archive-priorities '(("gnu" . 30) ("nongnu" . 20) ("melpa-stable" . 10)))
+(setopt package-archive-priorities '(("gnu" . 30) ("nongnu" . 20) ("melpa-stable" . 10) ("melpa" . 0)))
 
 ;; Setting up my name and email address
 (setq user-full-name "Harsh Vyapari")
 (setq user-mail-address "harshvy5094@proton.me")
 
-;; My eyes were hurting so I enabled wombat as my default theme.
-(load-theme 'wombat t)
+;; My eyes hurt on light themes, so I'm using doom-gruvbox (dark).
+(use-package doom-themes
+  :ensure t
+  :pin melpa
+  :config
+  (load-theme 'doom-gruvbox t)
+  (doom-themes-org-config))
 
-;; Setting comments to italic
+;; Setting comments to italic (after the theme loads, since themes reset faces)
 (set-face-attribute 'font-lock-comment-face nil :slant 'italic)
+
+;; A minimal statusline for quick and easy access
+(use-package mood-line
+:ensure t
+:config
+(mood-line-mode 1))
 
 ;; Disabling tooltip mode
 (tooltip-mode -1)

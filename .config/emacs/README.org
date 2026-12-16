@@ -67,10 +67,11 @@ I'm setting up ~melpa-stable~ as package archive for packages not provided by el
   (setopt package-archives
           '(("gnu" . "https://elpa.gnu.org/packages/")
             ("nongnu" . "https://elpa.nongnu.org/nongnu/")
-            ("melpa-stable" . "https://stable.melpa.org/packages/")))
+            ("melpa-stable" . "https://stable.melpa.org/packages/")
+  	  ("melpa" . "https://melpa.org/packages/")))
 
   ;; Setting melpa package priority to last
-  (setopt package-archive-priorities '(("gnu" . 30) ("nongnu" . 20) ("melpa-stable" . 10)))
+  (setopt package-archive-priorities '(("gnu" . 30) ("nongnu" . 20) ("melpa-stable" . 10) ("melpa" . 0)))
 #+end_src
 
 *** Full Name and Email Address
@@ -86,15 +87,26 @@ Here, I'm writing my user full name and email address.
 This section contains essential settings which improves my emacs experience, and also make it less bearable.
 
 *** Appearance
-So, my eyes really hurts on light theme, so I decided to go with =wombat= as my default theme.
+So, my eyes really hurts on light theme, so I decided to go with =doom-gruvbox= from =doom-theme= package.
 As for my fonts, Setting comments style to italic, it just feels comfortable for me.
 
 #+begin_src emacs-lisp :tangle init.el
-  ;; My eyes were hurting so I enabled wombat as my default theme.
-  (load-theme 'wombat t)
+  ;; My eyes hurt on light themes, so I'm using doom-gruvbox (dark).
+  (use-package doom-themes
+    :ensure t
+    :pin melpa
+    :config
+    (load-theme 'doom-gruvbox t)
+    (doom-themes-org-config))
 
-  ;; Setting comments to italic
+  ;; Setting comments to italic (after the theme loads, since themes reset faces)
   (set-face-attribute 'font-lock-comment-face nil :slant 'italic)
+
+  ;; A minimal statusline for quick and easy access
+  (use-package mood-line
+  :ensure t
+  :config
+  (mood-line-mode 1))
 #+end_src
 
 *** Options
