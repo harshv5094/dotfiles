@@ -8,7 +8,7 @@
     - [[#early-initel][=early-init.el=]]
     - [[#customel-and-lexical-binding][=custom.el= and Lexical Binding]]
     - [[#package-archives][Package Archives]]
-    - [[#full-name-and-email-address][Full name and Email Address]]
+    - [[#full-name-and-email-address][Full Name and Email Address]]
   - [[#basic-settings][Basic settings]]
     - [[#appearance][Appearance]]
     - [[#options][Options]]
@@ -23,13 +23,14 @@
     - [[#consult][consult]]
   - [[#org-mode][Org Mode]]
     - [[#toc-org][toc-org]]
-  - [[#resources][Resources]]
+  - [[#reference-links-and-videos][Reference Links and Videos]]
 
 ** Essentials
-This section covers my essentials for org mode config
+So, this section contains some of my essential setting necessary for me to load before everything else.
 
 *** =early-init.el=
 I'm disabling some ui features from startup, also I'm setting my favorite font =Maple Mono NF=
+
 #+begin_src emacs-lisp :tangle early-init.el
     ;;; early-init.el -*- lexical-binding: t -*-
 
@@ -48,6 +49,7 @@ I'm disabling some ui features from startup, also I'm setting my favorite font =
 *** =custom.el= and Lexical Binding
 This is the starting portion of the lexical binding in emacs, this code is auto-generated,
 so I'm dumping my whole emacs generated code in a single init.el file
+
 #+begin_src emacs-lisp :tangle init.el
   ;;; -*- lexical-binding: t -*-
   ;; Load all custom config in custom.el, creating the file if missing
@@ -57,6 +59,7 @@ so I'm dumping my whole emacs generated code in a single init.el file
 
 *** Package Archives
 I'm setting up ~melpa-stable~ as package archive for packages not provided by elpa.
+
 #+begin_src emacs-lisp :tangle init.el
   ;; Setting up melpa package manager
   ;; I've posted reddit post regarding this, so got the solution from there
@@ -69,8 +72,9 @@ I'm setting up ~melpa-stable~ as package archive for packages not provided by el
   (setopt package-archive-priorities '(("gnu" . 30) ("nongnu" . 20) ("melpa-stable" . 10)))
 #+end_src
 
-*** Full name and Email Address
-Here, I'm writing my user full name and email address
+*** Full Name and Email Address
+Here, I'm writing my user full name and email address.
+
 #+begin_src emacs-lisp :tangle init.el
   ;; Setting up my name and email address
   (setq user-full-name "Harsh Vyapari")
@@ -78,10 +82,12 @@ Here, I'm writing my user full name and email address
 #+end_src
 
 ** Basic settings
-This config contains basic configuration for my emacs setup
+This section contains essential settings which improves my emacs experience, and also make it less bearable.
+
 *** Appearance
 So, my eyes really hurts on light theme, so I decided to go with =wombat= as my default theme.
 As for my fonts, Setting comments style to italic, it just feels comfortable for me.
+
 #+begin_src emacs-lisp :tangle init.el
   ;; My eyes were hurting so I enabled wombat as my default theme.
   (load-theme 'wombat t)
@@ -91,8 +97,8 @@ As for my fonts, Setting comments style to italic, it just feels comfortable for
 #+end_src
 
 *** Options
-This section will contains some basic options that I'm setting to enable my qol.
-I don't want to dedicate separate headers for each and every file so I'm writing them here.
+This section contains some options for quality of life purposes. I don't want to complicate this document.
+So, I'm adding them under a single headings.
 
 #+begin_src emacs-lisp :tangle init.el
   ;; Disabling tooltip mode
@@ -124,10 +130,13 @@ I don't want to dedicate separate headers for each and every file so I'm writing
 #+end_src
 
 ** Packages
-This section contains my package and their basic configuration
+So, each and every package is configured using =use-package= which uses =pacakge.el= under the hood.
+I know there are multiple package managers for emacs, but seriously, this is way much simpler and better to use.
+Also, I'm using this config as a basic text editor, not for coding, so =use-package= fulfills my every need.
 
 *** vertico
 This packages replaces minibuf, showing options vertically, which should've been default!
+
 #+begin_src emacs-lisp :tangle init.el
   ;; Installing vertico (shows option vertically, instead of splitting minibuf window).
   ;; Watching this from linkarzu/proto emacs video
@@ -139,6 +148,7 @@ This packages replaces minibuf, showing options vertically, which should've been
 
 *** marginalia
 This package basically provide descriptive information to vertico, which is very useful for me.
+
 #+begin_src emacs-lisp :tangle init.el
   ;; Installing marginalia, a package to display more information in vertico
   (use-package marginalia
@@ -149,7 +159,8 @@ This package basically provide descriptive information to vertico, which is very
 
 
 *** savehist (builtin)
-Basically, it persist =history= of =M-x=
+Basically, it persist =history= of =M-x=, very useful to quickly execute your most used option in =M-x=.
+
 #+begin_src emacs-lisp :tangle init.el
   ;; Installing savehist (builtin package), a plugin to save your M-x recent history
   (use-package savehist
@@ -160,6 +171,8 @@ Basically, it persist =history= of =M-x=
 
 *** orderless
 This package allows me to search in random instead of first letter based.
+This can be very helpful to quickly locate options.
+
 #+begin_src emacs-lisp :tangle init.el
   ;; Installing orderless, a plugin which allows me to randomly select from M-x
   (use-package orderless
@@ -171,6 +184,7 @@ This package allows me to search in random instead of first letter based.
 
 *** magit
 A much better git wrapper client that lazygit, that's it period!
+
 #+begin_src emacs-lisp :tangle init.el
   ;; Enable magit, an emacs version of lazygit but way much better
   (use-package magit
@@ -178,7 +192,8 @@ A much better git wrapper client that lazygit, that's it period!
 #+end_src
 
 *** corfu
-A liteweight popup completion, which really works well with builtin =completion-preview-mode=
+A liteweight popup completion, which really works well with builtin =completion-preview-mode=.
+
 #+begin_src emacs-lisp :tangle init.el
   ;; Enable corfu with emacs completion-preview-mode, this is match made in heaven
   (use-package corfu
@@ -200,6 +215,7 @@ A liteweight popup completion, which really works well with builtin =completion-
 
 *** helpful
 This package has been essential for me to learn various emacs function, variable, hooks, etc.
+
 #+begin_src emacs-lisp :tangle init.el
   ;; Install helpful, A better help buffer, got this suggestion from reddit
   (use-package helpful
@@ -212,6 +228,7 @@ This package has been essential for me to learn various emacs function, variable
 
 *** consult
 By far, this package made my user experience 100 times better than any other packages I've ever tried.
+
 #+begin_src emacs-lisp :tangle init.el
   ;; Installing consult, a powerful search tool, which I desparately need
   (use-package consult
@@ -240,6 +257,7 @@ This sections contain all the configuration for org mode
 
 *** toc-org
 Automatically create a table of contents inside an org buffer.
+
 #+begin_src emacs-lisp :tangle init.el
   ;; Installing toc-org, auto insert a table of contents based on :toc: property
   (use-package toc-org
@@ -249,7 +267,9 @@ Automatically create a table of contents inside an org buffer.
     (setq toc-max-depth 2))
 #+end_src
 
-** Resources
+** Reference Links and Videos
+This are the resources, I've used to configure my emacs configuration.
+I'd personally want to thank [[https://protesilaos.com][Prot]] and [[https://sachachua.com][Sasha Chua]] for their incredible detail documentation for this.
 
 - [[https://sachachua.com/blog/2026/04/yay-emacs-sacha-and-prot-talk-emacs-newbies-starter-kits/][sasha chua yay emacs 28: Discussion with prot about emacs starter kit.]]
 - [[https://youtube.com/playlist?list=PLG0MwFqbg2_8&si=q1qHPLy_B9kX5lIu][my curated collection of prot and sasha chua's video on learning emacs step by step.]]
