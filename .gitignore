@@ -16,46 +16,7 @@
 # OpenCode: local service credentials
 .config/opencode/service.json
 
-# Emacs: backups, lock files and byte-compiled output
-.config/emacs/*~
-.config/emacs/\#*\#
-.config/emacs/.\#*
-.config/emacs/*.elc
-.config/emacs/*.eld
-.config/emacs/*.~undo-tree~
-
-# Emacs: desktop, session and local state
-.config/emacs/.emacs.desktop
-.config/emacs/.emacs.desktop.lock
-.config/emacs/.projectile
-.config/emacs/.dir-locals.el
-.config/emacs/.lsp-session-*
-.config/emacs/network-security.data
-.config/emacs/recentf
-.config/emacs/places
-.config/emacs/history
-.config/emacs/savehist
-.config/emacs/saveplace
-.config/emacs/tramp
-.config/emacs/bookmarks
-.config/emacs/projects
-.config/emacs/custom.el
-.config/emacs/my-custom.el
-
-# Emacs: package installs and generated runtime directories
-.config/emacs/auto-save/
-.config/emacs/auto-save-list/
-.config/emacs/backups/
-.config/emacs/elpa/
-.config/emacs/straight/
-.config/emacs/eln-cache/
-.config/emacs/tree-sitter/
-.config/emacs/transient/
-.config/emacs/server/
-.config/emacs/eshell/
-.config/emacs/url/
-.config/emacs/var/
-.config/emacs/etc/
-.config/emacs/.cache/
-.config/emacs/tutorial/
-.config/emacs/org-persist/
+.config/emacs/*
+!.config/emacs/README.org
+!.config/emacs/init.el
+!.config/emacs/early-init.el
