@@ -117,9 +117,22 @@ A minimal status line with necessary information, I don't want clutter in status
     (setq doom-modeline-unicode-fallback nil))
 #+end_src
 
+**** dashboard
+So I wanted a dashboard for my emacs configuration. So I'm configuring this here.
+#+begin_src emacs-lisp :tangle init.el
+  ;; Installing dashboard, It's way better than an empty scratch buffer
+  (use-package dashboard
+    :ensure t
+    :config
+    (dashboard-setup-startup-hook) ; A hook to start dashboard
+    (setq dashboard-banner-logo-title "Welcome to Emacs Dashboard") ; Dashboard banner title text
+    (setq dashboard-center-content t) ; Center the contents of dashboard
+    (setq dashboard-startup-banner (locate-user-emacs-file "banner.txt"))) ; Setting up ascii art emacs banner
+#+end_src
+
 *** Options
 This section contains some options for quality of life purposes. I don't want to complicate this document.
-So I'm adding this under emacs package (I found out about this from my reddit post showcasing this config.
+So I'm adding this under emacs package (I found out about this from my reddit post showcasing this config).
 
 #+begin_src emacs-lisp :tangle init.el
   (use-package emacs

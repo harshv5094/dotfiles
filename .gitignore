@@ -22,3 +22,4 @@
 !.config/emacs/README.org
 !.config/emacs/init.el
 !.config/emacs/early-init.el
+!.config/emacs/banner.txt

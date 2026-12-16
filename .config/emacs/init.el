@@ -41,6 +41,15 @@
   (setq doom-modeline-icon nil)
   (setq doom-modeline-unicode-fallback nil))
 
+;; Installing dashboard, It's way better than an empty scratch buffer
+(use-package dashboard
+  :ensure t
+  :config
+  (dashboard-setup-startup-hook) ; A hook to start dashboard
+  (setq dashboard-banner-logo-title "Welcome to Emacs Dashboard") ; Dashboard banner title text
+  (setq dashboard-center-content t) ; Center the contents of dashboard
+  (setq dashboard-startup-banner (locate-user-emacs-file "banner.txt"))) ; Setting up ascii art emacs banner
+
 (use-package emacs
   :ensure nil
   :custom
