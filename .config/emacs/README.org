@@ -1,6 +1,6 @@
 #+title: My Emacs Literate Configuration
 #+author: Harsh Vyapari
-#+startup: showeverything
+#+startup: show2levels
 #+toc: headings 3
 
 * Table of contents :TOC_3:
@@ -268,7 +268,9 @@ By far, this package made my user experience 100 times better than any other pac
            ;; Theme switcher
            ("t" . consult-theme)
            ;; Full text search through info manuals
-           ("i" . consult-info)))
+           ("I" . consult-info)
+  	 ;; A heading search for emacs
+  	 ("i" . consult-imenu)))
 #+end_src
 
 ** Org Mode
