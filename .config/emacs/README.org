@@ -32,7 +32,7 @@ So, this section contains some of my essential setting necessary for me to load 
 I'm disabling some ui features from startup, also I'm setting my favorite font =Maple Mono NF=
 
 #+begin_src emacs-lisp :tangle early-init.el
-    ;;; early-init.el -*- lexical-binding: t -*-
+  ;;; early-init.el -*- lexical-binding: t -*-
 
   ;; Disable UI elements before the first frame is drawn (avoids flicker)
   (push '(menu-bar-lines . 0) default-frame-alist)
@@ -51,7 +51,7 @@ This is the starting portion of the lexical binding in emacs, this code is auto-
 so I'm dumping my whole emacs generated code in a single init.el file
 
 #+begin_src emacs-lisp :tangle init.el
-  ;;; -*- lexical-binding: t -*-
+  ;;; init.el -*- lexical-binding: t -*-
   ;; Load all custom config in custom.el, creating the file if missing
   (setq custom-file (locate-user-emacs-file "custom.el"))
   (load custom-file t)
@@ -188,7 +188,9 @@ A much better git wrapper client that lazygit, that's it period!
 #+begin_src emacs-lisp :tangle init.el
   ;; Enable magit, an emacs version of lazygit but way much better
   (use-package magit
-    :ensure t)
+    :ensure t
+    :bind (("C-x g" . magit-status)
+  	 ("C-x M-g" . magit-dispatch)))   ; the "all commands" popup
 #+end_src
 
 *** corfu
