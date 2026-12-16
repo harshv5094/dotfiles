@@ -41,14 +41,24 @@
   (setq doom-modeline-icon nil)
   (setq doom-modeline-unicode-fallback nil))
 
+;; A custom greeting function to print greeting function
+(defun my/dashboard-greeting ()
+  "Return a time-of-day greeting for the current user."
+  (let* ((hour (string-to-number (format-time-string "%H")))
+         (greeting (cond ((< hour 12) "Good Morning")
+                         ((< hour 18) "Good Afternoon")
+                         (t           "Good Evening")))
+         (name (capitalize user-login-name)))
+    (format "%s, %s" greeting name)))
+
 ;; Installing dashboard, It's way better than an empty scratch buffer
 (use-package dashboard
   :ensure t
   :config
-  (dashboard-setup-startup-hook) ; A hook to start dashboard
-  (setq dashboard-banner-logo-title "Welcome to Emacs Dashboard") ; Dashboard banner title text
+  (setq dashboard-banner-logo-title (my/dashboard-greeting))
   (setq dashboard-center-content t) ; Center the contents of dashboard
-  (setq dashboard-startup-banner (locate-user-emacs-file "banner.txt"))) ; Setting up ascii art emacs banner
+  (setq dashboard-startup-banner (locate-user-emacs-file "banner.txt")) ; Setting up ascii art emacs banner
+  (dashboard-setup-startup-hook)) ; A hook to start dashboard
 
 (use-package emacs
   :ensure nil
