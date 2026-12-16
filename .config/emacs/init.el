@@ -64,7 +64,7 @@
 (global-completion-preview-mode 1)
 
 ;; Enable cursor line
-;; (global-hl-line-mode 1)
+(global-hl-line-mode 1)
 
 ;; Setting up some basic keymaps for package.el
 (use-package package
