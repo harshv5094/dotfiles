@@ -138,7 +138,9 @@
          ;; Theme switcher
          ("t" . consult-theme)
          ;; Full text search through info manuals
-         ("i" . consult-info)))
+         ("I" . consult-info)
+	 ;; A heading search for emacs
+	 ("i" . consult-imenu)))
 
 ;; Installing toc-org, auto insert a table of contents based on :toc: property
 (use-package toc-org
