@@ -46,8 +46,8 @@ I'm disabling some ui features from startup, also I'm setting my favorite font =
 #+end_src
 
 *** =custom.el=
-This is the starting portion of the lexical binding in emacs, this code is auto-generated,
-so I'm dumping my whole emacs generated code in a single init.el file
+This is the starting portion of my =init.el=.
+This code block creates =custom.el= and dumps every machine generated code in that file.
 
 #+begin_src emacs-lisp :tangle init.el
   ;;; init.el -*- lexical-binding: t -*-
@@ -57,7 +57,7 @@ so I'm dumping my whole emacs generated code in a single init.el file
 #+end_src
 
 *** Package Archives
-I'm setting up ~melpa-stable~ as package archive for packages not provided by elpa.
+I'm setting up =melpa= and =melpa-stable= as package archive for packages not provided by elpa.
 
 #+begin_src emacs-lisp :tangle init.el
   ;; Setting up melpa package manager
@@ -143,6 +143,8 @@ This section contains some options for quality of life purposes. I don't want to
 So I'm adding this under emacs package (I found out about this from my reddit post showcasing this config).
 
 #+begin_src emacs-lisp :tangle init.el
+  ;; Setting up some qol options in emacs package
+  ;; I got this information from a comment on the reddit article I posted.
   (use-package emacs
     :ensure nil
     :custom
