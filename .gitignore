@@ -16,7 +16,9 @@
 # OpenCode: local service credentials
 .config/opencode/service.json
 
+# Exclude every files in emacs
 .config/emacs/*
+# Except the files specified below
 !.config/emacs/README.org
 !.config/emacs/init.el
 !.config/emacs/early-init.el
