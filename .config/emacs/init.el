@@ -59,6 +59,8 @@
   (setq dashboard-startup-banner (locate-user-emacs-file "banner.txt")) ; Setting up ascii art emacs banner
   (dashboard-setup-startup-hook)) ; A hook to start dashboard
 
+;; Setting up some qol options in emacs package
+;; I got this information from a comment on the reddit article I posted.
 (use-package emacs
   :ensure nil
   :custom
