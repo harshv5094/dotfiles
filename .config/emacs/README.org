@@ -143,7 +143,7 @@ So, I'm adding them under a single headings.
   (global-completion-preview-mode 1)
 
   ;; Enable cursor line
-  ;; (global-hl-line-mode 1)
+  (global-hl-line-mode 1)
 #+end_src
 
 ** Packages
