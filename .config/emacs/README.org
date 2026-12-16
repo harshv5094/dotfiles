@@ -8,7 +8,6 @@
     - [[#early-initel][=early-init.el=]]
     - [[#customel][=custom.el=]]
     - [[#package-archives][Package Archives]]
-    - [[#full-name-and-email-address][Full Name and Email Address]]
   - [[#basic-settings][Basic settings]]
     - [[#appearance][Appearance]]
     - [[#options][Options]]
@@ -74,15 +73,6 @@ I'm setting up ~melpa-stable~ as package archive for packages not provided by el
   (setopt package-archive-priorities '(("gnu" . 30) ("nongnu" . 20) ("melpa-stable" . 10) ("melpa" . 0)))
 #+end_src
 
-*** Full Name and Email Address
-Here, I'm writing my user full name and email address.
-
-#+begin_src emacs-lisp :tangle init.el
-  ;; Setting up my name and email address
-  (setq user-full-name "Harsh Vyapari")
-  (setq user-mail-address "harshvy5094@proton.me")
-#+end_src
-
 ** Basic settings
 This section contains essential settings which improves my emacs experience, and also make it less bearable.
 
@@ -129,35 +119,23 @@ A minimal status line with necessary information, I don't want clutter in status
 
 *** Options
 This section contains some options for quality of life purposes. I don't want to complicate this document.
-So, I'm adding them under a single headings.
+So I'm adding this under emacs package (I found out about this from my reddit post showcasing this config.
 
 #+begin_src emacs-lisp :tangle init.el
-  ;; Disabling tooltip mode
-  (tooltip-mode -1)
-
-  ;; Toggle recent file tracking in emacs
-  (recentf-mode 1)
-
-  ;; Setting up which-key, I need this, I really need this!
-  ;; LINK: https://emacsredux.com/blog/2026/07/18/which-key-is-now-built-in/
-  (which-key-mode 1)
-  (setq which-key-idle-delay 0.5) ;; Show which key popup faster
-
-  ;; Copy on mouse drag
-  (setq mouse-drag-copy-region t)
-
-  ;; Disable the startup message
-  (setq inhibit-startup-message t)
-
-  ;; Enable relative line number
-  (setq display-line-number-type 'relative)
-  (global-display-line-numbers-mode 1)
-
-  ;; Enable completion preview mode
-  (global-completion-preview-mode 1)
-
-  ;; Enable cursor line
-  (global-hl-line-mode 1)
+  (use-package emacs
+    :ensure nil
+    :custom
+    (user-full-name "Harsh Vyapari")                ; Setting up my name and email address
+    (user-mail-address "harshvy5094@proton.me")
+    (inhibit-startup-message t)                     ; Disable the startup message
+    (display-line-numbers-type 'relative)           ; Enable relative line number
+    (mouse-drag-copy-region t)                      ; Copy on mouse drag
+    (tab-always-indent 'complete)                   ; Needed for tab to trigger completion-at-point
+    :config
+    (tooltip-mode -1)                               ; Disabling tooltip mode
+    (recentf-mode 1)                                ; Toggle recent file tracking in emacs
+    (global-display-line-numbers-mode 1)            ; Enable line numbers globally
+    (global-hl-line-mode 1))                        ; Enable cursor line
 #+end_src
 
 ** Packages
@@ -306,7 +284,7 @@ Automatically create a table of contents inside an org buffer.
     :ensure t
     :hook (org-mode . toc-org-mode)
     :config
-    (setq toc-max-depth 2))
+    (setq toc-org-max-depth 2))
 #+end_src
 
 ** Reference Links and Videos

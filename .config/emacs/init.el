@@ -14,10 +14,6 @@
 ;; Setting melpa package priority to last
 (setopt package-archive-priorities '(("gnu" . 30) ("nongnu" . 20) ("melpa-stable" . 10) ("melpa" . 0)))
 
-;; Setting up my name and email address
-(setq user-full-name "Harsh Vyapari")
-(setq user-mail-address "harshvy5094@proton.me")
-
 ;; My eyes hurt on light themes, so I'm using doom-gruvbox (dark).
 (use-package doom-themes
   :ensure t
@@ -45,32 +41,20 @@
   (setq doom-modeline-icon nil)
   (setq doom-modeline-unicode-fallback nil))
 
-;; Disabling tooltip mode
-(tooltip-mode -1)
-
-;; Toggle recent file tracking in emacs
-(recentf-mode 1)
-
-;; Setting up which-key, I need this, I really need this!
-;; LINK: https://emacsredux.com/blog/2026/07/18/which-key-is-now-built-in/
-(which-key-mode 1)
-(setq which-key-idle-delay 0.5) ;; Show which key popup faster
-
-;; Copy on mouse drag
-(setq mouse-drag-copy-region t)
-
-;; Disable the startup message
-(setq inhibit-startup-message t)
-
-;; Enable relative line number
-(setq display-line-number-type 'relative)
-(global-display-line-numbers-mode 1)
-
-;; Enable completion preview mode
-(global-completion-preview-mode 1)
-
-;; Enable cursor line
-(global-hl-line-mode 1)
+(use-package emacs
+  :ensure nil
+  :custom
+  (user-full-name "Harsh Vyapari")                ; Setting up my name and email address
+  (user-mail-address "harshvy5094@proton.me")
+  (inhibit-startup-message t)                     ; Disable the startup message
+  (display-line-numbers-type 'relative)           ; Enable relative line number
+  (mouse-drag-copy-region t)                      ; Copy on mouse drag
+  (tab-always-indent 'complete)                   ; Needed for tab to trigger completion-at-point
+  :config
+  (tooltip-mode -1)                               ; Disabling tooltip mode
+  (recentf-mode 1)                                ; Toggle recent file tracking in emacs
+  (global-display-line-numbers-mode 1)            ; Enable line numbers globally
+  (global-hl-line-mode 1))                        ; Enable cursor line
 
 ;; Setting up some basic keymaps for package.el
 (use-package package
@@ -160,4 +144,4 @@
   :ensure t
   :hook (org-mode . toc-org-mode)
   :config
-  (setq toc-max-depth 2))
+  (setq toc-org-max-depth 2))
