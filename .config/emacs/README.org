@@ -6,7 +6,7 @@
 * Table of contents :TOC_3:
   - [[#essentials][Essentials]]
     - [[#early-initel][=early-init.el=]]
-    - [[#customel-and-lexical-binding][=custom.el= and Lexical Binding]]
+    - [[#customel][=custom.el=]]
     - [[#package-archives][Package Archives]]
     - [[#full-name-and-email-address][Full Name and Email Address]]
   - [[#basic-settings][Basic settings]]
@@ -47,7 +47,7 @@ I'm disabling some ui features from startup, also I'm setting my favorite font =
   (setq frame-inhibit-implied-resize t)
 #+end_src
 
-*** =custom.el= and Lexical Binding
+*** =custom.el=
 This is the starting portion of the lexical binding in emacs, this code is auto-generated,
 so I'm dumping my whole emacs generated code in a single init.el file
 
@@ -293,6 +293,6 @@ This are the resources, I've used to configure my emacs configuration.
 I'd personally want to thank [[https://protesilaos.com][Prot]] and [[https://sachachua.com][Sasha Chua]] for their incredible detail documentation for this.
 
 - [[https://sachachua.com/blog/2026/04/yay-emacs-sacha-and-prot-talk-emacs-newbies-starter-kits/][sasha chua yay emacs 28: Discussion with prot about emacs starter kit.]]
-- [[https://youtube.com/playlist?list=PLG0MwFqbg2_8&si=q1qHPLy_B9kX5lIu][my curated collection of prot and sasha chua's video on learning emacs step by step.]]
+- [[https://youtube.com/playlist?list=PLG0MwFqbg2_8&si=q1qHPLy_B9kX5lIu][my curated collection of prot and sasha chua's video on learning emacs based on topics.]]
 - [[https://www.reddit.com/r/emacs/comments/1yjlike/how_to_set_melpa_packages_priority_to_last/][My reddit post question.]]
 - [[https://protesilaos.com/codelog/2024-02-17-emacs-modern-minibuffer-packages/][Prot's blog on beginner friendly ema2cs packages.]]
