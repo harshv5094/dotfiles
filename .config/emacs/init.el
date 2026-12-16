@@ -17,23 +17,17 @@
 (setq user-full-name "Harsh Vyapari")
 (setq user-mail-address "harshvy5094@proton.me")
 
-;; I don't like tooltip bar, so searched on a video about that
-(tool-bar-mode -1)
+;; My eyes were hurting so I enabled wombat as my default theme.
+(load-theme 'wombat t)
+
+;; Setting comments to italic
+(set-face-attribute 'font-lock-comment-face nil :slant 'italic)
+
+;; Disabling tooltip mode
 (tooltip-mode -1)
 
 ;; Toggle recent file tracking in emacs
 (recentf-mode 1)
-
-;; Auto disabling scroll mode
-(scroll-bar-mode -1)
-(menu-bar-mode -1) ;; I'm gonna disable menu bar in the future, currently it's very useful for me.
-
-;; My eyes were hurting so I enabled wombat as my default theme, gonna change this theme into gruvbox in the future
-(load-theme 'wombat t)
-
-;; Setting my favorite fonts
-(set-face-attribute 'default nil :font "Maple Mono NF" :height 130)
-(set-face-attribute 'font-lock-comment-face nil :slant 'italic)
 
 ;; Setting up which-key, I need this, I really need this!
 ;; LINK: https://emacsredux.com/blog/2026/07/18/which-key-is-now-built-in/
@@ -51,7 +45,7 @@
 (global-display-line-numbers-mode 1)
 
 ;; Enable completion preview mode
-(global-completion-preview-mode 1)
+;; (global-completion-preview-mode 1)
 
 ;; Enable cursor line
 ;; (global-hl-line-mode 1)
@@ -90,11 +84,18 @@
 (use-package corfu
   :ensure t
   :custom
-  (corfu-auto t)
-  (corfu-cycle t)
+  (corfu-auto t)    ; shows popup automatically
+  (corfu-cycle t)   ; wraps around canddates
+  (corfu-auto-delay 0.2)
+  (corfu-auto-prefix 2)
   :init
   (global-corfu-mode)
   (corfu-popupinfo-mode))
+
+;; Needed for TAB to trigger completion-at-point
+(setq tab-always-indent 'complete)
+;; Emacs 30+: hide commands that don't apply in the current mode
+(setq read-extended-command-predicate #'command-completion-default-include-p)
 
 ;; Install helpful, A better help buffer, got this suggestion from reddit
 (use-package helpful
@@ -104,19 +105,19 @@
 (use-package consult
   :ensure t
   :bind (
-	 ;; Recent files
-	 ("M-s M-r" . consult-recent-file)
-	 ;; A recursive ripgrep
-	 ("M-s M-s" . consult-ripgrep)
-	 ;; A recursive grep
-	 ("M-s M-g" . consult-grep)
-	 ;; Search for file names recursively
-	 ("M-s M-f" . consult-fd)
-	 ;; Search for the current buffer
-	 ("M-s M-l" . consult-line)
-	 ;; Switched to another buffer, or bookmarked file, or recently opened file
-	 ("M-s M-b" . consult-buffer)
-	 ;; Theme switcher
-	 ("M-s M-t" . consult-theme)
-	 ;; Full text search through info manuals
-	 ("M-s M-i" . consult-info)))
+  	 ;; Recent files
+  	 ("M-s M-r" . consult-recent-file)
+  	 ;; A recursive ripgrep
+  	 ("M-s M-s" . consult-ripgrep)
+  	 ;; A recursive grep
+  	 ("M-s M-g" . consult-grep)
+  	 ;; Search for file names recursively
+  	 ("M-s M-f" . consult-fd)
+  	 ;; Search for the current buffer
+  	 ("M-s M-l" . consult-line)
+  	 ;; Switched to another buffer, or bookmarked file, or recently opened file
+  	 ("M-s M-b" . consult-buffer)
+  	 ;; Theme switcher
+  	 ("M-s M-t" . consult-theme)
+  	 ;; Full text search through info manuals
+  	 ("M-s M-i" . consult-info)))
