@@ -3,7 +3,7 @@
 (setq custom-file (locate-user-emacs-file "custom.el"))
 (load custom-file t)
 
-;; Setting up melpa package manager
+;; Setting up melpa and melpa-stable package archives
 ;; I've posted reddit post regarding this, so got the solution from there
 (setopt package-archives
         '(("gnu" . "https://elpa.gnu.org/packages/")
@@ -11,10 +11,12 @@
           ("melpa-stable" . "https://stable.melpa.org/packages/")
 	  ("melpa" . "https://melpa.org/packages/")))
 
-;; Setting melpa package priority to last
+;; I'm setting priorities for package-archives here, with this order:
+;;          gnu, nongnu, melpa-stable and melpa 
 (setopt package-archive-priorities '(("gnu" . 30) ("nongnu" . 20) ("melpa-stable" . 10) ("melpa" . 0)))
 
-;; My eyes hurt on light themes, so I'm using doom-gruvbox (dark).
+;; So, I'm installing 'doom-themes' for 'doom-gruvbox' (my whole dotfiles has the same theme).
+;; This theme has saved me from being blind!
 (use-package doom-themes
   :ensure t
   :pin melpa
@@ -29,8 +31,8 @@
    '(font-lock-comment-face ((t (:slant italic))))
    '(font-lock-doc-face ((t (:slant italic))))))
 
-;; A minimal statusline with only strictly necessary information.
-;; I love it! It's so clutter free.
+;; Setting up doom-modeline, which is used by 'doom-emacs'.
+;; I've configured it to be minimal and use 'ascii' for symbols instead of 'icons' and 'unicode'
 (use-package doom-modeline
   :ensure t
   :init
@@ -41,7 +43,7 @@
   (setq doom-modeline-icon nil)
   (setq doom-modeline-unicode-fallback nil))
 
-;; A custom greeting function to print greeting function
+;; A custom greeting function to print greeting function, inspiration is from my neovim 'mini.starter'.
 (defun my/dashboard-greeting ()
   "Return a time-of-day greeting for the current user."
   (let* ((hour (string-to-number (format-time-string "%H")))
@@ -50,16 +52,16 @@
                          (t           "Good evening"))))
     (format "%s, %s" greeting user-login-name)))
 
-;; Installing dashboard, It's way better than an empty scratch buffer
+;; Setting up 'dashboard', to be minimal and useful, like my 'mini.starter'
 (use-package dashboard
   :ensure t
   :config
-  (setq dashboard-banner-logo-title (my/dashboard-greeting))
+  (setq dashboard-banner-logo-title (my/dashboard-greeting)) ; Calling my dashboard function
   (setq dashboard-center-content t) ; Center the contents of dashboard
   (setq dashboard-startup-banner (locate-user-emacs-file "banner.txt")) ; Setting up ascii art emacs banner
   (dashboard-setup-startup-hook)) ; A hook to start dashboard
 
-;; Setting up some qol options in emacs package
+;; Setting up some qol options using 'emacs' package (didn't know this was a thing!).
 ;; I got this information from a comment on the reddit article I posted.
 (use-package emacs
   :ensure nil
@@ -77,7 +79,7 @@
   (global-display-line-numbers-mode 1)            ; Enable line numbers globally
   (global-hl-line-mode 1))                        ; Enable cursor line
 
-;; Setting up some basic keymaps for package.el
+;; Setting up some basic keymaps for 'package.el'.
 (use-package package
   :ensure nil
   :bind (:prefix "C-c p"
@@ -91,40 +93,40 @@
 		 ("a" . package-autoremove)
 		 ("v" . package-vc-install)))    ; Emacs 29+
 
-;; Installing vertico (shows option vertically, instead of splitting minibuf window).
-;; Watching this from linkarzu/proto emacs video
+;; Setting up 'vertico', which shows option vertically, instead of splitting 'minibuf' window when 'M-x' is pressed.
 (use-package vertico
   :ensure t
   :bind
   :config
   (vertico-mode 1))
 
-;; Installing marginalia, a package to display more information in vertico
+;; Setting up 'marginalia', which fills the empty space left by vertico with useful information.
+;; 'vertico' and 'marginalia' are really match made in heaven.
 (use-package marginalia
   :ensure t
   :config
   (marginalia-mode 1))
 
-;; Installing savehist (builtin package), a plugin to save your M-x recent history
+;; Setting up 'savehist' (builtin package), It persist your M-x recent history in 'history' file.
 (use-package savehist
   :ensure nil
   :config
   (savehist-mode 1))
 
-;; Installing orderless, a plugin which allows me to randomly select from M-x
+;; Setting up 'orderless', a plugin which allows me to randomly select from 'M-x'.
 (use-package orderless
   :ensure t
   :config
   (setq completion-styles '(orderless basic))
   (setq completion-category-defaults nil))
 
-;; Enable magit, an emacs version of lazygit but way much better
+;; Setting up 'magit', an emacs version of lazygit but way much better
 (use-package magit
   :ensure t
   :bind (("C-x g" . magit-status)
 	 ("C-x M-g" . magit-dispatch)))   ; the "all commands" popup
 
-;; Enable corfu with emacs completion-preview-mode, this is match made in heaven
+;; Setting up 'corfu', a lightweight popup completion which is very useful.
 (use-package corfu
   :ensure t
   :custom
@@ -133,11 +135,10 @@
   (corfu-auto-delay 0.2)
   (corfu-auto-prefix 2)
   :init
-  (setq tab-always-indent 'complete) ; Needed for tab to trigger completion-at-point
   (global-corfu-mode)
   (corfu-popupinfo-mode))
 
-;; Install helpful, A better help buffer, got this suggestion from reddit
+;; Setting up 'helpful', basically a very useful dynamic help searching option.
 (use-package helpful
   :ensure t
   :bind (("C-h f" . helpful-callable)
@@ -145,7 +146,7 @@
 	 ("C-h k" . helpful-key)
 	 ("C-h x" . helpful-command)))
 
-;; Installing consult, a powerful search tool, which I desparately need
+;; Setting up 'consult', a powerful search tool, it's like your butler, which helps you to do your work.
 (use-package consult
   :ensure t
   :bind (:prefix "C-c s"
@@ -160,7 +161,7 @@
 		 ("I" . consult-info) ; Full text search through info manuals
 		 ("i" . consult-imenu))) ; A heading search for emacs
 
-;; Installing toc-org, auto insert a table of contents based on :toc: property
+;; Setting up 'toc-org', which auto insert a table of contents based on how you've configured ':TOC:' property.
 (use-package toc-org
   :ensure t
   :hook (org-mode . toc-org-mode)
