@@ -1,8 +1,9 @@
 #+title: My Emacs Literate Configuration
 #+author: Harsh Vyapari
-#+startup: show2levels
+#+startup: showeverything
 
 * Table of contents :TOC_3:
+  - [[#so-why][So, Why?]]
   - [[#essentials][Essentials]]
     - [[#early-initel][=early-init.el=]]
     - [[#customel][=custom.el=]]
@@ -24,11 +25,24 @@
     - [[#toc-org][toc-org]]
   - [[#reference-links-and-videos][Reference Links and Videos]]
 
+** So, Why?
+
+So, I wanted to learn and use emacs, with no evil layer and configuring it to my needs. I wanted it to be simple, no hoop looping
+and also easy to understand. I also wanted it to be the most stable and up to date config, which says it's mine config.
+
+This isn't my first rodeo with emacs, I've tried doom emacs for maybe a month, so I know some things as how emacs configured itself.
+But, as I said (borrowing this line from my [[https://harshv5094.github.io/posts/2026/rewriting-my-neovim-setup/][blogpost]]), it's like sitting behind a taxi driver, who takes you to your destination, but
+you still miss the feel of driving the car, following your own path, going to random street, etc.
+
+So, I decided to ditch my doom emacs config and start using emacs from it's pure vanilla form, that means no evil shenanigans!
+Dude, I'm in a temple of richard stallman's greatest creation, so I'm taking out my footwear, walking bare, and praying that this
+journey will teach me something new.
+
 ** Essentials
-So, this section contains some of my essential setting necessary for me to load before everything else.
+So, before starting to configure anything, I wanted to first configure some basic settings which'll improve my emacs startup experience
 
 *** =early-init.el=
-I'm disabling some ui features from startup, also I'm setting my favorite font =Maple Mono NF=
+I'm disabling some ui features from startup, also I'm setting my favorite font =Maple Mono NF= (my whole dotfiles have this same font).
 
 #+begin_src emacs-lisp :tangle early-init.el
   ;;; early-init.el -*- lexical-binding: t -*-
@@ -46,8 +60,8 @@ I'm disabling some ui features from startup, also I'm setting my favorite font =
 #+end_src
 
 *** =custom.el=
-This is the starting portion of my =init.el=.
-This code block creates =custom.el= and dumps every machine generated code in that file.
+This is the starting portion of my =init.el=.This code block creates =custom.el= and dumps every machine generated code in that file.
+So my init.el is not cluttered with emacs generated nonsense.
 
 #+begin_src emacs-lisp :tangle init.el
   ;;; init.el -*- lexical-binding: t -*-
@@ -58,9 +72,10 @@ This code block creates =custom.el= and dumps every machine generated code in th
 
 *** Package Archives
 I'm setting up =melpa= and =melpa-stable= as package archive for packages not provided by elpa.
+I'm thinking of just using this two, but for now I'll just set their priorities to last.
 
 #+begin_src emacs-lisp :tangle init.el
-  ;; Setting up melpa package manager
+  ;; Setting up melpa and melpa-stable package archives
   ;; I've posted reddit post regarding this, so got the solution from there
   (setopt package-archives
           '(("gnu" . "https://elpa.gnu.org/packages/")
@@ -68,22 +83,26 @@ I'm setting up =melpa= and =melpa-stable= as package archive for packages not pr
             ("melpa-stable" . "https://stable.melpa.org/packages/")
   	  ("melpa" . "https://melpa.org/packages/")))
 
-  ;; Setting melpa package priority to last
+  ;; I'm setting priorities for package-archives here, with this order:
+  ;;          gnu, nongnu, melpa-stable and melpa 
   (setopt package-archive-priorities '(("gnu" . 30) ("nongnu" . 20) ("melpa-stable" . 10) ("melpa" . 0)))
 #+end_src
 
 ** Basic settings
-This section contains essential settings which improves my emacs experience, and also make it less bearable.
+To be honest, in start, emacs looks horrible! I mean why they don't make some small cosmetic changes by default!.
+So, I'll configure some cosmetic changes myself.
 
 *** Appearance
-So, this section contains all my eye-candy config using =use-package=, rest of the config is in the [[#packages][packages]].
+So, here I'm setting themes, modeline and dashboard. This section is very much inspired from [[https://doomemacs.org][doomemacs]].
+I've installed 3 packages to achieve this: =doom-themes=, =doom-modeline= and =dashboard=.
 
 **** doom-themes
 So, my eyes really hurts on light theme, so I decided to go with =doom-gruvbox= from =doom-theme= package.
 Also I'm setting my comments style to italic, it just feels comfortable for me.
 
 #+begin_src emacs-lisp :tangle init.el
-  ;; My eyes hurt on light themes, so I'm using doom-gruvbox (dark).
+  ;; So, I'm installing 'doom-themes' for 'doom-gruvbox' (my whole dotfiles has the same theme).
+  ;; This theme has saved me from being blind!
   (use-package doom-themes
     :ensure t
     :pin melpa
@@ -100,11 +119,12 @@ Also I'm setting my comments style to italic, it just feels comfortable for me.
 #+end_src
 
 **** doom-modeline
-A minimal status line with necessary information, I don't want clutter in statusline.
+I wanted something which can be configured quickly, but still have the minimal feel. =doom-modeline= fits perfectly in this puzzle,
+this config just has minimal config with ansi as default only, I don't want to enable =nerd-fonts= for this.
 
 #+begin_src emacs-lisp :tangle init.el
-  ;; A minimal statusline with only strictly necessary information.
-  ;; I love it! It's so clutter free.
+  ;; Setting up doom-modeline, which is used by 'doom-emacs'.
+  ;; I've configured it to be minimal and use 'ascii' for symbols instead of 'icons' and 'unicode'
   (use-package doom-modeline
     :ensure t
     :init
@@ -117,9 +137,11 @@ A minimal status line with necessary information, I don't want clutter in status
 #+end_src
 
 **** dashboard
-So I wanted a dashboard for my emacs configuration. So I'm configuring this here.
+In my neovim setup, I'm using [[https://github.com/nvim-mini/mini.starter][mini.starter]] as my dashboard, I wanted someting similar for my emacs, so I decided to
+install dashboard, with ascii art as banner saying *Emacs*.
+
 #+begin_src emacs-lisp :tangle init.el
-  ;; A custom greeting function to print greeting function
+  ;; A custom greeting function to print greeting function, inspiration is from my neovim 'mini.starter'.
   (defun my/dashboard-greeting ()
     "Return a time-of-day greeting for the current user."
     (let* ((hour (string-to-number (format-time-string "%H")))
@@ -128,22 +150,22 @@ So I wanted a dashboard for my emacs configuration. So I'm configuring this here
                            (t           "Good evening"))))
       (format "%s, %s" greeting user-login-name)))
 
-  ;; Installing dashboard, It's way better than an empty scratch buffer
+  ;; Setting up 'dashboard', to be minimal and useful, like my 'mini.starter'
   (use-package dashboard
     :ensure t
     :config
-    (setq dashboard-banner-logo-title (my/dashboard-greeting))
+    (setq dashboard-banner-logo-title (my/dashboard-greeting)) ; Calling my dashboard function
     (setq dashboard-center-content t) ; Center the contents of dashboard
     (setq dashboard-startup-banner (locate-user-emacs-file "banner.txt")) ; Setting up ascii art emacs banner
     (dashboard-setup-startup-hook)) ; A hook to start dashboard
 #+end_src
 
 *** Options
-This section contains some options for quality of life purposes. I don't want to complicate this document.
-So I'm adding this under emacs package (I found out about this from my reddit post showcasing this config).
+I think from emacs 29 we can configure pretty much everything using =use-package=, I found out about this in a reddit comment in
+[[https://reddit.com/r/emacs][r/emacs]] subreddit. I think this is very user friendly for beginners.
 
 #+begin_src emacs-lisp :tangle init.el
-  ;; Setting up some qol options in emacs package
+  ;; Setting up some qol options using 'emacs' package (didn't know this was a thing!).
   ;; I got this information from a comment on the reddit article I posted.
   (use-package emacs
     :ensure nil
@@ -168,10 +190,11 @@ I know there are multiple package managers for emacs, but seriously, this is way
 Also, I'm using this config as a basic text editor, not for coding, so =use-package= fulfills my every need.
 
 *** =package.el=
-Here, I'm setting up some quick access keymaps for packages.el.
+So, as I stated before I'm using =pacakge.el= as my default package manager, I wanted some keymaps like my neovim setup (which is ~<leader>p~).
+So, I'm setting up ~<C-c> p~ as my keygroup for =package.el=
 
 #+begin_src emacs-lisp :tangle init.el
-  ;; Setting up some basic keymaps for package.el
+  ;; Setting up some basic keymaps for 'package.el'.
   (use-package package
     :ensure nil
     :bind (:prefix "C-c p"
@@ -187,11 +210,12 @@ Here, I'm setting up some quick access keymaps for packages.el.
 #+end_src
 
 *** vertico
-This packages replaces minibuf, showing options vertically, which should've been default!
+By default, emacs provide =minibuf= as completion interface, I don't have any problem with that, but as a beginner, it's very horrible to use.
+So, as I was searching the internet, I've stumbled upon =vertico=, which shows completion info for ~M-x~ vertically, instead of
+horizontally by =minibuf=. So I decided to include this in my essential toollist.
 
 #+begin_src emacs-lisp :tangle init.el
-  ;; Installing vertico (shows option vertically, instead of splitting minibuf window).
-  ;; Watching this from linkarzu/proto emacs video
+  ;; Setting up 'vertico', which shows option vertically, instead of splitting 'minibuf' window when 'M-x' is pressed.
   (use-package vertico
     :ensure t
     :bind
@@ -200,10 +224,12 @@ This packages replaces minibuf, showing options vertically, which should've been
 #+end_src
 
 *** marginalia
-This package basically provide descriptive information to vertico, which is very useful for me.
+By default, there is a lot of empty space in center and right side of =vertico=, so some people (basically prot's video) suggested me
+to install =marginalia=. So =marginalia= basically gives me more information about selected item in ~M-x~.
 
 #+begin_src emacs-lisp :tangle init.el
-  ;; Installing marginalia, a package to display more information in vertico
+  ;; Setting up 'marginalia', which fills the empty space left by vertico with useful information.
+  ;; 'vertico' and 'marginalia' are really match made in heaven.
   (use-package marginalia
     :ensure t
     :config
@@ -211,10 +237,10 @@ This package basically provide descriptive information to vertico, which is very
 #+end_src
 
 *** savehist (builtin)
-Basically, it persist =history= of =M-x=, very useful to quickly execute your most used option in =M-x=.
+By default, emacs doesn't persist your history of ~M-x~. So by prot's suggestion, I decided to enable savehist settings.
 
 #+begin_src emacs-lisp :tangle init.el
-  ;; Installing savehist (builtin package), a plugin to save your M-x recent history
+  ;; Setting up 'savehist' (builtin package), It persist your M-x recent history in 'history' file.
   (use-package savehist
     :ensure nil
     :config
@@ -222,11 +248,12 @@ Basically, it persist =history= of =M-x=, very useful to quickly execute your mo
 #+end_src
 
 *** orderless
-This package allows me to search in random instead of first letter based.
-This can be very helpful to quickly locate options.
+In ~M-x~, emacs searches option based on first letter, in case of 10 to 50 options, it's not a problem, but my config has more than
+6000 options, so this approach wouldn't cut it, So that's where =orderless= comes in, it searches option based on random points.
+which literally saves a ton of time.
 
 #+begin_src emacs-lisp :tangle init.el
-  ;; Installing orderless, a plugin which allows me to randomly select from M-x
+  ;; Setting up 'orderless', a plugin which allows me to randomly select from 'M-x'.
   (use-package orderless
     :ensure t
     :config
@@ -235,10 +262,10 @@ This can be very helpful to quickly locate options.
 #+end_src
 
 *** magit
-A much better git wrapper client that lazygit, that's it period!
+I've used =magit= in my doom emacs days, I loved it's quick and easy one letter press action, So obviously I'm gonna install this in my config.
 
 #+begin_src emacs-lisp :tangle init.el
-  ;; Enable magit, an emacs version of lazygit but way much better
+  ;; Setting up 'magit', an emacs version of lazygit but way much better
   (use-package magit
     :ensure t
     :bind (("C-x g" . magit-status)
@@ -246,10 +273,10 @@ A much better git wrapper client that lazygit, that's it period!
 #+end_src
 
 *** corfu
-A liteweight popup completion, which really works well with builtin =completion-preview-mode=.
+So corfu is a lightweight popup completion. Which is perfect for my setup, since I don't intend to configure that much in my setup.
 
 #+begin_src emacs-lisp :tangle init.el
-  ;; Enable corfu with emacs completion-preview-mode, this is match made in heaven
+  ;; Setting up 'corfu', a lightweight popup completion which is very useful.
   (use-package corfu
     :ensure t
     :custom
@@ -258,16 +285,16 @@ A liteweight popup completion, which really works well with builtin =completion-
     (corfu-auto-delay 0.2)
     (corfu-auto-prefix 2)
     :init
-    (setq tab-always-indent 'complete) ; Needed for tab to trigger completion-at-point
     (global-corfu-mode)
     (corfu-popupinfo-mode))   
 #+end_src
 
 *** helpful
-This package has been essential for me to learn various emacs function, variable, hooks, etc.
+I got this package suggestion from a user in [[https://reddit.com/r/emacs][r/emacs]] subreddit, =helpful= is really an essential toolkit for beginners like me.
+It makes searching for keymaps, functions, hooks, etc. much more easier.
 
 #+begin_src emacs-lisp :tangle init.el
-  ;; Install helpful, A better help buffer, got this suggestion from reddit
+  ;; Setting up 'helpful', basically a very useful dynamic help searching option.
   (use-package helpful
     :ensure t
     :bind (("C-h f" . helpful-callable)
@@ -278,9 +305,10 @@ This package has been essential for me to learn various emacs function, variable
 
 *** consult
 By far, this package made my user experience 100 times better than any other packages I've ever tried.
+You can say that =consult= is like a butler, which let's you do your job, and it helps you finding what you need quickly and easily.
 
 #+begin_src emacs-lisp :tangle init.el
-  ;; Installing consult, a powerful search tool, which I desparately need
+  ;; Setting up 'consult', a powerful search tool, it's like your butler, which helps you to do your work.
   (use-package consult
     :ensure t
     :bind (:prefix "C-c s"
@@ -297,13 +325,15 @@ By far, this package made my user experience 100 times better than any other pac
 #+end_src
 
 ** Org Mode
-This sections contain all the configuration for org mode
+So, I really wanted to try org-mode, not as a repo document writer, but as my knowledge system.
+It's gonna take some time, but I know that I won't regret using this mode (Hell! I'm writing my emacs config here).
 
 *** toc-org
-Automatically create a table of contents inside an org buffer.
+I loved =toc-org= in my previous doom emacs setup, it allowes to auto create an index for you org document.
+When I started writing my vanilla emacs document, I know that I need to include this in my setup.
 
 #+begin_src emacs-lisp :tangle init.el
-  ;; Installing toc-org, auto insert a table of contents based on :toc: property
+  ;; Setting up 'toc-org', which auto insert a table of contents based on how you've configured ':TOC:' property.
   (use-package toc-org
     :ensure t
     :hook (org-mode . toc-org-mode)
@@ -315,7 +345,7 @@ Automatically create a table of contents inside an org buffer.
 This are the resources, I've used to configure my emacs configuration.
 I'd personally want to thank [[https://protesilaos.com][Prot]] and [[https://sachachua.com][Sasha Chua]] for their incredible detail documentation for this.
 
-- [[https://sachachua.com/blog/2026/04/yay-emacs-sacha-and-prot-talk-emacs-newbies-starter-kits/][sasha chua yay emacs 28: Discussion with prot about emacs starter kit.]]
-- [[https://youtube.com/playlist?list=PLG0MwFqbg2_8&si=q1qHPLy_B9kX5lIu][my curated collection of prot and sasha chua's video on learning emacs based on topics.]]
+- [[https://sachachua.com/blog/2026/04/yay-emacs-sacha-and-prot-talk-emacs-newbies-starter-kits/][Sasha Chua Yay Emacs 28: Discussion with prot about emacs starter kit.]]
+- [[https://youtube.com/playlist?list=PLG0MwFqbg2_8&si=q1qHPLy_B9kX5lIu][My curated collection of prot and sasha chua's video on learning emacs based on topics.]]
 - [[https://www.reddit.com/r/emacs/comments/1yjlike/how_to_set_melpa_packages_priority_to_last/][My reddit post question.]]
-- [[https://protesilaos.com/codelog/2024-02-17-emacs-modern-minibuffer-packages/][Prot's blog on beginner friendly ema2cs packages.]]
+- [[https://protesilaos.com/codelog/2024-02-17-emacs-modern-minibuffer-packages/][Prot's blog on beginner friendly emacs packages.]]
