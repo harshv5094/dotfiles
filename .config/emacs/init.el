@@ -76,6 +76,7 @@
   (tooltip-mode -1)                               ; Disabling tooltip mode
   (recentf-mode 1)                                ; Toggle recent file tracking in emacs
   (which-key-mode 1)                              ; Enable which key mode
+  (xterm-mouse-mode 1)                            ; Enable mouse mode (needed for terminal)
   (global-display-line-numbers-mode 1)            ; Enable line numbers globally
   (global-hl-line-mode 1))                        ; Enable cursor line
 
