@@ -4,6 +4,7 @@
 
 * Table of contents :TOC_3:
   - [[#so-why][So, Why?]]
+    - [[#reference-links-and-videos][Reference Links and Videos]]
   - [[#essentials][Essentials]]
     - [[#early-initel][=early-init.el=]]
     - [[#customel][=custom.el=]]
@@ -23,7 +24,6 @@
     - [[#consult][consult]]
   - [[#org-mode][Org Mode]]
     - [[#toc-org][toc-org]]
-  - [[#reference-links-and-videos][Reference Links and Videos]]
 
 ** So, Why?
 
@@ -35,8 +35,18 @@ But, as I said (borrowing this line from my [[https://harshv5094.github.io/posts
 you still miss the feel of driving the car, following your own path, going to random street, etc.
 
 So, I decided to ditch my doom emacs config and start using emacs from it's pure vanilla form, that means no evil shenanigans!
-Dude, I'm in a temple of richard stallman's greatest creation, so I'm taking out my footwear, walking bare, and praying that this
+Dude! I'm in a temple of richard stallman's greatest creation, so I'm taking out my footwear, walking bare, and praying that this
 journey will teach me something new.
+
+*** Reference Links and Videos
+This are the resources, I've used to configure my emacs configuration.
+I'd personally want to thank [[https://protesilaos.com][Prot]] and [[https://sachachua.com][Sasha Chua]] for their incredible detail documentation about emacs.
+You guys were the main inspiration for me for taking emacs seriously as my new text editor.
+
+- [[https://sachachua.com/blog/2026/04/yay-emacs-sacha-and-prot-talk-emacs-newbies-starter-kits/][Sasha Chua Yay Emacs 28: Discussion with prot about emacs starter kit.]]
+- [[https://youtube.com/playlist?list=PLG0MwFqbg2_8&si=q1qHPLy_B9kX5lIu][My curated collection of prot and sasha chua's video on learning emacs based on topics.]]
+- [[https://www.reddit.com/r/emacs/comments/1yjlike/how_to_set_melpa_packages_priority_to_last/][My reddit post question.]]
+- [[https://protesilaos.com/codelog/2024-02-17-emacs-modern-minibuffer-packages/][Prot's blog on beginner friendly emacs packages.]]
 
 ** Essentials
 So, before starting to configure anything, I wanted to first configure some basic settings which'll improve my emacs startup experience
@@ -224,7 +234,8 @@ So, as I was searching the internet, I've stumbled upon =vertico=, which shows c
 horizontally by =minibuf=. So I decided to include this in my essential toollist.
 
 #+begin_src emacs-lisp :tangle init.el
-  ;; Setting up 'vertico', which shows option vertically, instead of splitting 'minibuf' window when 'M-x' is pressed.
+  ;; Setting up 'vertico', which shows option vertically.
+  ;; It's way better than 'minibuf' which shows options horizontally.
   (use-package vertico
     :ensure t
     :config
@@ -291,10 +302,9 @@ So corfu is a lightweight popup completion. Which is perfect for my setup, since
     (corfu-auto t)    ; shows popup automatically
     (corfu-cycle t)   ; wraps around canddates
     (corfu-auto-delay 0.2)
-    (corfu-auto-prefix 2)
     :init
     (global-corfu-mode)
-    (corfu-popupinfo-mode))   
+    (corfu-popupinfo-mode))
 #+end_src
 
 *** helpful
@@ -349,11 +359,3 @@ When I started writing my vanilla emacs document, I know that I need to include 
     (setq toc-org-max-depth 2))
 #+end_src
 
-** Reference Links and Videos
-This are the resources, I've used to configure my emacs configuration.
-I'd personally want to thank [[https://protesilaos.com][Prot]] and [[https://sachachua.com][Sasha Chua]] for their incredible detail documentation for this.
-
-- [[https://sachachua.com/blog/2026/04/yay-emacs-sacha-and-prot-talk-emacs-newbies-starter-kits/][Sasha Chua Yay Emacs 28: Discussion with prot about emacs starter kit.]]
-- [[https://youtube.com/playlist?list=PLG0MwFqbg2_8&si=q1qHPLy_B9kX5lIu][My curated collection of prot and sasha chua's video on learning emacs based on topics.]]
-- [[https://www.reddit.com/r/emacs/comments/1yjlike/how_to_set_melpa_packages_priority_to_last/][My reddit post question.]]
-- [[https://protesilaos.com/codelog/2024-02-17-emacs-modern-minibuffer-packages/][Prot's blog on beginner friendly emacs packages.]]

@@ -94,7 +94,8 @@
 		 ("a" . package-autoremove)
 		 ("v" . package-vc-install)))    ; Emacs 29+
 
-;; Setting up 'vertico', which shows option vertically, instead of splitting 'minibuf' window when 'M-x' is pressed.
+;; Setting up 'vertico', which shows option vertically.
+;; It's way better than 'minibuf' which shows options horizontally.
 (use-package vertico
   :ensure t
   :config
@@ -133,7 +134,6 @@
   (corfu-auto t)    ; shows popup automatically
   (corfu-cycle t)   ; wraps around canddates
   (corfu-auto-delay 0.2)
-  (corfu-auto-prefix 2)
   :init
   (global-corfu-mode)
   (corfu-popupinfo-mode))
