@@ -97,7 +97,6 @@
 ;; Setting up 'vertico', which shows option vertically, instead of splitting 'minibuf' window when 'M-x' is pressed.
 (use-package vertico
   :ensure t
-  :bind
   :config
   (vertico-mode 1))
 
