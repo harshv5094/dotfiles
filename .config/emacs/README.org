@@ -55,12 +55,20 @@ I'm disabling some ui features from startup, also I'm setting my favorite font =
   ;; Optional: set the font on the initial frame
   (push '(font . "Maple Mono NF-13") default-frame-alist)
 
+  ;; Raising the GC threshold during startup
+  (setq gc-cons-threshold most-positive-fixnum)
+  (add-hook 'emacs-startup-hook
+            (lambda () (setq gc-cons-threshold (* 16 1024 1024))))
+
   ;; Don't resize the frame when the font/UI changes (avoids startup flicker)
   (setq frame-inhibit-implied-resize t)
+
+  ;; Setting up package quickstart
+  (setq package-quickstart t)
 #+end_src
 
 *** =custom.el=
-This is the starting portion of my =init.el=.This code block creates =custom.el= and dumps every machine generated code in that file.
+This is the starting portion of my =init.el=. This code block creates =custom.el= and dumps every machine generated code in that file.
 So my init.el is not cluttered with emacs generated nonsense.
 
 #+begin_src emacs-lisp :tangle init.el
@@ -219,7 +227,6 @@ horizontally by =minibuf=. So I decided to include this in my essential toollist
   ;; Setting up 'vertico', which shows option vertically, instead of splitting 'minibuf' window when 'M-x' is pressed.
   (use-package vertico
     :ensure t
-    :bind
     :config
     (vertico-mode 1))
 #+end_src
