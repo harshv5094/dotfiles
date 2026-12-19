@@ -193,6 +193,7 @@ if ($bucketList -notmatch "nerd-fonts")
 $packages = @(
   "Maple-Mono-NF",
   "7zip",
+  "curl",
   "mpv",
   "opencode",
   "gsudo"
