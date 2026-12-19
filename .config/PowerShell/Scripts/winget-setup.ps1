@@ -24,7 +24,6 @@ $appList = @(
   "sharkdp.fd",
   "eza-community.eza",
   "junegunn.fzf",
-  "cURL.cURL",
   "ajeetdsouza.zoxide",
   "aristocratos.btop4win",
   "BurntSushi.ripgrep.MSVC",
