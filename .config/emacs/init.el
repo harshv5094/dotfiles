@@ -159,7 +159,7 @@
 		 ("b" . consult-buffer) ; Switched to another buffer, or bookmarked file, or recently opened 
 		 ("t" . consult-theme) ; Theme switcher
 		 ("I" . consult-info) ; Full text search through info manuals
-		 ("i" . consult-imenu))) ; A heading search for emacs
+		 ("i" . consult-outline))) ; A heading search for emacs using outline
 
 ;; Setting up 'toc-org', which auto insert a table of contents based on how you've configured ':TOC:' property.
 (use-package toc-org
