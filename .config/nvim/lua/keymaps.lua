@@ -35,11 +35,11 @@ map("n", "sj", "<C-W>j", opts)
 map("n", "sk", "<C-W>k", opts)
 map("n", "sl", "<C-W>l", opts)
 
--- Split screen resize
-map("n", "<C-h>", "<C-w><", opts)
-map("n", "<C-j>", "<C-w>+", opts)
-map("n", "<C-k>", "<C-w>-", opts)
-map("n", "<C-l>", "<C-w>>", opts)
+-- Split screen resize (pinky-friendly, mirrors sh/sj/sk/sl)
+map("n", "sH", "<C-w><", opts)
+map("n", "sJ", "<C-w>+", opts)
+map("n", "sK", "<C-w>-", opts)
+map("n", "sL", "<C-w>>", opts)
 
 -- Major Navigation
 map("n", "<M-j>", "<C-d>zz", opts)
