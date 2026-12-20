@@ -168,6 +168,21 @@
   :bind (:map markdown-mode-map
               ("C-c C-e" . markdown-do)))
 
+;; Setting up embark, I don't know what it does, but It'll allow me to multikill buffers
+(use-package embark
+  :ensure t
+  :bind (
+	 ("C-." . embark-act)
+	 ("M-." . embark-dwin)
+	 ("C-h B" . embark-bindings))
+  :init
+  ;; Optionally replace the key help with a completing-read interface
+  (setq prefix-help-command #'embark-prefix-help-command))
+
+;; Consult users will also want the embark-consult package.
+(use-package embark-consult
+  :ensure t) ; only need to install it, embark loads it after consult if found
+
 ;; Setting up 'toc-org', which auto insert a table of contents based on how you've configured ':TOC:' property.
 (use-package toc-org
   :ensure t

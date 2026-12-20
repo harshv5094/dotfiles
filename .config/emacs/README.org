@@ -23,6 +23,7 @@
     - [[#helpful][helpful]]
     - [[#consult][consult]]
     - [[#markdown-mode][markdown-mode]]
+    - [[#embark][embark]]
   - [[#org-mode][Org Mode]]
     - [[#toc-org][toc-org]]
 
@@ -353,6 +354,27 @@ I edit markdown files a lot, I mean a *LOT*, so I needed this in my system.So I'
     :init (setq markdown-command "multimarkdown")
     :bind (:map markdown-mode-map
                 ("C-c C-e" . markdown-do)))
+#+end_src
+
+*** embark
+So I don't know what it does, But I do know that this'll allow me to multi kill my buffers.
+Also it works so good with marginalia.
+
+#+begin_src emacs-lisp :tangle init.el
+  ;; Setting up embark, I don't know what it does, but It'll allow me to multikill buffers
+  (use-package embark
+    :ensure t
+    :bind (
+  	 ("C-." . embark-act)
+  	 ("M-." . embark-dwin)
+  	 ("C-h B" . embark-bindings))
+    :init
+    ;; Optionally replace the key help with a completing-read interface
+    (setq prefix-help-command #'embark-prefix-help-command))
+
+  ;; Consult users will also want the embark-consult package.
+  (use-package embark-consult
+    :ensure t) ; only need to install it, embark loads it after consult if found
 #+end_src
 
 ** Org Mode
