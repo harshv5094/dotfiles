@@ -161,6 +161,13 @@
 		 ("I" . consult-info) ; Full text search through info manuals
 		 ("i" . consult-outline))) ; A heading search for emacs using outline
 
+(use-package markdown-mode
+  :ensure t
+  :mode ("\\.\\(md\\|markdown\\)\\'" . gfm-mode)
+  :init (setq markdown-command "multimarkdown")
+  :bind (:map markdown-mode-map
+              ("C-c C-e" . markdown-do)))
+
 ;; Setting up 'toc-org', which auto insert a table of contents based on how you've configured ':TOC:' property.
 (use-package toc-org
   :ensure t

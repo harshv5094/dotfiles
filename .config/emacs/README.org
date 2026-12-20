@@ -22,6 +22,7 @@
     - [[#corfu][corfu]]
     - [[#helpful][helpful]]
     - [[#consult][consult]]
+    - [[#markdown-mode][markdown-mode]]
   - [[#org-mode][Org Mode]]
     - [[#toc-org][toc-org]]
 
@@ -340,6 +341,18 @@ You can say that =consult= is like a butler, which let's you do your job, and it
   		 ("t" . consult-theme) ; Theme switcher
   		 ("I" . consult-info) ; Full text search through info manuals
   		 ("i" . consult-outline))) ; A heading search for emacs using outline
+#+end_src
+
+*** markdown-mode
+I edit markdown files a lot, I mean a *LOT*, so I needed this in my system.So I'm installing =markdonw-mode= for this.
+
+#+begin_src emacs-lisp :tangle init.el
+  (use-package markdown-mode
+    :ensure t
+    :mode ("\\.\\(md\\|markdown\\)\\'" . gfm-mode)
+    :init (setq markdown-command "multimarkdown")
+    :bind (:map markdown-mode-map
+                ("C-c C-e" . markdown-do)))
 #+end_src
 
 ** Org Mode
