@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
 
+# Ensure the config path is set when launched from Hyprland/rofi.
+XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
+
 # 1. Source the environment file if it exists
 # shellcheck source=/dev/null
 [ -f ~/.cache/current_theme_env ] && source ~/.cache/current_theme_env
@@ -33,7 +36,12 @@ wallpaper=$(find "$WALLPAPER_DIR" "$misc_wall_dir" -type f \( -iname "*.png" -o 
 # To do this safely, we search for the full path based on the filename:
 wallpaper_full_path=$(find "$WALLPAPER_DIR" "$misc_wall_dir" -name "$wallpaper" -print | head -n1)
 
-killall hyprpaper
+if [[ -z "$wallpaper_full_path" ]]; then
+  notify-send -u critical "Wallpaper Error" "Could not resolve path for $wallpaper"
+  exit 1
+fi
+
+killall -w hyprpaper 2>/dev/null || true
 
 # This is for multi-wallpaper
 # printf "%b\n" "splash = false" >~/.config/hypr/hyprpaper.conf
@@ -48,9 +56,20 @@ killall hyprpaper
 # done
 
 # Main Wallpaper Screen
-sed -i "s|path = .*|path = $wallpaper_full_path|" "$XDG_CONFIG_HOME/hypr/hyprpaper.conf"
+if ! sed -i "s|path = .*|path = $wallpaper_full_path|" "$XDG_CONFIG_HOME/hypr/hyprpaper.conf"; then
+  notify-send -u critical "Wallpaper Error" "Failed to update hyprpaper.conf"
+  exit 1
+fi
+
 # Lock Screen
-sed -i "s|path = .*|path = $wallpaper_full_path|" "$XDG_CONFIG_HOME/hypr/lock-background.conf"
+if ! sed -i "s|path = .*|path = $wallpaper_full_path|" "$XDG_CONFIG_HOME/hypr/lock-background.conf"; then
+  notify-send -u critical "Wallpaper Error" "Failed to update lock-background.conf"
+  exit 1
+fi
+
+if ! hyprctl dispatch 'hl.dsp.exec_cmd("hyprpaper")'; then
+  notify-send -u critical "Wallpaper Error" "Failed to start hyprpaper"
+  exit 1
+fi
 
 notify-send -u low "Wallpaper Applied" "$wallpaper"
-hyprctl dispatch 'hl.dsp.exec_cmd("hyprpaper")'
