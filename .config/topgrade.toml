@@ -22,7 +22,7 @@
 # sudo_command = "sudo"
 
 # Disable specific steps - same options as the command line flag
-disable = ["pnpm", "self_update", "vim"]
+disable = ["pnpm", "self_update", "vim", "emacs"]
 
 # Ignore failures for these steps
 # ignore_failures = ["powershell"]
