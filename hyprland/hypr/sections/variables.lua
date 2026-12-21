@@ -5,8 +5,7 @@ _G.terminal = "kitty"
 _G.terminal_float = "kitty --title float -e"
 _G.file_manager = "thunar"
 _G.menu = "killall rofi || rofi -show drun -location 0"
-_G.screenshotarea =
-	'hyprctl keyword animation "fadeOut,0,0,default"; grimblast --notify copysave area; hyprctl keyword animation "fadeOut,1,4,default"'
+_G.screenshotarea = "grimblast --notify copysave area"
 _G.color_picker = "hyprpicker -a -n"
 
 -- Extra variables
