@@ -49,6 +49,7 @@ You guys were the main inspiration for me for taking emacs seriously as my new t
 - [[https://www.reddit.com/r/emacs/comments/1yjlike/how_to_set_melpa_packages_priority_to_last/][My reddit post question.]]
 - [[https://protesilaos.com/codelog/2024-02-17-emacs-modern-minibuffer-packages/][Prot's blog on beginner friendly emacs packages.]]
 - [[https://youtube.com/playlist?list=PLKA7_7cypbd8&si=dGQ2ozhnZJhFfwaK][My collection of prot's video, properly arranged topic wise.]]
+- [[https://youtube.com/playlist?list=PL8Bwba5vnQK3sQdwAbtdvuxUdtKSfOftA&si=Rw-fB6BO-QPzbPgE][Prot's Emacs Essentials Playlist]]
   
 ** Essentials
 So, before starting to configure anything, I wanted to first configure some basic settings which'll improve my emacs startup experience
