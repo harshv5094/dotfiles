@@ -4,10 +4,8 @@
 > Don't blindly use my setup unless you know what it is. Use it at your own risk!
 > Also some of my `hyprland` folders is tightly integrated with my dotfiles.
 
-> [!WARNING]
-> The Hyprland configuration has been updated for Hyprland `v0.57.2` (with companion configs reviewed against Hyprlock `v0.9.8`, Hyprpaper `v0.8.5`, and Hypridle `v0.1.8`), but **these changes have not been tested on Linux yet**. Expect possible breakage until they can be verified in a real Hyprland session.
->
-> Since I own only one laptop, I've gone back to Windows for my job requirements, so my Hyprland setup is not in daily use. Currently I'm using `wsl` Arch Linux for my terminal needs (I hate PowerShell, it's very rigid).
+> [!NOTE]
+> Currently I'm dual booting between windows and archlinux.
 
 ## Font Dependency
 
