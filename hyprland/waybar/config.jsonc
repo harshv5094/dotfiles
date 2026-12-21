@@ -48,7 +48,7 @@
   "hyprland/submap": {
     "format": "\uf11c ",
     "tooltip": false,
-    "on-click": "hyprctl dispatch submap reset"
+    "on-click": "hyprctl dispatch 'hl.dsp.submap(\"reset\")'"
   },
   "clock": {
     "tooltip": false,
