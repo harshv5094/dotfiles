@@ -50,6 +50,11 @@ if pcall(require, "mason-tool-installer") then
 		"prettier",
 		"markdownlint-cli2",
 		"ruff",
+
+		-- Debuggers
+		"debugpy",
+		"bash-debug-adapter",
+		"local-lua-debugger-vscode",
 	}
 
 	if vim.fn.has("win32") == 1 then

@@ -71,6 +71,10 @@ vim.pack.add({
 	-- Mini
 	{ src = gh("nvim-mini/mini.nvim") },
 
+	-- DAP
+	{ src = gh("mfussenegger/nvim-dap") },
+	{ src = gh("igorlfs/nvim-dap-view") },
+
 	-- Treesitter
 	{ src = gh("nvim-treesitter/nvim-treesitter") },
 	{ src = gh("nvim-treesitter/nvim-treesitter-context") },
