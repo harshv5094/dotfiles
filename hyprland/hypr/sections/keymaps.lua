@@ -129,6 +129,9 @@ hl.bind(shift_mod .. " + W", hl.dsp.exec_cmd(hyprpaper))
 -- Toggle clipboard
 hl.bind(main_mod .. " + V", hl.dsp.exec_cmd("copyq toggle"))
 
+-- Cycle input method (English -> Hindi -> Marathi)
+hl.bind(main_mod .. " + ALT + SPACE", hl.dsp.exec_cmd(script_dir .. "/ime-cycle.sh"))
+
 -- Screenshot
 hl.bind(shift_mod .. " + T", hl.dsp.exec_cmd(screenshotarea))
 hl.bind("Print", hl.dsp.exec_cmd("grimblast --notify --cursor copysave output"))

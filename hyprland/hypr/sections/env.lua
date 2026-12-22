@@ -23,6 +23,14 @@ hl.env("CLUTTER_BACKEND", "wayland")
 -- Fix sluggish GTK4 Vulkan renderer
 hl.env("GSK_RENDERER", "cairo")
 
+-- Input method (fcitx5)
+hl.env("XMODIFIERS", "@im=fcitx")
+hl.env("QT_IM_MODULE", "fcitx")
+hl.env("QT_IM_MODULES", "wayland;fcitx")
+hl.env("GTK_IM_MODULE", "fcitx")
+hl.env("SDL_IM_MODULE", "fcitx")
+hl.env("GLFW_IM_MODULE", "ibus")
+
 -- Setting up preferred GPU to first use
 -- Run `lspci | grep -E 'VGA|3D'` then `ls -l /dev/dri/by-path`
 -- hl.env("AQ_DRM_DEVICES","/dev/dri/card1:dev/dri/card0")

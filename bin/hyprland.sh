@@ -137,7 +137,7 @@ fi
 copyFolders() {
   local -a hypr_conf_dirs=('hypr' 'mako' 'mpd' 'mpv'
     'nwg-look' 'qt5ct' 'qt6ct' 'rmpc'
-    'rofi' 'waybar' 'themes' 'xdg-desktop-portal')
+    'rofi' 'waybar' 'themes' 'xdg-desktop-portal' 'fcitx5')
   local hypr_dir src dest
 
   header "Copying my config directories"
@@ -325,6 +325,8 @@ installAndConfigureHyprland() {
     "wl-clipboard" "copyq" "mako" "waybar" "mate-polkit" "mpd" "mpd-mpris" "mpc" "rmpc" "mpv" "nwg-look" "flatpak" "ncdu"
     "libgepub" "libopenraw" "breeze" "libadwaita" "qt5ct" "qt6ct" "qt6-wayland" "speech-dispatcher" "cronie" "usbutils"
     "gnome-themes-extra"
+    # Input method
+    "fcitx5-im" "fcitx5-m17n"
     # GUI tools
     "firefox" "gnome-disk-utility" "gnome-characters" "easyeffects"
     "transmission-gtk" "seahorse" "timeshift" "gnome-calculator" "ristretto" "evince"

@@ -12,6 +12,7 @@
     "clock"
   ],
   "modules-right": [
+    "custom/input-method",
     "group/tray-expander",
     "bluetooth",
     "network",
@@ -70,6 +71,13 @@
   "custom/expand-icon": {
     "format": "",
     "tooltip": false
+  },
+  "custom/input-method": {
+    "format": "{}",
+    "tooltip": false,
+    "exec": "~/.config/hypr/scripts/ime-status.sh",
+    "interval": 1,
+    "on-click": "~/.config/hypr/scripts/ime-cycle.sh"
   },
   "tray": {
     "icon-size": 18,
