@@ -9,3 +9,11 @@ $ProfileRoot = Split-Path -Parent $PROFILE
 $env:EDITOR = "nvim"
 $env:VISUAL = "nvim"
 $env:PATH += ";$ProfileRoot\Scripts"
+
+# password-store directory
+[Environment]::SetEnvironmentVariable(
+    "PASSWORD_STORE_DIR",
+    "$HOME\.password",
+    "User"
+)
+$env:PASSWORD_STORE_DIR = "$HOME\.password"

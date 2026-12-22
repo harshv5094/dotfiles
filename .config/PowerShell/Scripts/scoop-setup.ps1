@@ -71,7 +71,8 @@ $appList = @(
   "mpv",
   "make",
   "gcc",
-  "Maple-Mono-NF"
+  "Maple-Mono-NF",
+  "gopass"
 )
 
 Write-Host "Total apps queued for installation: $($appList.Count)" -ForegroundColor Yellow
