@@ -168,6 +168,20 @@ update_wallpaper() {
   hyprctl dispatch 'hl.dsp.exec_cmd("hyprpaper")'
 }
 
+# Updates the Emacs theme.
+update_emacs() {
+  # shellcheck disable=SC2154
+  if command -v emacs &>/dev/null && [ -n "$emacs_theme" ]; then
+    for config_file in "$XDG_CONFIG_HOME/emacs/init.el" "$XDG_CONFIG_HOME/emacs/README.org"; do
+      [ -f "$config_file" ] && sed -i -E "s/\(load-theme '[^']+ t\)/(load-theme '$emacs_theme t)/" "$config_file"
+    done
+
+    if command -v emacsclient &>/dev/null; then
+      emacsclient -e "(progn (mapc #'disable-theme custom-enabled-themes) (load-theme '$emacs_theme t))" &>/dev/null || true
+    fi
+  fi
+}
+
 # Reloads services to apply theme changes.
 reload_services() {
   command -v makoctl &>/dev/null && makoctl reload
@@ -191,6 +205,7 @@ main() {
   update_qt
   update_bat
   update_wallpaper "$choice"
+  update_emacs
 
   reload_services
   command -v notify-send >/dev/null && notify-send "Theme Applied" "Switched to $choice"
