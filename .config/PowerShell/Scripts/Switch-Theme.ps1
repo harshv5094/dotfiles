@@ -17,7 +17,7 @@
         neovim.lua               -> nvim colorscheme file
         lazygit.yml               -> lazygit config
         btop.theme                -> btop theme file
-        variable.ps1              -> dot-sourced; may set $BatTheme
+        variable.ps1              -> dot-sourced; may set $BatTheme, $EmacsTheme
 
 .PARAMETER Mode
     'Auto' (default) detects the current Windows theme. 'Light' or 'Dark' forces one.
@@ -138,6 +138,26 @@ function Update-Bat
   }
 }
 
+function Update-Emacs
+{
+  param([string]$EmacsTheme)
+  if ((Get-Command emacs -ErrorAction SilentlyContinue) -and $EmacsTheme)
+  {
+    foreach ($f in @("$HOME\.config\emacs\init.el", "$HOME\.config\emacs\README.org"))
+    {
+      if (Test-Path $f)
+      {
+        (Get-Content $f) -replace "\(load-theme '[^']+ t\)", "(load-theme '$EmacsTheme t)" |
+          Set-Content $f
+      }
+    }
+    if (Get-Command emacsclient -ErrorAction SilentlyContinue)
+    {
+      emacsclient -e "(progn (mapc #'disable-theme custom-enabled-themes) (load-theme '$EmacsTheme t))" 2>$null | Out-Null
+    }
+  }
+}
+
 # --- Main ---
 
 function Invoke-ThemeSwitch
@@ -149,6 +169,7 @@ function Invoke-ThemeSwitch
 
   # Reset per-theme variables so a previous run can't leak into this one.
   $BatTheme = $null
+  $EmacsTheme = $null
 
   if (Test-Path $variableFile)
   {
@@ -160,6 +181,7 @@ function Invoke-ThemeSwitch
 
   Copy-ThemeFiles -Theme $theme
   Update-Bat -BatTheme $BatTheme
+  Update-Emacs -EmacsTheme $EmacsTheme
 
   Show-ThemeNotification -Title 'Theme Applied' -Message "Switched to $theme"
 }

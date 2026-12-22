@@ -78,7 +78,10 @@
   (which-key-mode 1)                              ; Enable which key mode
   (xterm-mouse-mode 1)                            ; Enable mouse mode (needed for terminal)
   (global-display-line-numbers-mode 1)            ; Enable line numbers globally
-  (global-hl-line-mode 1))                        ; Enable cursor line
+  (global-hl-line-mode 1)                         ; Enable cursor line
+  (require 'server)                               ; Enable emacsclient support
+  (unless (or noninteractive (daemonp) (server-running-p)) ; Let daemon mode start its own server
+    (server-start)))
 
 ;; Setting up some basic keymaps for 'package.el'.
 (use-package package
