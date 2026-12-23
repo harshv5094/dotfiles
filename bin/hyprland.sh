@@ -135,7 +135,7 @@ fi
 
 # -- Setup Config Folders -- #
 copyFolders() {
-  local -a hypr_conf_dirs=('hypr' 'mako' 'mpd' 'mpv'
+  local -a hypr_conf_dirs=('hypr' 'gtk-3.0' 'gtk-4.0' 'mako' 'mpd' 'mpv'
     'nwg-look' 'qt5ct' 'qt6ct' 'rmpc'
     'rofi' 'waybar' 'themes' 'xdg-desktop-portal' 'fcitx5')
   local hypr_dir src dest
@@ -165,8 +165,9 @@ configureFcitx() {
   local env_file="$XDG_CONFIG_HOME/environment.d/90-fcitx.conf"
 
   header "Configuring fcitx input method for GTK and Qt"
-  # GTK on Wayland uses text-input-v3 natively (GTK_IM_MODULE stays unset).
-  # gtk-im-module only applies to GTK apps running under XWayland.
+  # GTK settings are tracked in hyprland/gtk-*/settings.ini; keep the
+  # XWayland im module key in sync (GTK_IM_MODULE itself stays unset for
+  # native Wayland text-input-v3).
   for gtk_settings in "$XDG_CONFIG_HOME/gtk-3.0/settings.ini" "$XDG_CONFIG_HOME/gtk-4.0/settings.ini"; do
     mkdir -p -- "$(dirname -- "$gtk_settings")"
     if [[ -L $gtk_settings ]]; then
