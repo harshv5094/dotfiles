@@ -135,7 +135,7 @@ fi
 
 # -- Setup Config Folders -- #
 copyFolders() {
-  local -a hypr_conf_dirs=('hypr' 'mako' 'mpd' 'mpv'
+  local -a hypr_conf_dirs=('hypr' 'gtk-3.0' 'gtk-4.0' 'mako' 'mpd' 'mpv'
     'nwg-look' 'qt5ct' 'qt6ct' 'rmpc'
     'rofi' 'waybar' 'themes' 'xdg-desktop-portal')
   local hypr_dir src dest
