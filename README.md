@@ -5,7 +5,7 @@
 > Also some of my `hyprland` folders is tightly integrated with my dotfiles.
 
 > [!NOTE]
-> Currently I'm dual booting between windows and archlinux.
+> Currently I'm dual booting between `windows 11` and `archlinux + hyprland`.
 
 ## Font Dependency
 
