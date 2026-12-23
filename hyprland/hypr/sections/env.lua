@@ -27,7 +27,8 @@ hl.env("GSK_RENDERER", "cairo")
 hl.env("XMODIFIERS", "@im=fcitx")
 hl.env("QT_IM_MODULE", "fcitx")
 hl.env("QT_IM_MODULES", "wayland;fcitx")
-hl.env("GTK_IM_MODULE", "fcitx")
+-- GTK_IM_MODULE intentionally unset: native Wayland GTK apps use text-input-v3.
+-- XWayland GTK apps get gtk-im-module=fcitx from ~/.config/gtk-*/settings.ini.
 hl.env("SDL_IM_MODULE", "fcitx")
 hl.env("GLFW_IM_MODULE", "ibus")
 

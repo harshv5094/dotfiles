@@ -160,6 +160,44 @@ copyFolders() {
   done
 }
 
+configureFcitx() {
+  local gtk_settings
+  local env_file="$XDG_CONFIG_HOME/environment.d/90-fcitx.conf"
+
+  header "Configuring fcitx input method for GTK and Qt"
+  # GTK on Wayland uses text-input-v3 natively (GTK_IM_MODULE stays unset).
+  # gtk-im-module only applies to GTK apps running under XWayland.
+  for gtk_settings in "$XDG_CONFIG_HOME/gtk-3.0/settings.ini" "$XDG_CONFIG_HOME/gtk-4.0/settings.ini"; do
+    mkdir -p -- "$(dirname -- "$gtk_settings")"
+    if [[ -L $gtk_settings ]]; then
+      gtk_settings=$(readlink -f -- "$gtk_settings")
+    fi
+    if [[ ! -f $gtk_settings ]]; then
+      printf '[Settings]\n' >"$gtk_settings"
+    fi
+    if ! grep -q '^\[Settings\]$' "$gtk_settings"; then
+      printf '\n[Settings]\n' >>"$gtk_settings"
+    fi
+    if grep -q '^gtk-im-module=' "$gtk_settings"; then
+      sed -i 's/^gtk-im-module=.*/gtk-im-module=fcitx/' "$gtk_settings"
+    else
+      sed -i '/^\[Settings\]$/a gtk-im-module=fcitx' "$gtk_settings"
+    fi
+  done
+
+  # Qt and XWayland input method environment, kept outside the repo so the
+  # script can regenerate it on fresh installs.
+  mkdir -p -- "$(dirname -- "$env_file")"
+  cat >"$env_file" <<'EOF'
+XMODIFIERS=@im=fcitx
+QT_IM_MODULE=fcitx
+QT_IM_MODULES=wayland;fcitx
+SDL_IM_MODULE=fcitx
+GLFW_IM_MODULE=ibus
+EOF
+  step "Configured GTK settings.ini and $env_file for fcitx"
+}
+
 # -- My wallpapers -- #
 cloneWallpapers() {
   local wall_dir="$HOME/Pictures/wallpapers"
@@ -375,6 +413,7 @@ banner
 title "Starting Hyprland Setup"
 installAndConfigureHyprland
 copyFolders
+configureFcitx
 cloneWallpapers || warn "Wallpaper clone failed, run the script again later"
 loginSetup
 title "Hyprland Setup is finished"
