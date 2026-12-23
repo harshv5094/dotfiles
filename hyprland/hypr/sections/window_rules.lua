@@ -126,6 +126,19 @@ hl.window_rule({
 	animation = "popin",
 })
 
+-- Obsidian settings window
+hl.window_rule({
+	name = "obsidian_settings_center_window",
+	match = {
+		class = "^(md\\.obsidian\\.Obsidian)$",
+		title = "^(Settings).*",
+	},
+
+	float = true,
+	center = true,
+	animation = "popin",
+})
+
 -- Chromium popup dialogues
 hl.window_rule({
 	name = "chromium_popup_dialogues",
