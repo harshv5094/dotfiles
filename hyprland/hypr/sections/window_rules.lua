@@ -46,11 +46,24 @@ hl.window_rule({
 hl.window_rule({
 	name = "float_menu",
 	match = {
-		class = "^(nwg-look|timeshift-gtk|xdg-desktop-portal-gtk|com.github.hluk.copyq|org.pulseaudio.pavucontrol|net.davidotek.pupgui2|xarchiver)$",
+		class = "^(nwg-look|timeshift-gtk|com.github.hluk.copyq|org.pulseaudio.pavucontrol|net.davidotek.pupgui2|xarchiver)$",
 	},
 
 	float = true,
 	center = true,
+	animation = "popin",
+})
+
+-- XDG desktop portal dialogs (e.g. Firefox save/open file chooser)
+hl.window_rule({
+	name = "xdg_desktop_portal_dialogs",
+	match = {
+		class = "^(xdg-desktop-portal-gtk)$",
+	},
+
+	float = true,
+	center = true,
+	size = { 900, 600 },
 	animation = "popin",
 })
 
