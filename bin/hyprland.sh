@@ -1,39 +1,21 @@
 #!/usr/bin/env bash
 # Hyprland setup for Arch Linux (pacman + an AUR helper).
 # Usage: bin/hyprland.sh [-y|--yes]
-# Set NO_COLOR=1 to disable colored output.
 set -euo pipefail
-
-# -- Colors -- #
-if [[ -t 1 && -z ${NO_COLOR:-} && ${TERM:-dumb} != dumb ]]; then
-  C_RESET=$'\033[0m'
-  C_RED=$'\033[1;31m'
-  C_GREEN=$'\033[1;32m'
-  C_YELLOW=$'\033[1;33m'
-  C_BLUE=$'\033[1;34m'
-  C_MAGENTA=$'\033[1;35m'
-  C_CYAN=$'\033[1;36m'
-else
-  C_RESET='' C_RED='' C_GREEN='' C_YELLOW='' C_BLUE='' C_MAGENTA='' C_CYAN=''
-fi
 
 # -- Helpers -- #
 die() {
-  printf '%s%s%s\n' "$C_RED" "$*" "$C_RESET" >&2; exit 1
+  printf '%s\n' "$*" >&2; exit 1
 }
 info() { printf '%s\n' "$*"; }
-step() { printf '%s%s%s\n' "$C_CYAN" "* $* *" "$C_RESET"; }
-ok() { printf '%s%s%s\n' "$C_GREEN" "* $* *" "$C_RESET"; }
-header() { printf '\n%s%s%s\n' "$C_BLUE" "** $* **" "$C_RESET"; }
-warn() { printf '%s%s%s\n' "$C_YELLOW" "* $* *" "$C_RESET" >&2; }
-title() { printf '\n%s%s%s\n' "$C_GREEN" "*** $* ***" "$C_RESET"; }
+step() { printf '* %s *\n' "$*"; }
+ok() { printf '* %s *\n' "$*"; }
+header() { printf '\n** %s **\n' "$*"; }
+warn() { printf '* %s *\n' "$*" >&2; }
+title() { printf '\n*** %s ***\n' "$*"; }
 
 banner() {
-  local -a lines=()
-  local -a colors=("$C_BLUE" "$C_BLUE" "$C_CYAN" "$C_CYAN" "$C_MAGENTA" "$C_MAGENTA" "$C_BLUE" "$C_BLUE")
-  local i
-
-  mapfile -t lines <<'EOF'
+  cat <<'EOF'
  _                      _                 _ 
 | |                    | |               | |
 | |__  _   _ _ __  _ __| | __ _ _ __   __| |
@@ -43,10 +25,6 @@ banner() {
         __/ | |                             
        |___/|_|                             
 EOF
-
-  for i in "${!lines[@]}"; do
-    printf '%s%s%s\n' "${colors[i]:-}" "${lines[i]}" "$C_RESET"
-  done
 }
 
 confirm() {
@@ -58,7 +36,7 @@ confirm() {
     warn "Not running interactively, skipping: $1"
     return 1
   fi
-  printf '%s%s%s [y/N] ' "$C_YELLOW" "$1" "$C_RESET"
+  printf '%s [y/N] ' "$1"
   read -r reply || return 1
   [[ $reply == [yY] || $reply == [yY][eE][sS] ]]
 }
@@ -91,7 +69,6 @@ while (($# > 0)); do
   -h | --help)
     info "Usage: ${0##*/} [-y|--yes]"
     info "  -y, --yes  Skip the confirmation before login manager, GRUB and tty changes."
-    info "  NO_COLOR=1 disables colored output."
     exit 0
     ;;
   *) die "Unknown option: $1 (try --help)" ;;
