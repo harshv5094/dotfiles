@@ -351,8 +351,8 @@ installAndConfigureHyprland() {
     "thunar-media-tags-plugin" "thunar-archive-plugin" "xarchiver"
     # Fonts & Icons
     "noto-fonts" "adwaita-icon-theme-legacy"
-    "adwaita-icon-theme" "adwaita-cursors" "adwaita-fonts" "noto-fonts-emoji"
-    "noto-fonts-extra" "maplemono-nf" "maplemono-variable" "inter-font"
+    "adwaita-icon-theme" "adwaita-cursors" "adwaita-fonts"
+    "noto-fonts" "noto-fonts-emoji" "noto-fonts-extra" "noto-fonts-cjk" "maplemono-nf" "maplemono-variable"
     "ttf-nerd-fonts-symbols" "ttf-nerd-fonts-symbols-common" "ttf-nerd-fonts-symbols-mono"
     "ttf-hanazono" "noto-fonts-cjk" "papirus-icon-theme" "otf-font-awesome"
     # AUR Packages
