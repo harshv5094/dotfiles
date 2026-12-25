@@ -20,7 +20,7 @@ misc_wall_dir="$(dirname "$WALLPAPER_DIR")/misc"
 
 wallpaper=$(find "$WALLPAPER_DIR" "$misc_wall_dir" -type f \( -iname "*.png" -o -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.webp" \) |
   awk -F/ '{print $NF "\0icon\x1f" $0}' |
-  rofi -dmenu -i -p "" -location 0 \
+  rofi -dmenu -i -p " " -location 0 \
     -show-icons \
     -theme-str 'window { width: 800px; }
                 element-icon { size: 250px; }
