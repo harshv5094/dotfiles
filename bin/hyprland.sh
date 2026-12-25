@@ -345,7 +345,7 @@ installAndConfigureHyprland() {
     "fcitx5-im" "fcitx5-m17n"
     # GUI tools
     "firefox" "gnome-disk-utility" "gnome-characters" "easyeffects"
-    "transmission-gtk" "seahorse" "timeshift" "gnome-calculator" "ristretto" "evince"
+    "transmission-gtk" "seahorse" "timeshift" "gnome-calculator" "loupe" "evince"
     # File Manager
     "thunar" "tumbler" "thunar-volman" "gvfs-mtp" "gvfs-gphoto2" "easytag"
     "thunar-media-tags-plugin" "thunar-archive-plugin" "xarchiver"
