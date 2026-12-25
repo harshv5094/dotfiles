@@ -57,6 +57,7 @@ window#waybar {
 #window,
 #bluetooth,
 #custom-expand-icon,
+#idle_inhibitor,
 #cpu,
 #submap {
   padding: 0px 8px;
