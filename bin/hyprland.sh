@@ -347,7 +347,7 @@ installAndConfigureHyprland() {
     "firefox" "gnome-disk-utility" "gnome-characters" "easyeffects"
     "transmission-gtk" "seahorse" "timeshift" "gnome-calculator" "ristretto" "evince"
     # File Manager
-    "thunar" "tumbler" "thunar-volman" "gvfs-mtp" "gvfs-gphoto2"
+    "thunar" "tumbler" "thunar-volman" "gvfs-mtp" "gvfs-gphoto2" "easytag"
     "thunar-media-tags-plugin" "thunar-archive-plugin" "xarchiver"
     # Fonts & Icons
     "noto-fonts" "adwaita-icon-theme-legacy"
