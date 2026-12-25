@@ -2,8 +2,6 @@
   "reload_style_on_change": true,
   "position": "top",
   "layer": "top",
-  "height": "26",
-  "spacing": "0",
   "modules-left": [
     "hyprland/workspaces",
     "hyprland/submap"
@@ -26,6 +24,8 @@
       "activated": "󰈈",
       "deactivated": "󰈉"
     },
+    "tooltip-format-activated": "Idle Inhibitor: Activated",
+    "tooltip-format-deactivated": "Idle Inhibitor: Deactivated",
     "timeout": 30.5
   },
   "hyprland/workspaces": {
