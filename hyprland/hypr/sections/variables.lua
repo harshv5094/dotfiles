@@ -10,7 +10,7 @@ _G.color_picker = "hyprpicker -a -n"
 
 -- Extra variables
 _G.script_dir = "~/.config/hypr/scripts"
-_G.polkit = "/usr/lib/mate-polkit/polkit-mate-authentication-agent-1"
+_G.polkit = "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
 
 -- Mod Keys
 _G.main_mod = "SUPER"
