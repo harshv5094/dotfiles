@@ -3,7 +3,7 @@
 * {
   font-family: "Maple Mono NF";
   font-weight: 700;
-  font-size: 15px;
+  font-size: 11.25pt; /* same as 15px at 96 DPI */
   border: none;
 }
 
@@ -28,7 +28,7 @@ window#waybar {
 }
 
 #workspaces button {
-  padding: 0px 2px;
+  padding: 0 0.13em;
   color: @foreground;
   background: transparent;
   border: none;
@@ -44,11 +44,11 @@ window#waybar {
 }
 
 .modules-left {
-  margin-left: 8px;
+  margin-left: 0.53em;
 }
 
 .modules-right {
-  margin-right: 8px;
+  margin-right: 0.53em;
 }
 
 #pulseaudio,
@@ -61,7 +61,7 @@ window#waybar {
 #idle_inhibitor,
 #cpu,
 #submap {
-  padding: 0px 8px;
+  padding: 0 0.53em;
 }
 
 #battery.critical:not(.charging),
