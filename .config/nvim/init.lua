@@ -32,9 +32,16 @@ require("pack")
 
 ---@param plugin_name string
 ---@return string
--- NOTE: A local function for just using `username/plugin_name` in vim.pack
+-- NOTE: A local function for just using `username/plugin_name` for github plugins in vim.pack
 local function gh(plugin_name)
 	return "https://github.com/" .. plugin_name
+end
+
+---@param plugin_name string
+---@return string
+-- NOTE: A local function for just using `username/plugin_name` for codeberg plugins in vim.pack
+local function cb(plugin_name)
+	return "https://codeberg.org/" .. plugin_name
 end
 
 -- Adding the plugins here so they can be installed/loaded
@@ -72,7 +79,7 @@ vim.pack.add({
 	{ src = gh("nvim-mini/mini.nvim") },
 
 	-- DAP
-	{ src = gh("mfussenegger/nvim-dap") },
+	{ src = cb("mfussenegger/nvim-dap") },
 	{ src = gh("igorlfs/nvim-dap-view") },
 
 	-- Treesitter
