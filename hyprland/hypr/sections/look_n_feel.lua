@@ -37,6 +37,8 @@ hl.config({
 		-- Wake up with key/mouse activity:
 		mouse_move_enables_dpms = true,
 		key_press_enables_dpms = true,
+		session_lock_blur = true,
+		session_lock_xray = true,
 	},
 
 	-- https://wiki.hypr.land/Configuring/Basics/Variables/#xwayland
