@@ -46,7 +46,7 @@ hl.window_rule({
 hl.window_rule({
 	name = "float_menu",
 	match = {
-		class = "^(nwg-look|timeshift-gtk|com.github.hluk.copyq|org.pulseaudio.pavucontrol|net.davidotek.pupgui2|xarchiver)$",
+		class = "^(nwg-look|timeshift-gtk|com.github.hluk.copyq|org.pulseaudio.pavucontrol|net.davidotek.pupgui2|xarchiver|hyprland-share-picker)$",
 	},
 
 	float = true,
@@ -97,7 +97,7 @@ hl.window_rule({
 hl.window_rule({
 	name = "float_exception_for_gnome",
 	match = {
-		class = "^(org.gnome.Evince)$",
+		class = "^(org.gnome.Evince|org.gnome.Nautilus)$",
 	},
 	tile = true,
 })
