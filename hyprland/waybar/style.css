@@ -3,7 +3,7 @@
 * {
   font-family: "Maple Mono NF";
   font-weight: 700;
-  font-size: 11.25pt; /* same as 15px at 96 DPI */
+  font-size: 11.50pt; /* same as 15px at 96 DPI */
   border: none;
 }
 
@@ -44,11 +44,11 @@ window#waybar {
 }
 
 .modules-left {
-  margin-left: 0.53em;
+  margin-left: 0.60em;
 }
 
 .modules-right {
-  margin-right: 0.53em;
+  margin-right: 0.60em;
 }
 
 #pulseaudio,
@@ -60,7 +60,7 @@ window#waybar {
 #idle_inhibitor,
 #cpu,
 #submap {
-  padding: 0 0.53em;
+  padding: 0 0.60em;
 }
 
 #battery.critical:not(.charging),
