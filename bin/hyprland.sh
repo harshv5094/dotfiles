@@ -305,10 +305,10 @@ installAndConfigureHyprland() {
     "libgepub" "libopenraw" "breeze" "libadwaita" "qt5ct" "qt6ct" "qt6-wayland" "speech-dispatcher" "cronie" "usbutils"
     "gnome-themes-extra"
     # GUI tools
-    "firefox" "gnome-disk-utility" "gnome-characters" "easyeffects"
-    "transmission-gtk" "seahorse" "timeshift" "gnome-calculator" "loupe" "evince"
+    "firefox" "gnome-disk-utility" "gnome-characters" "transmission-gtk"
+    "seahorse" "timeshift" "gnome-calculator" "loupe" "evince" "easytag"
     # File Manager
-    "thunar" "tumbler" "thunar-volman" "gvfs-mtp" "gvfs-gphoto2" "easytag"
+    "thunar" "tumbler" "thunar-volman" "gvfs-mtp" "gvfs-gphoto2"
     "thunar-media-tags-plugin" "thunar-archive-plugin" "xarchiver"
     # Fonts & Icons
     "noto-fonts" "adwaita-icon-theme-legacy"
