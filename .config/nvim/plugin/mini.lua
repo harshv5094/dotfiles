@@ -5,7 +5,6 @@ local mini_plugins = {
 	"mini.indentscope",
 	"mini.icons",
 	"mini.bracketed",
-	"mini.jump2d",
 	"mini.git",
 	"mini.input",
 }
