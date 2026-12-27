@@ -19,7 +19,6 @@ declare -A TARGETS=(
   ["kitty.conf"]="$XDG_CONFIG_HOME/kitty/current-theme.conf"
   ["mako.ini"]="$XDG_CONFIG_HOME/mako/config"
   ["waybar.css"]="$XDG_CONFIG_HOME/waybar/colors.css"
-  ["neovim.lua"]="$XDG_CONFIG_HOME/nvim/lua/plugins/colorscheme.lua"
   ["rofi.rasi"]="$XDG_CONFIG_HOME/rofi/colors.rasi"
   ["rmpc.ron"]="$XDG_CONFIG_HOME/rmpc/themes/default.ron"
   ["lazygit.yml"]="$XDG_CONFIG_HOME/lazygit/config.yml"

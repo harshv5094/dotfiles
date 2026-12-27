@@ -46,7 +46,6 @@ $ThemesDir = Join-Path $HOME '.config\themes'
 # Adjust WindowsTerminal path if you're using the Store vs. portable build.
 $Targets = @{
   'windows-terminal.json' = "$env:LOCALAPPDATA\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState\settings.json"
-  'neovim.lua'            = "$HOME\AppData\Local\nvim\lua\plugins\colorscheme.lua"
   'lazygit.yml'           = "$env:LOCALAPPDATA\lazygit\config.yml"
   'btop.theme'            = "$HOME\.config\btop\themes\current.theme"
 }
