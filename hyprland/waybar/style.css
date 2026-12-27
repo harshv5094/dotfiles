@@ -3,7 +3,7 @@
 * {
   font-family: "Maple Mono NF";
   font-weight: 700;
-  font-size: 11.50pt; /* same as 15px at 96 DPI */
+  font-size: 11.55pt; /* same as 15px at 96 DPI */
   border: none;
 }
 
@@ -49,6 +49,10 @@ window#waybar {
 
 .modules-right {
   margin-right: 0.60em;
+}
+
+#custom-expand-icon {
+  padding: 0 0.30em;
 }
 
 #pulseaudio,
