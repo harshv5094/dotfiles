@@ -52,10 +52,6 @@ hl.bind(main_mod .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
 hl.bind(main_mod .. " + page_down", hl.dsp.focus({ workspace = "e+1" }))
 hl.bind(main_mod .. " + page_up", hl.dsp.focus({ workspace = "e-1" }))
 
--- Scroll through existing workspaces with alt/alt_shift + tab
-hl.bind("ALT" .. " + tab", hl.dsp.focus({ workspace = "e+1" }))
-hl.bind("ALT + SHIFT" .. " + tab", hl.dsp.focus({ workspace = "e-1" }))
-
 -- Move/resize windows with main_mod + LMB/RMB and dragging
 hl.bind(main_mod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(main_mod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
