@@ -3,6 +3,11 @@
 # Ensure the config path is set when launched from Hyprland/rofi.
 XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 
+SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+# shellcheck source=lib/wallpaper-ipc.sh
+# shellcheck disable=SC1091
+source "$SCRIPT_DIR/lib/wallpaper-ipc.sh"
+
 # 1. Source the environment file if it exists
 # shellcheck source=/dev/null
 [ -f ~/.cache/current_theme_env ] && source ~/.cache/current_theme_env
@@ -38,34 +43,23 @@ if [[ -z "$wallpaper_full_path" ]]; then
   exit 1
 fi
 
-killall -w hyprpaper 2>/dev/null || true
+escaped_path=$(printf '%s' "$wallpaper_full_path" | sed 's/[&|]/\\&/g')
 
-# This is for multi-wallpaper
-# printf "%b\n" "splash = false" >~/.config/hypr/hyprpaper.conf
-# printf "%b\n" "ipc = true" >>~/.config/hypr/hyprpaper.conf
-# monitors=$(hyprctl monitors -j | jq -r ".[] | .name")
-# for monitor in $monitors; do
-#   printf "%b" "wallpaper {
-#   monitor = $monitor
-#   path = $wallpaper_full_path
-#   fit_mode=cover
-# }" >>~/.config/hypr/hyprpaper.conf
-# done
-
-# Main Wallpaper Screen
-if ! sed -i "s|path = .*|path = $wallpaper_full_path|" "$XDG_CONFIG_HOME/hypr/hyprpaper.conf"; then
+# Main Wallpaper Screen (persisted for the next hyprpaper start)
+if ! sed -i "s|^[[:space:]]*path = .*|    path = $escaped_path|" "$XDG_CONFIG_HOME/hypr/hyprpaper.conf"; then
   notify-send -u critical "Wallpaper Error" "Failed to update hyprpaper.conf"
   exit 1
 fi
 
 # Lock Screen
-if ! sed -i "s|path = .*|path = $wallpaper_full_path|" "$XDG_CONFIG_HOME/hypr/lock-background.conf"; then
+if ! sed -i "s|^[[:space:]]*path = .*|    path = $escaped_path|" "$XDG_CONFIG_HOME/hypr/lock-background.conf"; then
   notify-send -u critical "Wallpaper Error" "Failed to update lock-background.conf"
   exit 1
 fi
 
-if ! hyprctl dispatch 'hl.dsp.exec_cmd("hyprpaper")'; then
-  notify-send -u critical "Wallpaper Error" "Failed to start hyprpaper"
+# Apply live through hyprpaper IPC; restarts only if needed.
+if ! apply_wallpaper "$wallpaper_full_path" cover; then
+  notify-send -u critical "Wallpaper Error" "Failed to apply wallpaper via hyprpaper"
   exit 1
 fi
 

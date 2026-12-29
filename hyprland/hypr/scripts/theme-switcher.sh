@@ -6,6 +6,11 @@
 XDG_CONFIG_HOME=${XDG_CONFIG_HOME:-$HOME/.config}
 HYPR_THEMES_DIR="$XDG_CONFIG_HOME/themes"
 
+SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+# shellcheck source=lib/wallpaper-ipc.sh
+# shellcheck disable=SC1091
+source "$SCRIPT_DIR/lib/wallpaper-ipc.sh"
+
 declare -A TARGETS=(
   ["kitty.conf"]="$XDG_CONFIG_HOME/kitty/current-theme.conf"
   ["mako.ini"]="$XDG_CONFIG_HOME/mako/config"
@@ -145,26 +150,17 @@ update_wallpaper() {
     return
   fi
 
-  # Set wallpaper using hyprctl and hyprpaper
-  killall hyprpaper
-  # This is for multi-wallpaper
-  # printf "%b\n" "splash = false" >~/.config/hypr/hyprpaper.conf
-  # printf "%b\n" "ipc = true" >>~/.config/hypr/hyprpaper.conf
-  # monitors=$(hyprctl monitors -j | jq -r ".[] | .name")
-  # for monitor in $monitors; do
-  #   printf "%b" "wallpaper {
-  #   monitor = $monitor
-  #   path = $wallpaper
-  #   fit_mode=cover
-  # }" >>~/.config/hypr/hyprpaper.conf
-  # done
+  escaped_path=$(printf '%s' "$wallpaper" | sed 's/[&|]/\\&/g')
 
-  # Main Wallpaper Screen
-  sed -i "s|path = .*|path = $wallpaper|" "$XDG_CONFIG_HOME/hypr/hyprpaper.conf"
+  # Main Wallpaper Screen (persisted for the next hyprpaper start)
+  sed -i "s|^[[:space:]]*path = .*|    path = $escaped_path|" "$XDG_CONFIG_HOME/hypr/hyprpaper.conf"
   # Lock Screen
-  sed -i "s|path = .*|path = $wallpaper|" "$XDG_CONFIG_HOME/hypr/lock-background.conf"
+  sed -i "s|^[[:space:]]*path = .*|    path = $escaped_path|" "$XDG_CONFIG_HOME/hypr/lock-background.conf"
 
-  hyprctl dispatch 'hl.dsp.exec_cmd("hyprpaper")'
+  # Apply live through hyprpaper IPC; restarts only if needed.
+  if ! apply_wallpaper "$wallpaper" cover; then
+    command -v notify-send &>/dev/null && notify-send -u critical "Wallpaper Error" "Failed to apply wallpaper via hyprpaper"
+  fi
 }
 
 # Updates the Emacs theme.
@@ -185,6 +181,9 @@ update_emacs() {
 reload_services() {
   command -v makoctl &>/dev/null && makoctl reload
   pgrep -x kitty &>/dev/null && kill -SIGUSR1 "$(pgrep -x kitty)"
+  if pgrep -x waybar &>/dev/null; then
+    pkill -SIGUSR2 -x waybar || true
+  fi
 }
 
 # --- Main ---
