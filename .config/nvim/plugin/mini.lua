@@ -102,11 +102,6 @@ if pcall(require, "mini.diff") then
 		view = {
 			style = "sign",
 			priority = 5, -- default is 199; breakpoints use 10
-			signs = {
-				add = icons.misc.vertical_bar,
-				change = icons.misc.vertical_bar,
-				delete = icons.misc.underscore,
-			},
 		},
 	})
 end
