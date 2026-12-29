@@ -50,7 +50,8 @@
     "modules": [
       "custom/expand-icon",
       "tray",
-      "idle_inhibitor"
+      "idle_inhibitor",
+      "power-profiles-daemon"
     ]
   },
   "custom/expand-icon": {
@@ -66,6 +67,16 @@
     "tooltip-format-activated": "Idle Inhibitor: Activated",
     "tooltip-format-deactivated": "Idle Inhibitor: Deactivated",
     "timeout": 30.5
+  },
+  "power-profiles-daemon": {
+    "format": "{icon}",
+    "format-icons": {
+      "performance": "",
+      "balanced": "󰞍",
+      "power-saver": ""
+    },
+    "tooltip": true,
+    "tooltip-format": "Power profile: {profile}\nCPU driver: {cpu_driver}\nPlatform driver: {platform_driver}"
   },
   "tray": {
     "icon-size": 18,

@@ -63,6 +63,7 @@ window#waybar {
 #custom-expand-icon,
 #idle_inhibitor,
 #cpu,
+#power-profiles-daemon,
 #submap {
   padding: 0 0.60em;
 }
