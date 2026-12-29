@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Hyprland setup for Arch Linux (pacman + an AUR helper).
-# Usage: bin/hyprland.sh [-y|--yes]
+# Usage: bin/hyprland.sh
 set -euo pipefail
 
 # -- Helpers -- #
@@ -29,9 +29,6 @@ EOF
 
 confirm() {
   local reply
-  if ((ASSUME_YES)); then
-    return 0
-  fi
   if [[ ! -t 0 ]]; then
     warn "Not running interactively, skipping: $1"
     return 1
@@ -62,13 +59,10 @@ root_is_encrypted() {
 }
 
 # -- Options -- #
-ASSUME_YES=0
 while (($# > 0)); do
   case $1 in
-  -y | --yes) ASSUME_YES=1 ;;
   -h | --help)
-    info "Usage: ${0##*/} [-y|--yes]"
-    info "  -y, --yes  Skip the confirmation before login manager, GRUB and tty changes."
+    info "Usage: ${0##*/}"
     exit 0
     ;;
   *) die "Unknown option: $1 (try --help)" ;;
