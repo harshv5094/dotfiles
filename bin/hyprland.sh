@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 # Hyprland setup for Arch Linux (pacman + an AUR helper).
 # Usage: bin/hyprland.sh
-set -euo pipefail
 
 # -- Helpers -- #
 die() {
@@ -67,6 +66,7 @@ while (($# > 0)); do
     ;;
   *) die "Unknown option: $1 (try --help)" ;;
   esac
+  # shellcheck disable=SC2317
   shift
 done
 
@@ -295,27 +295,24 @@ installAndConfigureHyprland() {
     "uwsm" "rofi" "xdg-desktop-portal-hyprland" "xdg-desktop-portal-gtk" "xdg-utils" "xdg-user-dirs" "xdg-user-dirs-gtk"
     # Base tools
     "wiremix" "brightnessctl" "iwd" "impala" "bluetui" "bluez" "bluez-utils" "playerctl" "gnome-keyring" "topgrade"
-    "wl-clipboard" "copyq" "mako" "waybar" "mate-polkit" "mpd" "mpd-mpris" "mpc" "rmpc" "mpv" "nwg-look" "flatpak" "ncdu"
+    "wl-clipboard" "copyq" "mako" "waybar" "mate-polkit" "mpd" "mpd-mpris" "mpc" "rmpc" "mpv" "nwg-look" "ncdu"
     "libgepub" "libopenraw" "breeze" "libadwaita" "qt5ct" "qt6ct" "qt6-wayland" "speech-dispatcher" "cronie" "usbutils"
     "gnome-themes-extra"
     # GUI tools
     "firefox" "gnome-disk-utility" "gnome-characters" "transmission-gtk"
-    "seahorse" "timeshift" "gnome-calculator" "loupe" "evince" "easytag"
+    "seahorse" "timeshift" "gnome-calculator" "loupe" "evince"
     # File Manager
     "thunar" "tumbler" "thunar-volman" "gvfs-mtp" "gvfs-gphoto2"
     "thunar-media-tags-plugin" "thunar-archive-plugin" "xarchiver"
     # Fonts & Icons
     "noto-fonts" "adwaita-icon-theme-legacy"
     "adwaita-icon-theme" "adwaita-cursors" "adwaita-fonts"
-    "noto-fonts" "noto-fonts-emoji" "noto-fonts-extra" "noto-fonts-cjk" "maplemono-nf" "maplemono-variable"
+    "maplemono-nf" "maplemono-variable"
     "ttf-nerd-fonts-symbols" "ttf-nerd-fonts-symbols-common" "ttf-nerd-fonts-symbols-mono"
     "ttf-hanazono" "noto-fonts-cjk" "papirus-icon-theme" "otf-font-awesome"
     # AUR Packages
     "localsend" "grimblast-git" "xdg-terminal-exec-git"
   )
-  local -a user_services=("mpd.service" "mpd-mpris.service")
-  local -a system_services=("cronie.service")
-  local service
 
   # NOTE: --noconfirm also skips AUR PKGBUILD review, check the list before running.
   header "Updating the system and installing all packages from the list"
@@ -326,18 +323,40 @@ installAndConfigureHyprland() {
   if command -v xdg-user-dirs-gtk-update >/dev/null 2>&1; then
     xdg-user-dirs-gtk-update || warn "xdg-user-dirs-gtk-update failed (no GUI session?)"
   fi
+}
+
+user_systemctl_available() {
+  systemctl --user show-environment >/dev/null 2>&1
+}
+
+setupServices() {
+  local -a user_services=("mpd.service" "mpd-mpris.service")
+  local -a system_services=("cronie.service")
+  local service
+
+  # mpd reads music_directory from config; make sure it exists on fresh setups.
+  mkdir -p -- "$HOME/Music"
 
   header "Enabling systemctl user services"
-  for service in "${user_services[@]}"; do
-    if ! systemctl --user is-active --quiet "$service"; then
-      systemctl --user enable --now "$service"
-    fi
-  done
+  if user_systemctl_available; then
+    for service in "${user_services[@]}"; do
+      if systemctl --user enable --now "$service"; then
+        ok "Enabled $service"
+      else
+        warn "Failed to enable/start $service (run: systemctl --user status $service; journalctl --user -u $service -b)"
+      fi
+    done
+  else
+    warn "No active user systemd session/bus detected; skipping user service start."
+    warn "After logging in as $USER, run: systemctl --user enable --now mpd.service mpd-mpris.service"
+  fi
 
   header "Enabling systemctl system services"
   for service in "${system_services[@]}"; do
-    if ! $ESCALATION_TOOL systemctl is-active --quiet "$service"; then
-      $ESCALATION_TOOL systemctl enable --now "$service"
+    if $ESCALATION_TOOL systemctl enable --now "$service"; then
+      ok "Enabled $service"
+    else
+      warn "Failed to enable/start $service"
     fi
   done
 }
@@ -347,5 +366,6 @@ title "Starting Hyprland Setup"
 installAndConfigureHyprland
 copyFolders
 cloneWallpapers || warn "Wallpaper clone failed, run the script again later"
+setupServices
 loginSetup
 title "Hyprland Setup is finished"
