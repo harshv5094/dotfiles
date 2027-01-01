@@ -1,4 +1,4 @@
-# Tmux plugins
+# Tmux plugins directory
 .config/tmux/plugins/
 
 # Neovim: generated JSON at the config root (snippets/ is tracked)
@@ -15,6 +15,9 @@
 
 # OpenCode: local service credentials
 .config/opencode/service.json
+
+# gtk3: ignore bookmarks file
+.config/gtk-3.0/bookmarks
 
 # Exclude every files in emacs
 .config/emacs/*

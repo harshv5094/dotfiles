@@ -19,11 +19,11 @@ _darcs
 \.yamllint
 \.markdownlint\.json
 ^/\.config/PowerShell
+^/\.config/ly
 ^/install\.ps1
 
 # Ignore these custom folders
 \.github
-hyprland
 
 .+~          # emacs backup files
 \#.*\#       # emacs autosave files

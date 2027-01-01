@@ -4,7 +4,7 @@
 
 # --- Configuration ---
 XDG_CONFIG_HOME=${XDG_CONFIG_HOME:-$HOME/.config}
-HYPR_THEMES_DIR="$XDG_CONFIG_HOME/themes"
+HYPR_THEMES_DIR="$HOME/dotfiles/.config/themes/"
 
 SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 # shellcheck source=lib/wallpaper-ipc.sh

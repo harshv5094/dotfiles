@@ -92,46 +92,6 @@ command -v git >/dev/null 2>&1 || die "git is required to clone the wallpapers."
 
 script_dir=$(cd -- "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")" && pwd)
 source_dirs=${DOTFILES_DIR:-$(dirname -- "$script_dir")}
-XDG_CONFIG_HOME=${XDG_CONFIG_HOME:-$HOME/.config}
-
-[[ -d $source_dirs/hyprland ]] || die "Expected $source_dirs/hyprland to exist."
-
-# -- Checking config directory -- #
-if [[ ! -d $XDG_CONFIG_HOME ]]; then
-  info "$XDG_CONFIG_HOME doesn't exist. Creating $XDG_CONFIG_HOME"
-  mkdir -p -- "$XDG_CONFIG_HOME"
-else
-  info "$XDG_CONFIG_HOME exists."
-fi
-
-# -- Setup Config Folders -- #
-copyFolders() {
-  local -a hypr_conf_dirs=(
-    'hypr' 'gtk-3.0' 'gtk-4.0' 'mako'
-    'mpd' 'mpv' 'qt5ct' 'qt6ct' 'rmpc'
-    'rofi' 'waybar' 'themes' 'xdg-desktop-portal'
-  )
-  local hypr_dir src dest
-
-  header "Copying my config directories"
-  for hypr_dir in "${hypr_conf_dirs[@]}"; do
-    src="$source_dirs/hyprland/$hypr_dir"
-    dest="$XDG_CONFIG_HOME/$hypr_dir"
-
-    if [[ ! -d $src ]]; then
-      warn "Skipping $hypr_dir: $src not found"
-      continue
-    fi
-
-    if [[ -e $dest ]]; then
-      step "$dest exists! Backing it up"
-      backup_path "$dest"
-    fi
-
-    step "Copying $hypr_dir to $XDG_CONFIG_HOME"
-    cp -rf -- "$src" "$XDG_CONFIG_HOME/"
-  done
-}
 
 # -- My wallpapers -- #
 cloneWallpapers() {
@@ -222,7 +182,7 @@ lyLoginManager() {
     if [[ -f /etc/ly/config.ini ]]; then
       $ESCALATION_TOOL cp -n /etc/ly/config.ini /etc/ly/config.ini.bak
     fi
-    $ESCALATION_TOOL cp -f "$source_dirs/hyprland/ly/config.ini" /etc/ly/config.ini
+    $ESCALATION_TOOL cp -f "$source_dirs/.config/ly/config.ini" /etc/ly/config.ini
   fi
 
   ok "ly setup complete!"
@@ -364,7 +324,6 @@ setupServices() {
 banner
 title "Starting Hyprland Setup"
 installAndConfigureHyprland
-copyFolders
 cloneWallpapers || warn "Wallpaper clone failed, run the script again later"
 setupServices
 loginSetup
