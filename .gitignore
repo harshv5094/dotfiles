@@ -4,6 +4,10 @@
 # Neovim: generated JSON at the config root (snippets/ is tracked)
 .config/nvim/*.json
 
+# mpd: it's generated database and config files
+.config/mpd/*
+!.config/mpd/mpd.conf
+
 # btop log
 .config/btop/btop.log
 
