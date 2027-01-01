@@ -49,14 +49,6 @@ backup_path() {
   step "Backed up $(basename -- "$target") -> $(basename -- "$backup")"
 }
 
-# Walks the device and its parents, so LVM-on-LUKS is detected too.
-root_is_encrypted() {
-  local source type
-  source=$(findmnt -nvo SOURCE /) || return 1
-  type=$(lsblk -sno TYPE -- "$source" 2>/dev/null) || return 1
-  grep -qx 'crypt' <<<"$type"
-}
-
 # -- Options -- #
 while (($# > 0)); do
   case $1 in
@@ -109,55 +101,10 @@ cloneWallpapers() {
 }
 
 # -- Setup my window manager -- #
-luksLoginSetup() {
-  local target_dir=/etc/systemd/system/getty@tty1.service.d
-  local target_file=$target_dir/override.conf
-  local login_user=${SUDO_USER:-$USER}
-  local config_content
-
-  header "LOCKED: Root is encrypted"
-  step "Setting up LUKS login"
-
-  config_content="[Service]
-ExecStart=
-ExecStart=-/usr/bin/agetty --noreset --noclear --autologin ${login_user} - \${TERM}"
-
-  $ESCALATION_TOOL mkdir -p -- "$target_dir"
-  printf '%s\n' "$config_content" | $ESCALATION_TOOL tee "$target_file" >/dev/null
-  $ESCALATION_TOOL systemctl daemon-reload
-
-  if [[ -f $HOME/.bash_profile ]]; then
-    backup_path "$HOME/.bash_profile"
-  fi
-  cat >"$HOME/.bash_profile" <<'EOF'
-[[ -f $HOME/.bashrc ]] && source "$HOME/.bashrc"
-
-if [[ -z $DISPLAY ]] && [[ $(tty) = /dev/tty1 ]]; then
-  printf '%s\n\n' "Starting Hyprland...."
-  sleep 1
-  start-hyprland
-fi
-EOF
-
-  if [[ -f $HOME/.zprofile ]]; then
-    backup_path "$HOME/.zprofile"
-  fi
-  cat >"$HOME/.zprofile" <<'EOF'
-[[ -f ~/.zshrc ]] && . ~/.zshrc
-
-if [[ -z $DISPLAY ]] && [[ $(tty) = /dev/tty1 ]]; then
-  printf '%s\n\n' "Starting Hyprland...."
-  sleep 1
-  start-hyprland
-fi
-EOF
-}
-
 lyLoginManager() {
   local -a managers=('sddm' 'gdm' 'lightdm' 'lxdm' 'lxdm-gtk3' 'mdm' 'nodm' 'xdm' 'entrance')
   local manager
 
-  header "OPEN: Root is not encrypted"
   step "Setting up login manager (ly)"
   $AUR_HELPER -S --needed --noconfirm ly
 
@@ -206,12 +153,7 @@ loginSetup() {
     return 0
   fi
 
-  if root_is_encrypted; then
-    luksLoginSetup
-  else
-    lyLoginManager
-  fi
-
+  lyLoginManager
   configureTTYFont
 }
 
