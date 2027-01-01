@@ -188,37 +188,6 @@ lyLoginManager() {
   ok "ly setup complete!"
 }
 
-configureGrub() {
-  local grub=/etc/default/grub
-
-  if [[ ! -f $grub ]]; then
-    return 0
-  fi
-
-  if ! command -v grub-mkconfig >/dev/null 2>&1; then
-    warn "grub-mkconfig not found, skipping GRUB tweaks"
-    return 0
-  fi
-
-  header "Tweaking GRUB settings"
-  # Only keep the pristine config, never overwrite an existing backup.
-  $ESCALATION_TOOL cp -n "$grub" "$grub.bak"
-
-  if root_is_encrypted; then
-    step "Setting up plymouth for encrypted system"
-    $AUR_HELPER -S --needed --noconfirm plymouth
-    if ! grep -q 'splash' "$grub"; then
-      $ESCALATION_TOOL sed -i 's|^GRUB_CMDLINE_LINUX_DEFAULT="\(.*\)"|GRUB_CMDLINE_LINUX_DEFAULT="\1 splash"|' "$grub"
-    fi
-  fi
-
-  $ESCALATION_TOOL sed -i 's|^GRUB_DEFAULT=.*|GRUB_DEFAULT=saved|' "$grub"
-  $ESCALATION_TOOL sed -i 's|^#GRUB_DISABLE_SUBMENU=.*|GRUB_DISABLE_SUBMENU=y|' "$grub"
-  $ESCALATION_TOOL sed -i 's|^#GRUB_SAVEDEFAULT=.*|GRUB_SAVEDEFAULT=true|' "$grub"
-  step "Generating GRUB config"
-  $ESCALATION_TOOL grub-mkconfig -o /boot/grub/grub.cfg
-}
-
 configureTTYFont() {
   local vconsole=/etc/vconsole.conf
 
@@ -243,7 +212,6 @@ loginSetup() {
     lyLoginManager
   fi
 
-  # configureGrub
   configureTTYFont
 }
 
