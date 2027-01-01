@@ -232,8 +232,8 @@ configureTTYFont() {
 }
 
 loginSetup() {
-  if ! confirm "Apply login manager, GRUB and tty font changes?"; then
-    warn "Skipping login manager, GRUB and tty font setup."
+  if ! confirm "Apply login manager and tty font changes?"; then
+    warn "Skipping login manager and tty font setup."
     return 0
   fi
 
@@ -243,7 +243,7 @@ loginSetup() {
     lyLoginManager
   fi
 
-  configureGrub
+  # configureGrub
   configureTTYFont
 }
 
