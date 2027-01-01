@@ -49,10 +49,13 @@ if have ufw; then
   printf "%b\n" "** Apply default firewall rules **"
 
   if ! grep -q "\[LocalSend\]" /etc/ufw/applications.d/ufw-fileserver; then
-    printf "\n%b" "[LocalSend]
+    cat <<'EOF' | $ESCALATION_TOOL tee -a /etc/ufw/applications.d/ufw-fileserver
+
+[LocalSend]
 title=LocalSend
 description=A Cross Platform File sharing application
-ports=53317/udp|53317/tcp" | $ESCALATION_TOOL tee -a /etc/ufw/applications.d/ufw-fileserver
+ports=53317/udp|53317/tcp
+EOF
   fi
 
   $ESCALATION_TOOL ufw limit 22/tcp  # ssh
