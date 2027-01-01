@@ -3,6 +3,9 @@ local map = vim.keymap.set
 local tools = require("tools")
 local opts = { noremap = true, silent = true }
 
+-- Disable macro recording
+map({ "n" }, "q", "<Nop>")
+
 -- Clear search and stop snippet on escape
 map({ "i", "n", "s" }, "<esc>", function()
 	vim.cmd("noh")
