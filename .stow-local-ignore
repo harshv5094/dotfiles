@@ -29,5 +29,5 @@ _darcs
 \#.*\#       # emacs autosave files
 
 ^/README.*
+^/AGENTS.*
 ^/LICENSE.*
-^/COPYING
