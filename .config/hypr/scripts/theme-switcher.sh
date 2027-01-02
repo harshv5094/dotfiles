@@ -222,7 +222,7 @@ main() {
   update_emacs
 
   reload_services
-  command -v notify-send >/dev/null && notify-send "Theme Applied" "Switched to $choice"
+  command -v notify-send >/dev/null && notify-send "Theme Switcher" "Switched to $choice"
 }
 
 main "$@"

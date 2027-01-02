@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# switch-theme - Switch between the Gruvbox light and dark themes on WSL.
+# switch-theme - Switch between the light and dark themes on WSL.
 
 # --- Configuration ---
 XDG_CONFIG_HOME=${XDG_CONFIG_HOME:-$HOME/.config}
@@ -7,11 +7,11 @@ XDG_CACHE_HOME=${XDG_CACHE_HOME:-$HOME/.cache}
 
 SCRIPT_PATH=$(realpath "${BASH_SOURCE[0]}")
 DOTFILES_DIR=$(dirname "$(dirname "$SCRIPT_PATH")")
-THEMES_SRC="$DOTFILES_DIR/hyprland/themes"
+THEMES_SRC="$DOTFILES_DIR/.config/themes"
 HYPR_THEMES_DIR="$XDG_CONFIG_HOME/themes"
 
-THEME_DARK="gruvbox-dark"
-THEME_LIGHT="gruvbox-light"
+THEME_DARK="dark"
+THEME_LIGHT="light"
 DEFAULT_THEME="$THEME_DARK"
 CACHE_FILE="$XDG_CACHE_HOME/current-theme"
 
@@ -33,7 +33,7 @@ is_wsl() {
 
 usage() {
   cat <<EOF
-switch-theme - Switch between the Gruvbox light and dark themes on WSL.
+switch-theme - Switch between the light and dark themes on WSL.
 
 Usage:
   switch-theme                Switch to the opposite of the cached theme

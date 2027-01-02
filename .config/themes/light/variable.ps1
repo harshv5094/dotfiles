@@ -1,4 +1,4 @@
-# Theme variables for gruvbox-light.
+# Theme variables for light.
 # Dot-sourced by Switch-Theme.ps1 — set any variables your Update-* functions read.
 
 $BatTheme    = 'gruvbox-light'         # bundled with bat by default

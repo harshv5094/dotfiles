@@ -52,7 +52,7 @@ jobs:
       - name: Run shellcheck
         run: |
           mapfile -d '' files < <(git ls-files -z -- 'bin/*' 'hyprland/hypr/scripts/*.sh' '.config/kitty/scripts/*.sh')
-          # SC2154: theme variables are sourced at runtime from hyprland/themes/*/variable.sh
+          # SC2154: theme variables are sourced at runtime from .config/themes/*/variable.sh
           shellcheck --severity=warning --exclude=SC2154 "${files[@]}"
 
       - name: Lint YAML

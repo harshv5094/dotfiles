@@ -57,8 +57,8 @@ if (-not (Test-Path $ThemesDir))
 {
   Write-Host "Themes directory not found: $ThemesDir" -ForegroundColor Yellow
   Write-Host "Copy your theme folders there first, e.g.:" -ForegroundColor Yellow
-  Write-Host "  $ThemesDir\gruvbox-dark\"  -ForegroundColor Yellow
-  Write-Host "  $ThemesDir\gruvbox-light\" -ForegroundColor Yellow
+  Write-Host "  $ThemesDir\dark\"  -ForegroundColor Yellow
+  Write-Host "  $ThemesDir\light\" -ForegroundColor Yellow
   exit 1
 }
 
@@ -85,9 +85,9 @@ function Resolve-ThemeName
 {
   param([string]$RequestedMode)
   if ($RequestedMode -eq 'Auto')
-  { return "gruvbox-$(Get-WindowsThemeMode)" 
+  { return Get-WindowsThemeMode
   }
-  return "gruvbox-$($RequestedMode.ToLower())"
+  return $RequestedMode.ToLower()
 }
 
 function Show-ThemeNotification
@@ -182,7 +182,7 @@ function Invoke-ThemeSwitch
   Update-Bat -BatTheme $BatTheme
   Update-Emacs -EmacsTheme $EmacsTheme
 
-  Show-ThemeNotification -Title 'Theme Applied' -Message "Switched to $theme"
+  Show-ThemeNotification -Title 'Theme Switcher' -Message "Switched to $theme"
 }
 
 if ($Watch)
