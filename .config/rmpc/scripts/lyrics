@@ -2,18 +2,32 @@
 
 LRCLIB_INSTANCE="https://lrclib.net"
 
-if [ ! -d "$HOME/.lyrics/" ]; then
-  mkdir -p "$HOME/.lyrics/"
-fi
+if [ "${HAS_LRC:-}" = "false" ]; then
+  lyrics_dir="$HOME/.lyrics"
+  mkdir -p -- "$lyrics_dir"
 
-if [ "$HAS_LRC" = "false" ]; then
-  mkdir -p "$(dirname "$LRC_FILE")"
+  if [[ -z ${LRC_FILE:-} ]]; then
+    exit 1
+  fi
 
-  LYRICS="$(curl -X GET -sG \
-    -H "Lrclib-Client: rmpc-$VERSION" \
-    --data-urlencode "artist_name=$ARTIST" \
-    --data-urlencode "track_name=$TITLE" \
-    --data-urlencode "album_name=$ALBUM" \
+  # Never write outside the configured lyrics directory.
+  lyrics_dir_real=$(realpath -m -- "$lyrics_dir")
+  lrc_parent_real=$(realpath -m -- "$(dirname -- "$LRC_FILE")")
+  if [[ $lrc_parent_real != "$lyrics_dir_real" && $lrc_parent_real != "$lyrics_dir_real"/* ]]; then
+    rmpc remote --pid "${PID:-}" status "Refusing lyrics path outside $lyrics_dir" --level error || true
+    exit 1
+  fi
+  mkdir -p -- "$(dirname -- "$LRC_FILE")"
+  if [[ -L $LRC_FILE ]]; then
+    rmpc remote --pid "${PID:-}" status "Refusing to overwrite symlink: $LRC_FILE" --level error || true
+    exit 1
+  fi
+
+  LYRICS="$(curl -fsSG --max-time 15 --proto '=https' --tlsv1.2 \
+    -H "Lrclib-Client: rmpc-${VERSION:-}" \
+    --data-urlencode "artist_name=${ARTIST:-}" \
+    --data-urlencode "track_name=${TITLE:-}" \
+    --data-urlencode "album_name=${ALBUM:-}" \
     "$LRCLIB_INSTANCE/api/get" | jq -r '.syncedLyrics')"
 
   if [ -z "$LYRICS" ]; then
@@ -26,12 +40,12 @@ if [ "$HAS_LRC" = "false" ]; then
     exit
   fi
 
-  echo "[ar:$ARTIST]" >"$LRC_FILE"
+  printf '[ar:%s]\n' "$ARTIST" >"$LRC_FILE"
   {
-    echo "[al:$ALBUM]"
-    echo "[ti:$TITLE]"
+    printf '[al:%s]\n' "$ALBUM"
+    printf '[ti:%s]\n' "$TITLE"
   } >>"$LRC_FILE"
-  echo "$LYRICS" | sed -E '/^\[(ar|al|ti):/d' >>"$LRC_FILE"
+  printf '%s\n' "$LYRICS" | sed -E '/^\[(ar|al|ti):/d' >>"$LRC_FILE"
 
   rmpc remote --pid "$PID" indexlrc --path "$LRC_FILE"
   rmpc remote --pid "$PID" status "Downloaded lyrics for $ARTIST - $TITLE" --level info

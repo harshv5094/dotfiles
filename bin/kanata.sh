@@ -1,13 +1,21 @@
 #!/usr/bin/env bash
+set -euo pipefail
 
 # --- Global Directories --- #
 SYSTEMD_USER="$HOME/.config/systemd/user/"
-CLONE_DIR="/tmp/home-row-mods"
+CLONE_DIR=""
 KANATA_DIR="$HOME/.config/kanata"
-AUR_HELPER=$(command -v paru || command -v yay)
+AUR_HELPER=$(command -v paru || command -v yay || true)
 
 # --- Command Checker --- #
 have() { command -v "$1" &>/dev/null; }
+
+cleanup() {
+  if [[ -n $CLONE_DIR && -d $CLONE_DIR ]]; then
+    rm -rf -- "$CLONE_DIR"
+  fi
+}
+trap cleanup EXIT
 
 cat <<'EOF'
  _   __                  _        
@@ -22,12 +30,10 @@ EOF
 
 # --- Clonning Repo Mechanism --- #
 cloneRepo() {
-  if [ ! -d "$CLONE_DIR" ]; then
-    printf "%b\n" "${CLONE_DIR} directory doesn't exist. Cloning directory"
-    git clone https://github.com/harshv5094/home-row-mods "$CLONE_DIR"
-  else
-    printf "%b\n" "Location: ${CLONE_DIR} "
-  fi
+  CLONE_DIR=$(mktemp -d "${TMPDIR:-/tmp}/home-row-mods.XXXXXX")
+  chmod 700 -- "$CLONE_DIR"
+  printf "%b\n" "Cloning home-row-mods into ${CLONE_DIR}"
+  git clone --depth 1 https://github.com/harshv5094/home-row-mods "$CLONE_DIR"
 }
 
 # --- Main Keymods Setup function --- #
@@ -37,77 +43,79 @@ setupKanata() {
     printf "%b\n" "**Installing kanata from $AUR_HELPER**"
     if grep -qE '\[chaotic-aur\]' '/etc/pacman.conf'; then
       printf "%b\n" "** Installing kanata from Chaotic AUR **"
-      $AUR_HELPER -S --noconfirm kanata
+      $AUR_HELPER -S kanata
     else
       printf "%b\n" "** Installing kanata Binary AUR package **"
-      $AUR_HELPER -S --noconfirm kanata-bin
+      $AUR_HELPER -S kanata-bin
     fi
   else
     printf "%b\n" "**Please install $AUR_HELPER aur helper first**"
     exit 1
   fi
 
-  # NOTE: Creating `uinput` and `input` group
+  # NOTE: Creating `uinput` and `input` group if missing
   printf "%b\n" "Creating group uinput and input "
   # List of groups to check
   for group in uinput input; do
     if getent group "$group" >/dev/null; then
-      printf "%b\n" "Group '$group' exists. Deleting the group and recreating it"
-      # Explicitly use sudo for group modification commands
-      sudo groupdel "$group"
-      sudo groupadd --system "$group"
+      printf "%b\n" "Group '$group' already exists. Leaving it unchanged."
     else
       printf "%b\n" "Group '$group' does not exist. Creating it."
+      # Explicitly use sudo for group modification commands
       sudo groupadd --system "$group"
     fi
   done
 
-  # NOTE: Adding $USER to `uinput` and `input`
-  printf "%b\n" "Adding group uinput and input to user $USER "
-  sudo usermod -aG uinput "$USER"
-  sudo usermod -aG input "$USER"
+  # NOTE: Adding current user to `uinput` and `input`
+  target_user=$(id -un)
+  printf "%b\n" "Adding group uinput and input to user $target_user "
+  sudo usermod -aG uinput "$target_user"
+  sudo usermod -aG input "$target_user"
 
   printf "%b\n" "Copying rules file"
-  sudo cp -rf "$CLONE_DIR/linux/kanata/99-input.rules" /etc/udev/rules.d/
+  sudo install -m 0644 -- "$CLONE_DIR/linux/kanata/99-input.rules" /etc/udev/rules.d/99-input.rules
 
   printf "%b\n" "Reloading Rules"
   sudo udevadm control --reload-rules && sudo udevadm trigger
 
-  printf "%b\n" "Verifying uinput file"
-  ls -l /dev/uinput
-
   printf "%b\n" "Loading uinput drivers"
   sudo modprobe uinput
 
-  if [ -d "$SYSTEMD_USER" ]; then
-    printf "%b\n" "Copying Service file"
-    cp -rf "$CLONE_DIR/linux/kanata/kanata.service" "$SYSTEMD_USER"
+  printf "%b\n" "Verifying uinput file"
+  if [[ -e /dev/uinput ]]; then
+    ls -l /dev/uinput
   else
-    mkdir -p "$SYSTEMD_USER"
-    printf "%b\n" "Copying Service file"
-    cp -rf "$CLONE_DIR/linux/kanata/kanata.service" "$SYSTEMD_USER"
+    printf "%b\n" "/dev/uinput is missing; check the udev rule and module." >&2
   fi
 
-  if [ -d "$KANATA_DIR" ]; then
-    printf "%b\n" "Copying kanata config file"
-    cp -rf "$CLONE_DIR/linux/kanata/config.kbd" "$KANATA_DIR"
-  else
-    mkdir -p "$KANATA_DIR" # Use the variable for consistency
-    printf "%b\n" "Copying kanata config file"
-    cp -rf "$CLONE_DIR/linux/kanata/config.kbd" "$KANATA_DIR"
-  fi
+  mkdir -p -- "$SYSTEMD_USER" "$KANATA_DIR"
+
+  printf "%b\n" "Copying Service file"
+  install -m 0644 -- "$CLONE_DIR/linux/kanata/kanata.service" "$SYSTEMD_USER/kanata.service"
+
+  printf "%b\n" "Copying kanata config file"
+  install -m 0644 -- "$CLONE_DIR/linux/kanata/config.kbd" "$KANATA_DIR/config.kbd"
 
   printf "%b\n" "** Enabling Services **"
   systemctl --user daemon-reload
   systemctl --user enable kanata.service
   systemctl --user start kanata.service
-  systemctl --user status kanata.service # check whether the service is running
+  systemctl --user status kanata.service || true # check whether the service is running
 
   printf "%b\n" "** Driver installation is done! Reboot the system to let kanata work properly. **"
-  rm -rf "$CLONE_DIR"
 }
 
 # --- Rest of the instruction --- #
+if [ "$(id -u)" -eq 0 ]; then
+  printf "%b\n" "Please do not run this script as root." >&2
+  exit 1
+fi
+
+if ! have sudo; then
+  printf "%b\n" "sudo is required to configure kanata." >&2
+  exit 1
+fi
+
 printf "%b\n" "***Welcome to Home Mod Row Keybinding setup***"
 cloneRepo
 setupKanata

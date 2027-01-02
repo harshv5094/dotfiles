@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+set -euo pipefail
 
 have() { command -v "$1" &>/dev/null; }
 
@@ -49,7 +50,7 @@ if have ufw; then
   printf "%b\n" "** Apply default firewall rules **"
 
   if ! grep -q "\[LocalSend\]" /etc/ufw/applications.d/ufw-fileserver; then
-    cat <<'EOF' | $ESCALATION_TOOL tee -a /etc/ufw/applications.d/ufw-fileserver
+    cat <<'EOF' | $ESCALATION_TOOL tee -a -- /etc/ufw/applications.d/ufw-fileserver
 
 [LocalSend]
 title=LocalSend
@@ -58,19 +59,19 @@ ports=53317/udp|53317/tcp
 EOF
   fi
 
-  $ESCALATION_TOOL ufw limit 22/tcp  # ssh
-  $ESCALATION_TOOL ufw allow 80/tcp  # http
-  $ESCALATION_TOOL ufw allow 443/tcp # https
-  $ESCALATION_TOOL ufw allow LocalSend
-
   # Deny all incoming to all ports
   $ESCALATION_TOOL ufw default deny incoming
 
   # But allow all outgoing for ports
   $ESCALATION_TOOL ufw default allow outgoing
 
+  $ESCALATION_TOOL ufw limit 22/tcp  # ssh
+  $ESCALATION_TOOL ufw allow 80/tcp  # http
+  $ESCALATION_TOOL ufw allow 443/tcp # https
+  $ESCALATION_TOOL ufw allow LocalSend
+
   printf "%b\n" "** Enable ufw service **"
-  $ESCALATION_TOOL ufw enable
+  $ESCALATION_TOOL ufw --force enable
 else
   printf "%b\n" "UFW installation failed or not found."
   exit 1

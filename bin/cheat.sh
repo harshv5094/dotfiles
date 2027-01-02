@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+set -euo pipefail
 
 cat <<'EOF'
  _____ _                _         _____ _     
@@ -11,8 +12,8 @@ cat <<'EOF'
                                               
 EOF
 
-if [[ -n "$1" ]]; then
-  curl "cheat.sh/$1"
+if [[ -n ${1:-} ]]; then
+  curl --fail --silent --show-error --proto '=https' --tlsv1.2 --max-time 30 "https://cheat.sh/$1"
 else
   echo "Usage: cheat.sh <query>"
 fi

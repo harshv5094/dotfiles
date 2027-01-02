@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+set -euo pipefail
 
 cat <<'EOF'
  _____ _                 _   _         ___  _   _______ 
@@ -12,9 +13,25 @@ cat <<'EOF'
 EOF
 
 printf "%b\n" "** Getting Chaotic AUR Primary Keys **"
-ESCALATION_TOOL=$(command -v sudo || command -v doas)
-$ESCALATION_TOOL pacman-key --recv-key 3056513887B78AEB --keyserver keyserver.ubuntu.com
-$ESCALATION_TOOL pacman-key --lsign-key 3056513887B78AEB
+if [[ $(id -u) -eq 0 ]]; then
+  ESCALATION_TOOL=""
+elif command -v sudo >/dev/null 2>&1; then
+  ESCALATION_TOOL="sudo"
+elif command -v doas >/dev/null 2>&1; then
+  ESCALATION_TOOL="doas"
+else
+  printf "%b\n" "No sudo/doas found, and not running as root. Exiting." >&2
+  exit 1
+fi
+
+# Full fingerprint of the Chaotic-AUR primary key.
+CHAOTIC_KEY_FINGERPRINT="EF925EA60F33D0CB85C44AD13056513887B78AEB"
+$ESCALATION_TOOL pacman-key --recv-key "$CHAOTIC_KEY_FINGERPRINT" --keyserver hkps://keyserver.ubuntu.com
+if ! $ESCALATION_TOOL pacman-key --list-keys "$CHAOTIC_KEY_FINGERPRINT" >/dev/null 2>&1; then
+  printf "%b\n" "Failed to verify Chaotic-AUR key fingerprint: $CHAOTIC_KEY_FINGERPRINT" >&2
+  exit 1
+fi
+$ESCALATION_TOOL pacman-key --lsign-key "$CHAOTIC_KEY_FINGERPRINT"
 
 printf "%b\n" "** Installing Chaotic AUR mirrorlist **"
 $ESCALATION_TOOL pacman -U --noconfirm 'https://cdn-mirror.chaotic.cx/chaotic-aur/chaotic-keyring.pkg.tar.zst'
@@ -23,11 +40,13 @@ $ESCALATION_TOOL pacman -U --noconfirm 'https://cdn-mirror.chaotic.cx/chaotic-au
 # -- Copying my pacman.conf -- ##
 printf "%b\n" "** Backing up and updating /etc/pacman.conf **"
 if [[ -f /etc/pacman.conf ]]; then
-  $ESCALATION_TOOL cp /etc/pacman.conf /etc/pacman.conf.bak
+  backup="/etc/pacman.conf.bak.$(date +%Y%m%d-%H%M%S)"
+  $ESCALATION_TOOL cp -a -- /etc/pacman.conf "$backup"
+  printf "%b\n" "Backed up /etc/pacman.conf to $backup"
 fi
 
 # We use 'tee' to handle root permissions for file writing
-cat <<EOF | $ESCALATION_TOOL tee /etc/pacman.conf &>/dev/null
+cat <<EOF | $ESCALATION_TOOL tee -- /etc/pacman.conf &>/dev/null
 # See the pacman.conf(5) manpage for option and repository directives
 # Paste this file in  /etc/
 

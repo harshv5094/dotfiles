@@ -8,9 +8,13 @@ SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 # shellcheck disable=SC1091
 source "$SCRIPT_DIR/lib/wallpaper-ipc.sh"
 
-# 1. Source the environment file if it exists
-# shellcheck source=/dev/null
-[ -f ~/.cache/current_theme_env ] && source ~/.cache/current_theme_env
+# 1. Read the cached wallpaper directory as plain data (never execute it).
+if [ -f "$HOME/.cache/current_theme_env" ]; then
+  IFS= read -r cached_theme_bg <"$HOME/.cache/current_theme_env" || true
+  if [[ -n ${cached_theme_bg:-} && -d $cached_theme_bg ]]; then
+    CURRENT_THEME_BG=$cached_theme_bg
+  fi
+fi
 
 # 2. Fallback if the variable still isn't set
 WALLPAPER_DIR="${CURRENT_THEME_BG:-$HOME/Pictures/wallpapers}"
@@ -43,7 +47,7 @@ if [[ -z "$wallpaper_full_path" ]]; then
   exit 1
 fi
 
-escaped_path=$(printf '%s' "$wallpaper_full_path" | sed 's/[&|]/\\&/g')
+escaped_path=$(printf '%s' "$wallpaper_full_path" | sed 's/[\\&|]/\\&/g')
 
 # Main Wallpaper Screen (persisted for the next hyprpaper start)
 if ! sed -i "s|^[[:space:]]*path = .*|    path = $escaped_path|" "$XDG_CONFIG_HOME/hypr/hyprpaper.conf"; then

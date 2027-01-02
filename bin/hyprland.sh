@@ -83,7 +83,7 @@ ESCALATION_TOOL=$(command -v sudo || command -v doas || true)
 command -v git >/dev/null 2>&1 || die "git is required to clone the wallpapers."
 
 script_dir=$(cd -- "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")" && pwd)
-source_dirs=${DOTFILES_DIR:-$(dirname -- "$script_dir")}
+source_dirs=$(dirname -- "$script_dir")
 
 # -- My wallpapers -- #
 cloneWallpapers() {
@@ -106,7 +106,7 @@ lyLoginManager() {
   local manager
 
   step "Setting up login manager (ly)"
-  $AUR_HELPER -S --needed --noconfirm ly
+  $AUR_HELPER -S --needed ly
 
   for manager in "${managers[@]}"; do
     if $ESCALATION_TOOL systemctl is-active --quiet "$manager.service"; then
@@ -126,10 +126,14 @@ lyLoginManager() {
 
   if [[ -d /etc/ly ]]; then
     step "Copying my ly config files"
+    ly_config="$source_dirs/.config/ly/config.ini"
+    if [[ ! -f $ly_config || -L $ly_config ]]; then
+      die "ly config not found or is a symlink: $ly_config"
+    fi
     if [[ -f /etc/ly/config.ini ]]; then
       $ESCALATION_TOOL cp -n /etc/ly/config.ini /etc/ly/config.ini.bak
     fi
-    $ESCALATION_TOOL cp -f "$source_dirs/.config/ly/config.ini" /etc/ly/config.ini
+    $ESCALATION_TOOL install -m 0644 -- "$ly_config" /etc/ly/config.ini
   fi
 
   ok "ly setup complete!"
@@ -143,7 +147,7 @@ configureTTYFont() {
   fi
 
   header "Changing tty font to terminus"
-  $AUR_HELPER -S --needed --noconfirm terminus-font
+  $AUR_HELPER -S --needed terminus-font
   $ESCALATION_TOOL sed -i 's/^FONT=.*/FONT=ter-v20b/' "$vconsole"
 }
 
@@ -184,9 +188,9 @@ installAndConfigureHyprland() {
     "localsend" "grimblast-git" "xdg-terminal-exec-git"
   )
 
-  # NOTE: --noconfirm also skips AUR PKGBUILD review, check the list before running.
+  # AUR helper prompts so PKGBUILDs can be reviewed before building.
   header "Updating the system and installing all packages from the list"
-  $AUR_HELPER -Syu --needed --noconfirm "${packages_list[@]}"
+  $AUR_HELPER -Syu --needed "${packages_list[@]}"
 
   header "Setting up XDG default directories"
   xdg-user-dirs-update

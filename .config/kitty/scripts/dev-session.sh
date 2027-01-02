@@ -23,23 +23,40 @@ if [ -z "$selected" ]; then
   exit 0
 fi
 
+# Reject characters that kitty parses as session line breaks/control input.
+if [[ $selected == *[[:cntrl:]]* || $selected == *$'\u0085'* || $selected == *$'\u2028'* || $selected == *$'\u2029'* ]]; then
+  printf 'Invalid project path: contains control characters\n' >&2
+  exit 1
+fi
+
+if [ ! -d "$selected" ]; then
+  printf 'Not a directory: %s\n' "$selected" >&2
+  exit 1
+fi
+
 selected_name=$(basename "$selected" | tr '.' '_')
+if [[ -z $selected_name || $selected_name == "/" ]]; then
+  printf 'Invalid project name: %s\n' "$selected" >&2
+  exit 1
+fi
 session_file="$CACHE_DIR/$selected_name"
+# Prevent kitty's expandvars() from expanding $ in the path.
+selected_for_session=$(printf '%s' "$selected" | sed 's/\$/$$/g')
 
 cat >"$session_file" <<EOF
 # Tab 1: Neovim
 new_tab editor
-cd $selected
+cd $selected_for_session
 launch nvim .
 
 # Tab 2: Neovim
 new_tab git
-cd $selected
+cd $selected_for_session
 launch lazygit
 
 # Tab 3: Terminal
 new_tab terminal
-cd $selected
+cd $selected_for_session
 launch bash
 EOF
 

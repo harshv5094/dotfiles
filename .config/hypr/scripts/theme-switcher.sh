@@ -35,6 +35,16 @@ select_theme() {
                   element-text { horizontal-align: 0.5; }'
 }
 
+# Validates that the selected theme is a single safe path component inside
+# the themes directory and has a variable.sh file.
+validate_theme() {
+  local name=$1
+
+  [[ -n $name && $name != "." && $name != ".." ]] || return 1
+  [[ $name =~ ^[A-Za-z0-9._-]+$ ]] || return 1
+  [[ -f "$HYPR_THEMES_DIR/$name/variable.sh" ]] || return 1
+}
+
 # Copies theme files to their respective target directories.
 apply_theme_files() {
   theme=$1
@@ -134,8 +144,9 @@ update_wallpaper() {
   theme=$1
   wallpaper_dir="$HOME/Pictures/wallpapers/$theme/"
 
-  # Export wallpaper directory for other scripts/processes.
-  echo "export CURRENT_THEME_BG=\"$wallpaper_dir\"" >~/.cache/current_theme_env
+  # Cache the wallpaper directory as plain data for other scripts/processes.
+  mkdir -p -- "$HOME/.cache"
+  printf '%s\n' "$wallpaper_dir" >~/.cache/current_theme_env
   export CURRENT_THEME_BG="$wallpaper_dir"
 
   if [ ! -d "$wallpaper_dir" ]; then
@@ -150,7 +161,7 @@ update_wallpaper() {
     return
   fi
 
-  escaped_path=$(printf '%s' "$wallpaper" | sed 's/[&|]/\\&/g')
+  escaped_path=$(printf '%s' "$wallpaper" | sed 's/[\\&|]/\\&/g')
 
   # Main Wallpaper Screen (persisted for the next hyprpaper start)
   sed -i "s|^[[:space:]]*path = .*|    path = $escaped_path|" "$XDG_CONFIG_HOME/hypr/hyprpaper.conf"
@@ -192,6 +203,11 @@ main() {
 
   if [[ -z "$choice" ]]; then
     exit 0
+  fi
+
+  if ! validate_theme "$choice"; then
+    command -v notify-send >/dev/null && notify-send -u critical "Theme Error" "Invalid theme: $choice"
+    exit 1
   fi
 
   # shellcheck source=/dev/null

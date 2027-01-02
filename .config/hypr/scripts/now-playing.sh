@@ -14,4 +14,4 @@ if [ -z "$song_info" ]; then
   fi
 fi
 
-printf "%b" "$song_info"
+printf "%s" "$song_info"
