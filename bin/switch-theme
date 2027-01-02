@@ -9,6 +9,7 @@ SCRIPT_PATH=$(realpath "${BASH_SOURCE[0]}")
 DOTFILES_DIR=$(dirname "$(dirname "$SCRIPT_PATH")")
 THEMES_SRC="$DOTFILES_DIR/.config/themes"
 HYPR_THEMES_DIR="$XDG_CONFIG_HOME/themes"
+TEMPLATES_DIR="$HYPR_THEMES_DIR/templates"
 
 THEME_DARK="dark"
 THEME_LIGHT="light"
@@ -16,13 +17,13 @@ DEFAULT_THEME="$THEME_DARK"
 CACHE_FILE="$XDG_CACHE_HOME/current-theme"
 
 declare -A TARGETS=(
-  ["kitty.conf"]="$XDG_CONFIG_HOME/kitty/current-theme.conf"
-  ["mako.ini"]="$XDG_CONFIG_HOME/mako/config"
-  ["waybar.css"]="$XDG_CONFIG_HOME/waybar/colors.css"
-  ["rofi.rasi"]="$XDG_CONFIG_HOME/rofi/colors.rasi"
-  ["rmpc.ron"]="$XDG_CONFIG_HOME/rmpc/themes/default.ron"
-  ["lazygit.yml"]="$XDG_CONFIG_HOME/lazygit/config.yml"
-  ["btop.theme"]="$XDG_CONFIG_HOME/btop/themes/current.theme"
+  ["kitty.conf.tmpl"]="$XDG_CONFIG_HOME/kitty/current-theme.conf"
+  ["mako.ini.tmpl"]="$XDG_CONFIG_HOME/mako/config"
+  ["waybar.css.tmpl"]="$XDG_CONFIG_HOME/waybar/colors.css"
+  ["rofi.rasi.tmpl"]="$XDG_CONFIG_HOME/rofi/colors.rasi"
+  ["rmpc.ron.tmpl"]="$XDG_CONFIG_HOME/rmpc/themes/default.ron"
+  ["lazygit.yml.tmpl"]="$XDG_CONFIG_HOME/lazygit/config.yml"
+  ["btop.theme.tmpl"]="$XDG_CONFIG_HOME/btop/themes/current.theme"
 )
 
 # --- Functions ---
@@ -59,23 +60,63 @@ copy_themes() {
     exit 1
   fi
 
+  if [[ "$(realpath -m "$THEMES_SRC")" == "$(realpath -m "$HYPR_THEMES_DIR")" ]]; then
+    return 0
+  fi
+
   mkdir -p "$HYPR_THEMES_DIR"
   cp -a "$THEMES_SRC"/. "$HYPR_THEMES_DIR"/
 }
 
-# Copies theme files to their respective target directories.
-apply_theme_files() {
+# Loads theme.env into THEME_VARS and exports app variables for update_*.
+load_theme_vars() {
   theme=$1
+  theme_env="$HYPR_THEMES_DIR/$theme/theme.env"
 
-  for file in "${!TARGETS[@]}"; do
-    source_file="$HYPR_THEMES_DIR/$theme/$file"
-    target_file="${TARGETS[$file]}"
+  if [[ ! -f "$theme_env" ]]; then
+    printf 'switch-theme: theme not found: %s\n' "$theme" >&2
+    exit 1
+  fi
+
+  declare -gA THEME_VARS=()
+  while IFS= read -r line || [[ -n $line ]]; do
+    [[ $line =~ ^[[:space:]]*(#|$) ]] && continue
+    key=${line%%=*}
+    value=${line#*=}
+    THEME_VARS["$key"]=$value
+  done <"$theme_env"
+
+  gtk_theme=${THEME_VARS[gtk_theme]:-}
+  gtk_color_scheme=${THEME_VARS[gtk_color_scheme]:-}
+  gtk_prefer_dark=${THEME_VARS[gtk_prefer_dark]:-0}
+  icon_theme=${THEME_VARS[icon_theme]:-}
+  bat_theme=${THEME_VARS[bat_theme]:-}
+  qt_color=${THEME_VARS[qt_color]:-}
+  emacs_theme=${THEME_VARS[emacs_theme]:-}
+}
+
+# Renders templates into their respective target directories.
+render_theme_files() {
+  for tmpl in "${!TARGETS[@]}"; do
+    source_file="$TEMPLATES_DIR/$tmpl"
+    target_file="${TARGETS[$tmpl]}"
     target_dir=$(dirname "$target_file")
 
-    # Only apply when both the theme file and the target directory exist.
-    if [[ -f "$source_file" && -d "$target_dir" ]]; then
-      cp -f "$source_file" "$target_file"
+    # Only render when both the template and the target directory exist.
+    if [[ ! -f "$source_file" || ! -d "$target_dir" ]]; then
+      continue
     fi
+
+    content=$(<"$source_file")
+    for key in "${!THEME_VARS[@]}"; do
+      content=${content//"{{$key}}"/"${THEME_VARS[$key]}"}
+    done
+
+    if [[ $content == *"{{"* ]]; then
+      printf 'switch-theme: unreplaced placeholder in template: %s\n' "$tmpl" >&2
+    fi
+
+    printf '%s\n' "$content" >"$target_file"
   done
 }
 
@@ -226,15 +267,8 @@ main() {
   # Make sure the themes are available under ~/.config/themes.
   copy_themes
 
-  if [[ ! -f "$HYPR_THEMES_DIR/$theme/variable.sh" ]]; then
-    printf 'switch-theme: theme not found: %s\n' "$theme" >&2
-    exit 1
-  fi
-
-  # shellcheck source=/dev/null
-  source "$HYPR_THEMES_DIR/$theme/variable.sh"
-
-  apply_theme_files "$theme"
+  load_theme_vars "$theme"
+  render_theme_files
   update_gtk
   update_flatpak
   update_qt

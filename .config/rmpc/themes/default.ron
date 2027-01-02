@@ -35,8 +35,8 @@
     ),
     progress_bar: (
         symbols: ["─", "─", "●",  "", "─",],
-        track_style: (fg: "#3c3836"),
-        elapsed_style: (fg: "#83a598"),
+        track_style: (fg: "#3c3836", bg: "#282828"),
+        elapsed_style: (fg: "#83a598", bg: "#282828"),
         thumb_style: (fg: "#83a598"),
         use_track_when_empty: true,
     ),

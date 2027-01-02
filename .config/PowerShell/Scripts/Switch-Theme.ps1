@@ -11,13 +11,9 @@
     switching Windows' own Light/Dark mode is left to PowerToys' Light Switch
     module, so the two don't fight over the same registry keys.
 
-    Theme folders are expected at: $HOME\.config\themes\<light|dark>\
-    Each theme folder may contain:
-        windows-terminal.json   -> merged into Windows Terminal settings.json
-        neovim.lua               -> nvim colorscheme file
-        lazygit.yml               -> lazygit config
-        btop.theme                -> btop theme file
-        variable.ps1              -> dot-sourced; may set $BatTheme, $EmacsTheme
+    Themes are expected at: $HOME\.config\themes\<light|dark>\theme.env
+    Shared templates live at: $HOME\.config\themes\templates\*.tmpl
+    Templates are rendered with values from theme.env into the target files.
 
 .PARAMETER Mode
     'Auto' (default) detects the current Windows theme. 'Light' or 'Dark' forces one.
@@ -41,13 +37,14 @@ param(
 
 # --- Configuration ---
 $ThemesDir = Join-Path $HOME '.config\themes'
+$TemplatesDir = Join-Path $ThemesDir 'templates'
 
-# Map of theme-folder filename -> destination path on this machine.
+# Map of template filename -> destination path on this machine.
 # Adjust WindowsTerminal path if you're using the Store vs. portable build.
 $Targets = @{
-  'windows-terminal.json' = "$env:LOCALAPPDATA\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState\settings.json"
-  'lazygit.yml'           = "$env:LOCALAPPDATA\lazygit\config.yml"
-  'btop.theme'            = "$HOME\.config\btop\themes\current.theme"
+  'windows-terminal.json.tmpl' = "$env:LOCALAPPDATA\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState\settings.json"
+  'lazygit.yml.tmpl'           = "$env:LOCALAPPDATA\lazygit\config.yml"
+  'btop.theme.tmpl'            = "$HOME\.config\btop\themes\current.theme"
 }
 
 $PersonalizeKey = 'HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Themes\Personalize'
@@ -103,21 +100,54 @@ function Show-ThemeNotification
   }
 }
 
-function Copy-ThemeFiles
+function Get-ThemeVars
 {
-  param([string]$Theme)
-  foreach ($file in $Targets.Keys)
+  param([string]$Path)
+  $vars = @{}
+  foreach ($line in Get-Content -LiteralPath $Path)
   {
-    $source = Join-Path $ThemesDir "$Theme\$file"
-    $target = $Targets[$file]
+    if ($line -match '^\s*(#|$)') { continue }
+    $idx = $line.IndexOf('=')
+    if ($idx -lt 1) { continue }
+    $key = $line.Substring(0, $idx).Trim()
+    $value = $line.Substring($idx + 1).Trim()
+    $vars[$key] = $value
+  }
+  return $vars
+}
+
+function Render-Template
+{
+  param([string]$TemplatePath, [string]$TargetPath, [hashtable]$Vars)
+  $content = Get-Content -Raw -LiteralPath $TemplatePath
+  $rendered = [regex]::Replace($content, '\{\{(\w+)\}\}', {
+      param($match)
+      $key = $match.Groups[1].Value
+      if ($Vars.ContainsKey($key)) { $Vars[$key] } else { $match.Value }
+    })
+
+  if ($rendered -match '\{\{\w+\}\}')
+  {
+    Write-Warning "Unreplaced placeholder in template: $TemplatePath"
+  }
+
+  $targetDir = Split-Path $TargetPath -Parent
+  if ($targetDir -and -not (Test-Path $targetDir))
+  {
+    New-Item -ItemType Directory -Path $targetDir -Force | Out-Null
+  }
+  [System.IO.File]::WriteAllText($TargetPath, $rendered)
+}
+
+function Render-ThemeFiles
+{
+  param([hashtable]$Vars)
+  foreach ($tmpl in $Targets.Keys)
+  {
+    $source = Join-Path $TemplatesDir $tmpl
     if (Test-Path $source)
     {
-      $targetDir = Split-Path $target -Parent
-      if ($targetDir -and -not (Test-Path $targetDir))
-      {
-        New-Item -ItemType Directory -Path $targetDir -Force | Out-Null
-      }
-      Copy-Item -Path $source -Destination $target -Force
+      Render-Template -TemplatePath $source -TargetPath $Targets[$tmpl] -Vars $Vars
     }
   }
 }
@@ -164,21 +194,19 @@ function Invoke-ThemeSwitch
   param([string]$RequestedMode)
 
   $theme = Resolve-ThemeName -RequestedMode $RequestedMode
-  $variableFile = Join-Path $ThemesDir "$theme\variable.ps1"
+  $envFile = Join-Path $ThemesDir "$theme\theme.env"
 
-  # Reset per-theme variables so a previous run can't leak into this one.
-  $BatTheme = $null
-  $EmacsTheme = $null
-
-  if (Test-Path $variableFile)
+  if (-not (Test-Path $envFile))
   {
-    . $variableFile
-  } else
-  {
-    Write-Warning "No variable.ps1 found for theme '$theme' at $variableFile"
+    Write-Warning "No theme.env found for theme '$theme' at $envFile"
+    return
   }
 
-  Copy-ThemeFiles -Theme $theme
+  $vars = Get-ThemeVars -Path $envFile
+  $BatTheme = $vars['bat_theme']
+  $EmacsTheme = $vars['emacs_theme']
+
+  Render-ThemeFiles -Vars $vars
   Update-Bat -BatTheme $BatTheme
   Update-Emacs -EmacsTheme $EmacsTheme
 

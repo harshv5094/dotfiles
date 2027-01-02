@@ -3,7 +3,7 @@
 # Ensure the config path is set when launched from Hyprland/rofi.
 XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 
-SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+SCRIPT_DIR=$(cd -P -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 # shellcheck source=lib/wallpaper-ipc.sh
 # shellcheck disable=SC1091
 source "$SCRIPT_DIR/lib/wallpaper-ipc.sh"

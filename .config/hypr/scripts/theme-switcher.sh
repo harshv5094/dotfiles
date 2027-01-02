@@ -4,28 +4,36 @@
 
 # --- Configuration ---
 XDG_CONFIG_HOME=${XDG_CONFIG_HOME:-$HOME/.config}
-HYPR_THEMES_DIR="$HOME/dotfiles/.config/themes/"
 
-SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+SCRIPT_DIR=$(cd -P -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+DOTFILES_DIR=$(cd -P -- "$SCRIPT_DIR/../../.." && pwd)
+HYPR_THEMES_DIR="$DOTFILES_DIR/.config/themes"
+TEMPLATES_DIR="$HYPR_THEMES_DIR/templates"
+
 # shellcheck source=lib/wallpaper-ipc.sh
 # shellcheck disable=SC1091
 source "$SCRIPT_DIR/lib/wallpaper-ipc.sh"
 
 declare -A TARGETS=(
-  ["kitty.conf"]="$XDG_CONFIG_HOME/kitty/current-theme.conf"
-  ["mako.ini"]="$XDG_CONFIG_HOME/mako/config"
-  ["waybar.css"]="$XDG_CONFIG_HOME/waybar/colors.css"
-  ["rofi.rasi"]="$XDG_CONFIG_HOME/rofi/colors.rasi"
-  ["rmpc.ron"]="$XDG_CONFIG_HOME/rmpc/themes/default.ron"
-  ["lazygit.yml"]="$XDG_CONFIG_HOME/lazygit/config.yml"
-  ["btop.theme"]="$XDG_CONFIG_HOME/btop/themes/current.theme"
+  ["kitty.conf.tmpl"]="$XDG_CONFIG_HOME/kitty/current-theme.conf"
+  ["mako.ini.tmpl"]="$XDG_CONFIG_HOME/mako/config"
+  ["waybar.css.tmpl"]="$XDG_CONFIG_HOME/waybar/colors.css"
+  ["rofi.rasi.tmpl"]="$XDG_CONFIG_HOME/rofi/colors.rasi"
+  ["rmpc.ron.tmpl"]="$XDG_CONFIG_HOME/rmpc/themes/default.ron"
+  ["lazygit.yml.tmpl"]="$XDG_CONFIG_HOME/lazygit/config.yml"
+  ["btop.theme.tmpl"]="$XDG_CONFIG_HOME/btop/themes/current.theme"
 )
 
 # --- Functions ---
 
 # Presents a theme selection menu using rofi.
 select_theme() {
-  options=$(find "$HYPR_THEMES_DIR" -mindepth 1 -maxdepth 1 -type d -printf "%f\n")
+  local options="" dir name
+  for dir in "$HYPR_THEMES_DIR"/*/; do
+    dir=${dir%/}
+    name=${dir##*/}
+    [[ -f "$dir/theme.env" ]] && options+="$name"$'\n'
+  done
   printf "%s" "$options" |
     rofi -dmenu -i -p " " -location 0 \
       -theme-str 'window { width: 200px; }
@@ -36,22 +44,54 @@ select_theme() {
 }
 
 # Validates that the selected theme is a single safe path component inside
-# the themes directory and has a variable.sh file.
+# the themes directory and has a theme.env file.
 validate_theme() {
   local name=$1
 
   [[ -n $name && $name != "." && $name != ".." ]] || return 1
   [[ $name =~ ^[A-Za-z0-9._-]+$ ]] || return 1
-  [[ -f "$HYPR_THEMES_DIR/$name/variable.sh" ]] || return 1
+  [[ -f "$HYPR_THEMES_DIR/$name/theme.env" ]] || return 1
 }
 
-# Copies theme files to their respective target directories.
-apply_theme_files() {
+# Loads theme.env into THEME_VARS and sets app variables for update_*.
+load_theme_vars() {
   theme=$1
-  for file in "${!TARGETS[@]}"; do
-    source_file="$HYPR_THEMES_DIR/$theme/$file"
-    target_file="${TARGETS[$file]}"
-    [ -f "$source_file" ] && cp -f "$source_file" "$target_file"
+  theme_env="$HYPR_THEMES_DIR/$theme/theme.env"
+
+  declare -gA THEME_VARS=()
+  while IFS= read -r line || [[ -n $line ]]; do
+    [[ $line =~ ^[[:space:]]*(#|$) ]] && continue
+    key=${line%%=*}
+    value=${line#*=}
+    THEME_VARS["$key"]=$value
+  done <"$theme_env"
+
+  gtk_theme=${THEME_VARS[gtk_theme]:-}
+  gtk_color_scheme=${THEME_VARS[gtk_color_scheme]:-}
+  gtk_prefer_dark=${THEME_VARS[gtk_prefer_dark]:-1}
+  icon_theme=${THEME_VARS[icon_theme]:-}
+  bat_theme=${THEME_VARS[bat_theme]:-}
+  qt_color=${THEME_VARS[qt_color]:-}
+  emacs_theme=${THEME_VARS[emacs_theme]:-}
+}
+
+# Renders theme templates to their respective target directories.
+render_theme_files() {
+  for tmpl in "${!TARGETS[@]}"; do
+    source_file="$TEMPLATES_DIR/$tmpl"
+    target_file="${TARGETS[$tmpl]}"
+    [ -f "$source_file" ] || continue
+
+    content=$(<"$source_file")
+    for key in "${!THEME_VARS[@]}"; do
+      content=${content//"{{$key}}"/"${THEME_VARS[$key]}"}
+    done
+
+    if [[ $content == *"{{"* ]]; then
+      notify-send "Theme Error" "Unreplaced placeholder in template: $tmpl" 2>/dev/null || true
+    fi
+
+    printf '%s\n' "$content" >"$target_file"
   done
 }
 
@@ -134,7 +174,7 @@ update_qt() {
 update_bat() {
   # shellcheck disable=SC2154
   if command -v bat &>/dev/null && [ -f "$XDG_CONFIG_HOME/bat/config" ] && [ -n "$bat_theme" ]; then
-    sed -i "s/--theme=.*/--theme=\"$bat_theme\"/" "$HOME/dotfiles/.config/bat/config"
+    sed -i "s/--theme=.*/--theme=\"$bat_theme\"/" "$DOTFILES_DIR/.config/bat/config"
     bat cache --build &>/dev/null
   fi
 }
@@ -210,10 +250,8 @@ main() {
     exit 1
   fi
 
-  # shellcheck source=/dev/null
-  source "$HYPR_THEMES_DIR/$choice/variable.sh"
-
-  apply_theme_files "$choice"
+  load_theme_vars "$choice"
+  render_theme_files
   update_gtk
   update_flatpak
   update_qt
