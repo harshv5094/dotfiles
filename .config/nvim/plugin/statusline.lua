@@ -4,6 +4,7 @@ if not ok then
 end
 
 local icons = require("icons")
+local multicursor = require("multicursor")
 
 ---------------------------------------------------------------------------
 -- Diff (icons are kept; formatting happens in the MiniDiffUpdated event)
@@ -63,6 +64,7 @@ MiniStatusline.setup({
 			local filename = MiniStatusline.section_filename({ trunc_width = 140 })
 			local diff_str = trim_left(MiniStatusline.section_diff({ trunc_width = 75, icon = "" }))
 			local spell = vim.wo.spell and icons.kinds.Spell or ""
+			local mc = multicursor.active() and (icons.misc.cursor .. " ") or ""
 			local location = "%l:%c"
 
 			return MiniStatusline.combine_groups({
@@ -72,7 +74,7 @@ MiniStatusline.setup({
 				{ hl = "MiniStatuslineFilename", strings = { filename } },
 				"%=",
 				{ hl = "MiniStatuslineFilename", strings = { diff_str } },
-				{ hl = "MiniStatuslineDevinfo", strings = { spell, "%p%%" } },
+				{ hl = "MiniStatuslineDevinfo", strings = { spell, mc, "%p%%" } },
 				{ hl = mode_hl, strings = { icons.misc.location .. location } },
 			})
 		end,

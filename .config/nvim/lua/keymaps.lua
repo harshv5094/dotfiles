@@ -1,10 +1,14 @@
 -- Custom Utility Function
 local map = vim.keymap.set
 local tools = require("tools")
+local multicursor = require("multicursor")
 local opts = { noremap = true, silent = true }
 
 -- Disable macro recording
 map({ "n" }, "q", "<Nop>")
+
+-- Toggle multicursor
+map({ "n", "x" }, "Q", multicursor.toggle, { desc = "Toggle multicursor" })
 
 -- Clear search and stop snippet on escape
 map({ "i", "n", "s" }, "<esc>", function()

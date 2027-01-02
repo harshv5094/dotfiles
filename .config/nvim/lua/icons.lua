@@ -10,6 +10,7 @@ local M = {
 		vertical_bar = "┃",
 		underscore = "_",
 		location = " ",
+		cursor = "󰗧",
 	},
 
 	-- Diagnostics Icons
